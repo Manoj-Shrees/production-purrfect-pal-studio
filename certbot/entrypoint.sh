@@ -118,6 +118,41 @@ link_best_numbered_cert() {
     echo "[Certbot] ✅ Symlink created: $CERT_DIR → $BASE_NAME"
     return 0
   fi
+
+  # Also scan /etc/letsencrypt/archive/${DOMAIN}* in case live/ symlink was overwritten by a dummy
+  BEST_ARCH_DIR=""
+  BEST_SUF=-1
+  for ARCH_DIR in /etc/letsencrypt/archive/${DOMAIN} /etc/letsencrypt/archive/${DOMAIN}-*/; do
+    [ -d "$ARCH_DIR" ] || continue
+    for F in "$ARCH_DIR"/fullchain*.pem; do
+      [ -f "$F" ] || continue
+      BN=$(basename "$F")
+      SUF="${BN#fullchain}"
+      SUF="${SUF%.pem}"
+      case "$SUF" in ''|*[!0-9]*) continue ;; esac
+      [ -f "${ARCH_DIR%/}/privkey${SUF}.pem" ] || continue
+      if is_real_cert "$F" && openssl x509 -in "$F" -noout -checkend 604800 2>/dev/null \
+         && cert_covers_all_domains "$F"; then
+        if [ "$SUF" -gt "$BEST_SUF" ]; then
+          BEST_SUF="$SUF"
+          BEST_ARCH_DIR="${ARCH_DIR%/}"
+        fi
+      fi
+    done
+  done
+
+  if [ -n "$BEST_ARCH_DIR" ]; then
+    ARCH_BASE=$(basename "$BEST_ARCH_DIR")
+    echo "[Certbot] Rescued valid cert from $BEST_ARCH_DIR (rev $BEST_SUF) — linking into $CERT_DIR..."
+    rm -rf "$CERT_DIR"
+    mkdir -p "$CERT_DIR"
+    ln -sfn "../../archive/${ARCH_BASE}/fullchain${BEST_SUF}.pem" "$CERT_DIR/fullchain.pem"
+    ln -sfn "../../archive/${ARCH_BASE}/privkey${BEST_SUF}.pem" "$CERT_DIR/privkey.pem"
+    [ -f "${BEST_ARCH_DIR}/cert${BEST_SUF}.pem" ] && ln -sfn "../../archive/${ARCH_BASE}/cert${BEST_SUF}.pem" "$CERT_DIR/cert.pem"
+    [ -f "${BEST_ARCH_DIR}/chain${BEST_SUF}.pem" ] && ln -sfn "../../archive/${ARCH_BASE}/chain${BEST_SUF}.pem" "$CERT_DIR/chain.pem"
+    echo "[Certbot] ✅ Archive cert linked into $CERT_DIR → $ARCH_BASE (rev $BEST_SUF)"
+    return 0
+  fi
   return 1
 }
 
@@ -185,17 +220,27 @@ else
 fi
 
 # ── 4. Obtain real certificate (only when needed) ─────────────────────────────
+clean_stale_canonical_state() {
+  rm -rf "$CERT_DIR"
+  [ -f "/etc/letsencrypt/renewal/${DOMAIN}.conf" ] && rm -f "/etc/letsencrypt/renewal/${DOMAIN}.conf"
+  if [ -e "/etc/letsencrypt/archive/${DOMAIN}" ]; then
+    mkdir -p /etc/letsencrypt/.stale_archives
+    mv "/etc/letsencrypt/archive/${DOMAIN}" "/etc/letsencrypt/.stale_archives/${DOMAIN}-$(date +%s)" 2>/dev/null || rm -rf "/etc/letsencrypt/archive/${DOMAIN}"
+  fi
+}
+
 do_certbot() {
   FORCE_ARG=""
-  # Clean broken symlinks, incomplete dirs, or dummy certs before requesting real certificate
+  # Clean broken symlinks, incomplete dirs, dummy certs, and orphaned archive dir before requesting a fresh cert
   if [ -L "$CERT_DIR" ] || { [ -e "$CERT_DIR" ] && [ ! -f "$CERT_DIR/fullchain.pem" ]; }; then
     echo "[Certbot] Removing broken symlink/incomplete cert state from $CERT_DIR before certbot run..."
-    rm -rf "$CERT_DIR"
-    [ -f "/etc/letsencrypt/renewal/${DOMAIN}.conf" ] && rm -f "/etc/letsencrypt/renewal/${DOMAIN}.conf"
+    clean_stale_canonical_state
   elif [ -f "$CERT_DIR/fullchain.pem" ] && ! is_real_cert "$CERT_DIR/fullchain.pem"; then
     echo "[Certbot] Removing dummy from canonical path before certbot run..."
-    rm -rf "$CERT_DIR"
-    [ -f "/etc/letsencrypt/renewal/${DOMAIN}.conf" ] && rm -f "/etc/letsencrypt/renewal/${DOMAIN}.conf"
+    clean_stale_canonical_state
+  elif [ ! -e "$CERT_DIR" ] && [ -e "/etc/letsencrypt/archive/${DOMAIN}" ]; then
+    echo "[Certbot] Moving orphaned archive dir aside before certbot run..."
+    clean_stale_canonical_state
   elif [ -f "$CERT_DIR/fullchain.pem" ] && ! openssl x509 -in "$CERT_DIR/fullchain.pem" -noout -checkend 604800 2>/dev/null; then
     echo "[Certbot] Active cert is expired or expires within 7 days — forcing safe renewal."
     FORCE_ARG="--force-renewal"
