@@ -86,12 +86,15 @@ export async function initDatabaseTables(): Promise<void> {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
-    // Safe auto-migration for existing tables
-    try {
-      await connection.query(`ALTER TABLE \`plans\` ADD COLUMN IF NOT EXISTS \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
-      await connection.query(`ALTER TABLE \`plans\` MODIFY COLUMN \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
-      await connection.query(`ALTER TABLE \`plans\` MODIFY COLUMN \`tier\` ENUM('monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual') NOT NULL;`);
-    } catch (_) {}
+    // Safe auto-migration for existing tables (each statement isolated for MySQL 8.0 compatibility)
+    const runSafeMigration = async (sql: string) => {
+      try {
+        await connection!.query(sql);
+      } catch (_) {}
+    };
+    await runSafeMigration(`ALTER TABLE \`plans\` ADD COLUMN \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
+    await runSafeMigration(`ALTER TABLE \`plans\` MODIFY COLUMN \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
+    await runSafeMigration(`ALTER TABLE \`plans\` MODIFY COLUMN \`tier\` ENUM('monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual') NOT NULL;`);
 
     // Insert Default Plans Per Product
     await connection.query(`
@@ -178,13 +181,11 @@ export async function initDatabaseTables(): Promise<void> {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
-    // Safe auto-migration for licenses table
-    try {
-      await connection.query(`ALTER TABLE \`licenses\` ADD COLUMN IF NOT EXISTS \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
-      await connection.query(`ALTER TABLE \`licenses\` MODIFY COLUMN \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
-      await connection.query(`ALTER TABLE \`licenses\` MODIFY COLUMN \`plan_type\` ENUM('monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual') NOT NULL DEFAULT 'monthly';`);
-      await connection.query(`ALTER TABLE \`licenses\` ADD COLUMN IF NOT EXISTS \`created_at\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP;`);
-    } catch (_) {}
+    // Safe auto-migration for licenses table (isolated for MySQL 8.0 compatibility)
+    await runSafeMigration(`ALTER TABLE \`licenses\` ADD COLUMN \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
+    await runSafeMigration(`ALTER TABLE \`licenses\` MODIFY COLUMN \`product_type\` ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';`);
+    await runSafeMigration(`ALTER TABLE \`licenses\` MODIFY COLUMN \`plan_type\` ENUM('monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual') NOT NULL DEFAULT 'monthly';`);
+    await runSafeMigration(`ALTER TABLE \`licenses\` ADD COLUMN \`created_at\` TIMESTAMP DEFAULT CURRENT_TIMESTAMP;`);
 
     // Pre-provision verified VIP Lifetime Licenses into database (Ed25519 signed)
     await connection.query(`

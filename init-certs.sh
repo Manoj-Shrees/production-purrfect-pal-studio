@@ -6,8 +6,9 @@ if command -v docker >/dev/null 2>&1; then
   echo "[init-certs] Ensuring database compatibility and provisioning licenses..."
   for DB in purrfectpalstudiodb ravn_db; do
     docker exec db-c mysql --force -u adminPPS -p'Toor@PPS@77admin*' $DB << 'EOF' || true
-ALTER TABLE licenses ADD COLUMN IF NOT EXISTS product_type ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';
-ALTER TABLE licenses ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE licenses ADD COLUMN product_type ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';
+ALTER TABLE licenses MODIFY COLUMN plan_type ENUM('monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual') NOT NULL DEFAULT 'monthly';
+ALTER TABLE licenses ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
 
 INSERT INTO customers (id, email, name)
 VALUES 

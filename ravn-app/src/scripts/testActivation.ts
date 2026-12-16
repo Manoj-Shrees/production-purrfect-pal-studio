@@ -1067,7 +1067,9 @@ async function runAllTests() {
     assert(activateHtml.includes('id="deepLinkUriDisplay"') && activateHtml.includes('id="dmNativeLaunchBtn"'), 'activate.html must expose Universal Link URI and native DM ravn:// button');
     assert(successHtml.includes('id="universalOpenLink"') && successHtml.includes('copyDeepLinkUrl'), 'success.html must expose Universal Link and copy deep-link button');
     assert(nginxConf.includes('location = /.well-known/apple-app-site-association') && /location ~ \^\/\(open\|deeplink(\|party)?\)/.test(nginxConf), 'nginx default.conf must proxy Apple AASA and /open deep-link bridge to ravn-api');
-    assert(nginxConf.includes('location = /license {') && nginxConf.includes('location = /license/ {') && nginxConf.includes('location @player_license_root {') && nginxConf.includes('location ~ ^/(portal|my-license)/?$ {') && nginxConf.includes('location ~ ^/(activate|device-activation)/?$ {'), 'nginx default.conf must serve exact /license and /license/ GET portal with @player_license_root POST fallback and trailing-slash portal routes');
+    const k8sIngress = fs.readFileSync(path.resolve(__dirname, '../../../k8s/ingress.yaml'), 'utf8');
+    assert(k8sIngress.includes('path: /license\n            pathType: Exact') && k8sIngress.includes('path: /license/\n            pathType: Exact'), 'k8s/ingress.yaml must match Exact /license and /license/ before Prefix /license/');
+    assert(nginxConf.includes('location = /license {') && nginxConf.includes('location = /license/ {') && nginxConf.includes('location @player_license_root {') && nginxConf.includes('location ~ ^/license/(.+)$ {') && !nginxConf.includes('location /license/ {') && nginxConf.includes('location ~ ^/(portal|my-license)/?$ {') && nginxConf.includes('location ~ ^/(activate|device-activation)/?$ {'), 'nginx default.conf must serve exact /license and /license/ GET portal, isolate /license/* subpaths cleanly, and avoid prefix /license/ auto-redirect');
 
     results.push({
       name: '19. Direct-Activation Deep Links, Apple AASA Universal Links & Nginx Routing',

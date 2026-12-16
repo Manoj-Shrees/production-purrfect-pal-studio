@@ -238,6 +238,9 @@ echo "[deploy] ── Step 4: Ensure Nginx SSL certificates are bootstrapped ─
 chmod +x ./init-certs.sh
 SKIP_SERVICE_REBUILD=1 ./init-certs.sh
 
+# Reload nginx immediately if healthy so static/config routing fixes apply right away
+docker exec nginx-proxy nginx -t >/dev/null 2>&1 && docker exec nginx-proxy nginx -s reload || true
+
 echo "[deploy] ── Step 5: Pull Docker images ────────────────────────────"
 ${dockerLogin}
 docker compose pull db backend-1 backend-2 ravn-redis nginx

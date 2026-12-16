@@ -61,6 +61,13 @@ spec:
                 name: ravn-player-server-service
                 port:
                   number: 4000
+          - path: /license
+            pathType: Exact
+            backend:
+              service:
+                name: ravn-app-service
+                port:
+                  number: 3000
           - path: /license/
             pathType: Exact
             backend:
