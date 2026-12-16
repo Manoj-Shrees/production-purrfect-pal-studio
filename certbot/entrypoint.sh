@@ -43,7 +43,8 @@ write_dummy() {
   openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
     -keyout "$CERT_DIR/privkey.pem" \
     -out    "$CERT_DIR/fullchain.pem" \
-    -subj   "/CN=${DOMAIN}"
+    -subj   "/CN=${DOMAIN}" \
+    -addext "subjectAltName=DNS:${DOMAIN},DNS:www.${DOMAIN},DNS:ravn.${DOMAIN},DNS:www.ravn.${DOMAIN},DNS:admin.${DOMAIN},DNS:artist.${DOMAIN},DNS:promotions.${DOMAIN}"
   echo "[Certbot] Dummy cert written."
 }
 

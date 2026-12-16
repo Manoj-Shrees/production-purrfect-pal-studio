@@ -4,7 +4,12 @@ set -e
 # ── Update & Rebuild ravn-api and sync licenses if docker is running ─────────
 if command -v docker >/dev/null 2>&1; then
   echo "[init-certs] Ensuring database compatibility and provisioning licenses..."
-  for DB in purrfectpalstudiodb ravn_db; do
+  TARGET_DB="purrfectpalstudiodb"
+  if [ -f .env ]; then
+    ENV_DB=$( (grep -E '^MYSQL_DATABASE=' .env || true) | head -n 1 | cut -d '=' -f2- | tr -d "\"'\r ")
+    [ -n "$ENV_DB" ] && TARGET_DB="$ENV_DB"
+  fi
+  for DB in "$TARGET_DB"; do
     docker exec db-c mysql --force -u adminPPS -p'Toor@PPS@77admin*' $DB << 'EOF' || true
 ALTER TABLE licenses ADD COLUMN product_type ENUM('suite', 'player', 'dm', 'remote', 'kine', 'editor') NOT NULL DEFAULT 'suite';
 ALTER TABLE licenses MODIFY COLUMN plan_type ENUM('monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual') NOT NULL DEFAULT 'monthly';
@@ -48,6 +53,10 @@ fi
 mkdir -p "$CERT_DIR"
 rm -f "$CERT_DIR/privkey.pem" "$CERT_DIR/fullchain.pem" "$CERT_DIR/cert.pem" "$CERT_DIR/chain.pem"
 
-openssl req -x509 -nodes -newkey rsa:2048 -days 1   -keyout "$CERT_DIR/privkey.pem"   -out    "$CERT_DIR/fullchain.pem"   -subj   "/CN=purrfectpal.studio"
+openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
+  -keyout "$CERT_DIR/privkey.pem" \
+  -out    "$CERT_DIR/fullchain.pem" \
+  -subj   "/CN=purrfectpal.studio" \
+  -addext "subjectAltName=DNS:purrfectpal.studio,DNS:www.purrfectpal.studio,DNS:ravn.purrfectpal.studio,DNS:www.ravn.purrfectpal.studio,DNS:admin.purrfectpal.studio,DNS:artist.purrfectpal.studio,DNS:promotions.purrfectpal.studio"
 
 echo "[init-certs] ✅ Dummy certificate written to $CERT_DIR"
