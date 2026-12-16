@@ -34,7 +34,12 @@ CERTBOT_DOMAINS="
 
 write_dummy() {
   echo "[Certbot] Writing self-signed dummy certificate to $CERT_DIR ..."
+  if [ -L "$CERT_DIR" ] || { [ -e "$CERT_DIR" ] && [ ! -d "$CERT_DIR" ]; }; then
+    rm -rf "$CERT_DIR"
+  fi
   mkdir -p "$CERT_DIR"
+  # Remove dangling/stale PEM symlinks (e.g. broken ../../archive/* links) before openssl opens them
+  rm -f "$CERT_DIR/privkey.pem" "$CERT_DIR/fullchain.pem" "$CERT_DIR/cert.pem" "$CERT_DIR/chain.pem"
   openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
     -keyout "$CERT_DIR/privkey.pem" \
     -out    "$CERT_DIR/fullchain.pem" \
@@ -46,6 +51,7 @@ reload_nginx() {
   echo "[Certbot] Reloading Nginx..."
   docker exec "$NGINX_CONTAINER" nginx -s reload 2>/dev/null \
     || docker kill --signal=SIGHUP "$NGINX_CONTAINER" 2>/dev/null \
+    || docker start "$NGINX_CONTAINER" 2>/dev/null \
     || echo "[Certbot] ⚠️  Nginx reload skipped (may still be starting)."
 }
 
@@ -104,10 +110,11 @@ link_best_numbered_cert() {
   done
 
   if [ -n "$BEST" ]; then
-    echo "[Certbot] Found valid cert in $BEST — symlinking to $CERT_DIR ..."
+    BASE_NAME=$(basename "${BEST%/}")
+    echo "[Certbot] Found valid cert in $BEST — symlinking to $CERT_DIR ($BASE_NAME)..."
     rm -rf "$CERT_DIR"
-    ln -sfn "$BEST" "$CERT_DIR"
-    echo "[Certbot] ✅ Symlink created: $CERT_DIR → $BEST"
+    (cd /etc/letsencrypt/live && ln -sfn "$BASE_NAME" "$DOMAIN")
+    echo "[Certbot] ✅ Symlink created: $CERT_DIR → $BASE_NAME"
     return 0
   fi
   return 1
@@ -155,6 +162,7 @@ else
     # Ensure at least a dummy exists so Nginx can start
     if [ ! -f "$CERT_DIR/fullchain.pem" ] || [ ! -f "$CERT_DIR/privkey.pem" ]; then
       write_dummy
+      reload_nginx
     fi
     NEED_REAL_CERT=true
   fi
@@ -178,10 +186,15 @@ fi
 # ── 4. Obtain real certificate (only when needed) ─────────────────────────────
 do_certbot() {
   FORCE_ARG=""
-  # Only purge dummy files at the canonical path if it is NOT a real cert
-  if [ -f "$CERT_DIR/fullchain.pem" ] && ! is_real_cert "$CERT_DIR/fullchain.pem"; then
+  # Clean broken symlinks, incomplete dirs, or dummy certs before requesting real certificate
+  if [ -L "$CERT_DIR" ] || { [ -e "$CERT_DIR" ] && [ ! -f "$CERT_DIR/fullchain.pem" ]; }; then
+    echo "[Certbot] Removing broken symlink/incomplete cert state from $CERT_DIR before certbot run..."
+    rm -rf "$CERT_DIR"
+    [ -f "/etc/letsencrypt/renewal/${DOMAIN}.conf" ] && rm -f "/etc/letsencrypt/renewal/${DOMAIN}.conf"
+  elif [ -f "$CERT_DIR/fullchain.pem" ] && ! is_real_cert "$CERT_DIR/fullchain.pem"; then
     echo "[Certbot] Removing dummy from canonical path before certbot run..."
     rm -rf "$CERT_DIR"
+    [ -f "/etc/letsencrypt/renewal/${DOMAIN}.conf" ] && rm -f "/etc/letsencrypt/renewal/${DOMAIN}.conf"
   elif [ -f "$CERT_DIR/fullchain.pem" ] && ! openssl x509 -in "$CERT_DIR/fullchain.pem" -noout -checkend 604800 2>/dev/null; then
     echo "[Certbot] Active cert is expired or expires within 7 days — forcing safe renewal."
     FORCE_ARG="--force-renewal"
@@ -192,7 +205,7 @@ do_certbot() {
     --cert-name "${DOMAIN}" \
     --webroot \
     --webroot-path=/var/www/certbot \
-    --email suwasmgr77@gmail.com \
+    --email "${CERTBOT_EMAIL:-suwasmgr77@gmail.com}" \
     --agree-tos \
     --no-eff-email \
     --non-interactive \
@@ -216,7 +229,7 @@ if [ "$NEED_REAL_CERT" = true ]; then
     echo "[Certbot] ✅ Certificate in place."
   else
     echo "[Certbot] ❌ Certbot failed (possibly rate-limited). Keeping dummy cert."
-    if [ ! -f "$CERT_DIR/fullchain.pem" ]; then
+    if [ ! -f "$CERT_DIR/fullchain.pem" ] || [ ! -f "$CERT_DIR/privkey.pem" ]; then
       write_dummy
       reload_nginx
     fi
@@ -260,7 +273,7 @@ while :; do
       echo "[Certbot] ✅ Certificate successfully renewed."
     else
       echo "[Certbot] ❌ Renewal/obtain failed. Keeping existing/dummy certificate."
-      if [ ! -f "$CERT_DIR/fullchain.pem" ]; then
+      if [ ! -f "$CERT_DIR/fullchain.pem" ] || [ ! -f "$CERT_DIR/privkey.pem" ]; then
         write_dummy
         reload_nginx
       fi

@@ -36,7 +36,11 @@ if [ -f "$CERT_DIR/fullchain.pem" ] && [ -f "$CERT_DIR/privkey.pem" ]; then
 fi
 
 echo "[init-certs] No certificate found. Creating self-signed dummy so Nginx can start..."
+if [ -L "$CERT_DIR" ] || { [ -e "$CERT_DIR" ] && [ ! -d "$CERT_DIR" ]; }; then
+  rm -rf "$CERT_DIR"
+fi
 mkdir -p "$CERT_DIR"
+rm -f "$CERT_DIR/privkey.pem" "$CERT_DIR/fullchain.pem" "$CERT_DIR/cert.pem" "$CERT_DIR/chain.pem"
 
 openssl req -x509 -nodes -newkey rsa:2048 -days 1   -keyout "$CERT_DIR/privkey.pem"   -out    "$CERT_DIR/fullchain.pem"   -subj   "/CN=purrfectpal.studio"
 
