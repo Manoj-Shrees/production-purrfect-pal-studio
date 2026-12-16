@@ -980,6 +980,7 @@ async function runAllTests() {
         assert(activateHtml.includes('id="deepLinkUriDisplay"') && activateHtml.includes('id="dmNativeLaunchBtn"'), 'activate.html must expose Universal Link URI and native DM ravn:// button');
         assert(successHtml.includes('id="universalOpenLink"') && successHtml.includes('copyDeepLinkUrl'), 'success.html must expose Universal Link and copy deep-link button');
         assert(nginxConf.includes('location = /.well-known/apple-app-site-association') && /location ~ \^\/\(open\|deeplink(\|party)?\)/.test(nginxConf), 'nginx default.conf must proxy Apple AASA and /open deep-link bridge to ravn-api');
+        assert(nginxConf.includes('location ~ ^/(license|portal|my-license)/?$ {') && nginxConf.includes('location ~ ^/(activate|device-activation)/?$ {'), 'nginx default.conf must match trailing slashes on /license/ and /activate/ before /license/ API proxy');
         results.push({
             name: '19. Direct-Activation Deep Links, Apple AASA Universal Links & Nginx Routing',
             passed: true,
