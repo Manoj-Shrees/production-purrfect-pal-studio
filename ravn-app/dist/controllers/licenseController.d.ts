@@ -14,6 +14,11 @@ export declare class LicenseController {
      */
     static lookup(req: Request, res: Response): Promise<void>;
     /**
+     * POST /api/v1/license/verify
+     * Verifies an Ed25519 digital signature AND authoritative DB status (revocation, expiry, product scope, device seat)
+     */
+    static verify(req: Request, res: Response): Promise<void>;
+    /**
      * GET /api/v1/license/public-key
      * Returns the server's Ed25519 public key for client-side offline verification
      */

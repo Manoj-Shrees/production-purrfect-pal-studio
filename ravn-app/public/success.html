@@ -1,210 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment Successful — Ravn for Mac</title>
-  <link rel="icon" type="image/png" href="/assets/app-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04060c">
+  <title>Payment Complete — RAVN License Provisioned</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+
   <style>
-    :root {
-      --bg-dark: #030712;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      --border-card: rgba(255, 255, 255, 0.1);
-      --accent-blue: #38bdf8;
-      --accent-purple: #818cf8;
-      --accent-green: #34d399;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.2) 0%, transparent 60%),
-        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.15) 0%, transparent 50%);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
+    .success-main {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 46px 20px 68px;
+      position: relative;
+      z-index: 5;
     }
 
     .success-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-radius: 24px;
+      background: var(--apple-card-bg);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--apple-border);
+      box-shadow: var(--apple-specular), 0 36px 90px rgba(2, 4, 12, 0.66);
+      border-radius: 28px;
       padding: 44px 36px;
-      max-width: 580px;
+      max-width: 600px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-      animation: fadeIn 0.4s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .check-icon {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: rgba(52, 211, 153, 0.15);
-      border: 2px solid var(--accent-green);
+      background: rgba(48, 209, 88, 0.14);
+      border: 1.5px solid rgba(48, 209, 88, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 20px;
-      font-size: 32px;
-      color: var(--accent-green);
-      box-shadow: 0 0 30px rgba(52, 211, 153, 0.3);
+      color: var(--apple-emerald);
+    }
+
+    .product-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.15);
+      border: 1px solid rgba(41, 151, 255, 0.36);
+      color: #64b5ff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
-      background: linear-gradient(135deg, #ffffff 40%, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin: 0 0 10px 0;
     }
 
-    p.subtitle {
-      color: var(--text-muted);
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 24px;
+    .subtitle {
+      color: var(--apple-text-secondary);
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0 0 26px 0;
     }
 
     .license-box {
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
+      background: #0a0a0c;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
       text-align: left;
     }
 
     .license-label {
       font-size: 11px;
-      font-weight: 800;
-      color: var(--accent-blue);
-      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: #64b5ff;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .key-display {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 700;
+      font-family: var(--apple-font-mono);
+      font-size: 16.5px;
+      font-weight: 600;
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px dashed rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      letter-spacing: 1px;
+      gap: 12px;
+      letter-spacing: 0.05em;
+      word-break: break-all;
     }
 
     .copy-btn {
+      flex-shrink: 0;
       background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--apple-text-primary);
       font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 6px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      font-family: inherit;
     }
 
     .copy-btn:hover {
-      background: var(--accent-purple);
+      background: var(--apple-blue);
+      border-color: var(--apple-blue);
     }
 
     .btn-action-primary {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      padding: 15px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6366f1, #38bdf8);
-      color: white;
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: var(--apple-blue);
+      color: #ffffff;
       text-decoration: none;
-      font-weight: 800;
+      font-weight: 600;
       font-size: 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
-      transition: all 0.2s ease;
+      margin-bottom: 14px;
+      transition: background 0.18s ease, transform 0.16s ease;
       cursor: pointer;
       border: none;
+      font-family: inherit;
     }
 
     .btn-action-primary:hover {
+      background: var(--apple-blue-hover);
       transform: translateY(-1px);
-      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.6);
     }
 
-    .btn-action-secondary {
-      display: inline-block;
-      padding: 10px 20px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 13px;
-      transition: all 0.2s ease;
+    .secondary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .btn-action-secondary:hover {
-      color: white;
-      background: rgba(255, 255, 255, 0.1);
+    .steps-panel {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+
+    .steps-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--apple-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
     }
 
     .steps-list {
-      text-align: left;
-      font-size: 12.5px;
-      color: #cbd5e1;
-      line-height: 1.6;
-      margin-top: 16px;
-      padding-left: 20px;
+      font-size: 13px;
+      color: var(--apple-text-secondary);
+      line-height: 1.68;
+      padding-left: 18px;
+      margin: 0;
     }
 
     .steps-list li {
       margin-bottom: 6px;
     }
 
+    .steps-list strong {
+      color: var(--apple-text-primary);
+    }
+
     .spinner {
       display: inline-block;
-      width: 20px;
-      height: 20px;
-      border: 3px solid rgba(255,255,255,0.3);
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
       border-radius: 50%;
-      border-top-color: white;
-      animation: spin 1s ease-in-out infinite;
+      border-top-color: #ffffff;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .spinner {
+        animation: spin 0.9s linear infinite;
+      }
     }
 
     @keyframes spin {
@@ -212,57 +231,232 @@
     }
   </style>
 </head>
-<body>
-  <div class="success-card">
-    <div class="check-icon">✓</div>
-    <h1>Payment Complete!</h1>
-    <p class="subtitle">Thank you for supporting Ravn. Your cryptographically signed license has been provisioned.</p>
 
-    <div class="license-box" id="licenseBox">
-      <div class="license-label">
-        <span id="planNameLabel">⚡️ Your License Key</span>
-        <span id="seatInfoLabel" style="color: var(--text-muted); font-weight: normal;">Ed25519 Signed</span>
-      </div>
-      <div class="key-display" id="keyContainer">
-        <span id="licenseKeyText"><div class="spinner"></div> Generating key...</span>
-        <button class="copy-btn" id="copyBtn" onclick="copyLicenseKey()">Copy Key</button>
-      </div>
-    </div>
+<body class="apple-theme">
 
-    <button class="btn-action-primary" id="activateBtn" onclick="launchMacActivation()">
-      ⚡️ 1-Click Activate in Ravn for Mac
-    </button>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
 
-    <div style="display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-      <a href="/assets/macos/Ravn-Universal.dmg" class="btn-action-secondary" style="display: inline-flex; align-items: center; gap: 6px;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Ravn DMG
+  <!-- Unified Apple Global Navigation (44px) -->
+  <header class="apple-global-nav">
+    <div class="apple-global-nav-inner">
+      <a href="/" class="apple-nav-logo">
+        <span class="brand-logo-glass">
+          <img src="/assets/logo.png" alt="" class="apple-nav-logo-icon">
+        </span>
+        <span class="apple-nav-brand-name">RAVN</span>
       </a>
-      <a href="/activate" class="btn-action-secondary" id="portalLink">License Portal ↗</a>
-      <a href="/" class="btn-action-secondary">Home</a>
-    </div>
 
-    <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <div style="font-size: 12px; font-weight: 700; color: #94a3b8; text-align: left; margin-bottom: 6px;">
-        💡 Instructions:
+      <nav class="apple-nav-menu" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/license">License Hub</a>
+        <a href="/activate">Activate</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+
+      <div class="apple-nav-actions">
+        <a href="/activate" class="apple-btn-secondary"
+          style="color: #30d158 !important; border-color: rgba(48, 209, 88, 0.35);">Activate Device</a>
+        <button type="button" class="apple-mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()"
+          aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
       </div>
-      <ol class="steps-list">
-        <li>Click <strong>1-Click Activate</strong> above to instantly unlock Ravn on this Mac.</li>
-        <li>Haven't installed Ravn yet? Download the DMG package above — your license is permanently saved in your email and can be activated anytime.</li>
-      </ol>
     </div>
-  </div>
+  </header>
+
+  <nav class="apple-mobile-drawer" id="mobileDrawer" aria-label="Mobile">
+    <a href="/" onclick="toggleMobileMenu()">Ecosystem Overview</a>
+    <a href="/#player-pro" onclick="toggleMobileMenu()">RAVN Player Pro</a>
+    <a href="/#dm-turbo" onclick="toggleMobileMenu()">RAVN DM Turbo</a>
+    <a href="/#remote-play" onclick="toggleMobileMenu()">RAVN Remote Play &amp; Pro+</a>
+    <a href="/license" onclick="toggleMobileMenu()">Commercial License Hub</a>
+    <a href="/activate" onclick="toggleMobileMenu()">Device Activation Terminal</a>
+    <a href="/privacy" onclick="toggleMobileMenu()">Privacy Policy &amp; Terms</a>
+    <div class="mobile-drawer-cta-row">
+      <a href="/license" class="apple-btn-primary" onclick="toggleMobileMenu()">Buy License</a>
+      <a href="/activate" class="apple-btn-secondary" onclick="toggleMobileMenu()">Activate Seat</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="success-main">
+    <section class="success-card" aria-live="polite">
+      <div class="check-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+
+      <div class="product-pill" id="productPill">Ed25519 Signed License</div>
+      <h1 id="headlineText" tabindex="-1">Payment Complete</h1>
+      <p class="subtitle" id="subtitleText">
+        Thank you for choosing RAVN. Your cryptographically signed license key has been provisioned and linked to your email.
+      </p>
+
+      <div class="license-box" id="licenseBox">
+        <div class="license-label">
+          <span id="planNameLabel">Your License Key</span>
+          <span id="seatInfoLabel" style="color: var(--apple-text-tertiary); font-weight: 500; text-transform: none; letter-spacing: 0;">Ed25519 Offline Verified</span>
+        </div>
+        <div class="key-display" id="keyContainer">
+          <span id="licenseKeyText"><span class="spinner" aria-hidden="true"></span>Provisioning key...</span>
+          <button type="button" class="copy-btn" id="copyBtn" onclick="copyLicenseKey()">Copy Key</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-action-primary" id="activateBtn" onclick="launchMacActivation()">
+        1-Click Activate in RAVN
+      </button>
+
+      <div class="secondary-actions">
+        <a href="/open/activate" class="apple-btn-secondary" id="universalOpenLink" style="padding: 9px 16px;">Universal App Link</a>
+        <button type="button" class="apple-btn-secondary" id="copyDeepLinkBtn" onclick="copyDeepLinkUrl()" style="padding: 9px 16px;">Copy Deep Link</button>
+        <a href="/activate" class="apple-btn-secondary" id="portalLink" style="padding: 9px 16px;">Device Activation</a>
+        <a href="/license?tab=manage" class="apple-btn-secondary" id="manageLink" style="padding: 9px 16px;">Manage Seats</a>
+      </div>
+
+      <div class="steps-panel">
+        <div class="steps-title">Next Steps</div>
+        <ol class="steps-list">
+          <li>Click <strong>1-Click Activate</strong> above to open your RAVN app and bind your Ed25519 license immediately.</li>
+          <li>Need offline or manual binding? Open <strong>Device Activation</strong> to export a hardware-bound <code>.ravnlicense</code> file.</li>
+          <li>A copy of your Stripe receipt and license key has also been sent to your checkout email.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Apple Footer -->
+  <footer class="apple-footer">
+    <div class="apple-footer-inner">
+      <div class="apple-footer-brand">
+        <div class="apple-footer-brand-left">
+          <span class="brand-logo-glass apple-footer-brand-logo">
+            <img src="/assets/logo.png" alt="RAVN">
+          </span>
+          <div>
+            <div class="apple-footer-brand-name">RAVN</div>
+            <div class="apple-footer-brand-tag">Purrfect Pal Studio • Native Apple Silicon Ecosystem</div>
+          </div>
+        </div>
+        <div class="apple-footer-brand-meta">PLAYER PRO 8K • DM TURBO • REMOTE PLAY</div>
+      </div>
+      <div class="apple-footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>Copyright © 2026 Purrfect Pal Studio. All rights reserved.</div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="/">Overview</a>
+          <a href="/license">License Hub</a>
+          <a href="/activate">Activate</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/privacy#terms">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="apple-toast" id="successToast" role="status" aria-live="polite"></div>
 
   <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        btn.textContent = open ? '✕' : '☰';
+      }
+    }
+
+    const PRODUCT_META = {
+      player: { name: 'RAVN Player Pro', scheme: 'ravn-player', cta: '1-Click Activate in RAVN Player Pro' },
+      dm: { name: 'RAVN DM Turbo', scheme: 'ravn', cta: '1-Click Activate in RAVN DM Turbo' },
+      remote: { name: 'RAVN Remote Play', scheme: 'ravnremote', cta: '1-Click Activate in RAVN Remote Play' },
+      kine: { name: 'RAVN Kine AI Studio', scheme: 'ravn-kine', cta: '1-Click Activate in RAVN Kine AI Studio' },
+      editor: { name: 'RAVN Video Editor FX', scheme: 'ravn-editor', cta: '1-Click Activate in RAVN Video Editor FX' },
+      suite: { name: 'All RAVN Products', scheme: 'ravn', cta: '1-Click Activate All RAVN Apps' }
+    };
+
+    const PLAN_LABELS = {
+      monthly: 'PRO MONTHLY',
+      annual: 'PRO ANNUAL',
+      lifetime: 'PRO LIFETIME',
+      family: 'STUDIO FLEET (5 SEATS)',
+      proplus_monthly: 'PRO+ 5G RELAY MONTHLY',
+      proplus_annual: 'PRO+ 5G RELAY YEARLY',
+      trial: '7-DAY TRIAL'
+    };
+
     let currentKey = '';
     let currentEmail = '';
+    let currentProduct = 'player';
+
+    function resolveProductMeta(productType) {
+      return PRODUCT_META[productType] || PRODUCT_META.player;
+    }
+
+    function formatTierLabel(planTier) {
+      const key = String(planTier || '').toLowerCase();
+      return PLAN_LABELS[key] || (planTier ? String(planTier).toUpperCase() : 'PRO');
+    }
+
+    function showSuccessToast(msg) {
+      const el = document.getElementById('successToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('visible'), 2800);
+    }
+
+    function applyLicenseDetails(data) {
+      currentKey = data.licenseKey || '';
+      currentEmail = data.customerEmail || '';
+      currentProduct = (data.productType && PRODUCT_META[data.productType]) ? data.productType : 'player';
+
+      const meta = resolveProductMeta(currentProduct);
+      const tierLabel = formatTierLabel(data.planTier);
+
+      document.getElementById('productPill').textContent = `${meta.name} · ${tierLabel}`;
+      document.getElementById('planNameLabel').textContent = `${meta.name} (${tierLabel})`;
+      document.getElementById('licenseKeyText').textContent = currentKey;
+      document.getElementById('activateBtn').textContent = meta.cta;
+
+      const query = `?product=${encodeURIComponent(currentProduct)}&key=${encodeURIComponent(currentKey)}&email=${encodeURIComponent(currentEmail)}`;
+      document.getElementById('portalLink').href = `/activate${query}`;
+      document.getElementById('manageLink').href = `/license?tab=manage&key=${encodeURIComponent(currentKey)}#manage`;
+      const uLink = document.getElementById('universalOpenLink');
+      if (uLink) {
+        const uPath = currentProduct === 'suite' ? '/open/activate' : `/open/${encodeURIComponent(currentProduct)}/activate`;
+        uLink.href = `${uPath}?key=${encodeURIComponent(currentKey)}&email=${encodeURIComponent(currentEmail)}${currentProduct === 'suite' ? '&product=suite' : ''}`;
+      }
+
+      if (currentEmail) {
+        document.getElementById('seatInfoLabel').textContent = `Linked to ${currentEmail}`;
+      }
+    }
 
     window.addEventListener('DOMContentLoaded', async () => {
       const params = new URLSearchParams(window.location.search);
       const sessionId = params.get('session_id');
+      const keyParam = params.get('key');
+      const productParam = params.get('product');
+      const emailParam = params.get('email');
+      const planParam = params.get('plan');
 
       if (!sessionId) {
-        document.getElementById('licenseKeyText').textContent = 'RAVN-PRO-LIFETIME-ACTIVE';
+        if (keyParam) {
+          applyLicenseDetails({
+            licenseKey: keyParam.trim().toUpperCase(),
+            customerEmail: emailParam || '',
+            productType: productParam || 'player',
+            planTier: planParam || 'ACTIVE'
+          });
+        } else {
+          document.getElementById('headlineText').textContent = 'Retrieve Your License';
+          document.getElementById('subtitleText').textContent = 'No active Stripe checkout session was found in this URL. Look up your existing RAVN key by email or activate directly.';
+          document.getElementById('licenseKeyText').textContent = 'Check your email or use License Lookup';
+          document.getElementById('activateBtn').textContent = 'Open Device Activation Terminal';
+          document.getElementById('activateBtn').onclick = () => { window.location.href = '/activate'; };
+          document.getElementById('copyBtn').style.display = 'none';
+        }
         return;
       }
 
@@ -271,46 +465,59 @@
         const data = await res.json();
 
         if (data.success && data.licenseKey) {
-          currentKey = data.licenseKey;
-          currentEmail = data.customerEmail || '';
-          document.getElementById('licenseKeyText').textContent = data.licenseKey;
-          if (data.planTier) {
-            document.getElementById('planNameLabel').textContent = `⚡️ Ravn ${data.planTier.toUpperCase()} License`;
-          }
-          document.getElementById('portalLink').href = `/activate?key=${encodeURIComponent(data.licenseKey)}&email=${encodeURIComponent(currentEmail)}`;
-
-          // Seamless auto 1-click activation deep link
-          setTimeout(() => {
-            launchMacActivation();
-          }, 800);
+          applyLicenseDetails(data);
+          setTimeout(() => { launchMacActivation(); }, 800);
         } else {
-          document.getElementById('licenseKeyText').textContent = 'Receipt sent to email inbox';
+          document.getElementById('licenseKeyText').textContent = 'Receipt & key sent to your email';
+          document.getElementById('activateBtn').textContent = 'Open License Hub';
+          document.getElementById('activateBtn').onclick = () => { window.location.href = '/license?tab=manage'; };
         }
-      } catch (err) {
-        document.getElementById('licenseKeyText').textContent = 'Receipt sent to email inbox';
+      } catch (_) {
+        document.getElementById('licenseKeyText').textContent = 'Receipt & key sent to your email';
       }
     });
 
     function copyLicenseKey() {
       const text = currentKey || document.getElementById('licenseKeyText').textContent;
-      if (!text || text.includes('...')) return;
-      navigator.clipboard.writeText(text);
+      if (!text || text.includes('Provisioning') || text.includes('Check your email')) return;
       const btn = document.getElementById('copyBtn');
-      btn.textContent = '✓ Copied!';
-      setTimeout(() => { btn.textContent = 'Copy Key'; }, 2500);
+      const markCopied = () => {
+        btn.textContent = 'Copied';
+        showSuccessToast('License key copied to clipboard.');
+        setTimeout(() => { btn.textContent = 'Copy Key'; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
+      }
+    }
+
+    function copyDeepLinkUrl() {
+      if (!currentKey) return;
+      const uPath = currentProduct === 'suite' ? '/open/activate' : `/open/${encodeURIComponent(currentProduct)}/activate`;
+      const url = `${window.location.origin}${uPath}?key=${encodeURIComponent(currentKey)}&email=${encodeURIComponent(currentEmail)}${currentProduct === 'suite' ? '&product=suite' : ''}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showSuccessToast('Universal Activation Deep Link copied.')).catch(() => {});
+      }
     }
 
     function launchMacActivation() {
-      const key = currentKey || document.getElementById('licenseKeyText').textContent;
-      const url = `ravn://activate?key=${encodeURIComponent(key)}&email=${encodeURIComponent(currentEmail)}`;
+      if (!currentKey) {
+        window.location.href = '/activate';
+        return;
+      }
+      const meta = resolveProductMeta(currentProduct);
+      const url = `${meta.scheme}://activate?key=${encodeURIComponent(currentKey)}&email=${encodeURIComponent(currentEmail)}&product=${encodeURIComponent(currentProduct)}`;
       const iframe = document.createElement('iframe');
+      iframe.title = 'Launch native RAVN application';
       iframe.style.display = 'none';
       iframe.src = url;
       document.body.appendChild(iframe);
       setTimeout(() => {
-        try { document.body.removeChild(iframe); } catch(e) {}
+        try { document.body.removeChild(iframe); } catch (_) {}
       }, 2500);
     }
   </script>
+  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
 </body>
+
 </html>

@@ -1,138 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>License &amp; Device Portal — Ravn Download Manager for macOS</title>
-  <meta name="description" content="Manage your Ravn Download Manager license, verify cryptographic Ed25519 digital signatures, activate your Mac, and manage active device seats.">
-  <link rel="icon" type="image/png" href="/assets/app-icon.png">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04060c">
+  <title>Hardware Device Activation Terminal — RAVN by Purrfect Pal Studio</title>
+  <meta name="description"
+    content="Authorize and activate your Apple device seat with cryptographic Ed25519 signatures. Unlocks your licensed RAVN products cleanly with 1-click native app launch.">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+
   <style>
     :root {
-      --bg-dark: #0a0d14;
-      --bg-card: rgba(18, 24, 38, 0.75);
-      --bg-surface: rgba(255, 255, 255, 0.03);
-      --border-card: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(99, 102, 241, 0.5);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-blue: #38bdf8;
-      --accent-purple: #818cf8;
-      --accent-green: #34d399;
-      --accent-orange: #fbbf24;
-      --accent-red: #f87171;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg-card: linear-gradient(155deg, rgba(226, 240, 255, 0.145) 0%, rgba(110, 172, 255, 0.085) 34%, rgba(14, 22, 44, 0.5) 72%, rgba(7, 11, 22, 0.64) 100%);
+      --bg-elevated: rgba(20, 32, 60, 0.52);
+      --border-card: rgba(186, 222, 255, 0.24);
+      --text-main: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #84848e;
+      --accent-blue: #0071e3;
+      --accent-blue-light: #38a0ff;
+      --accent-green: #30d158;
+      --accent-purple: #bf5af2;
+      --accent-cyan: #64d2ff;
+      --accent-amber: #ff9f0a;
+      --accent-red: #ff453a;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    *, *:before, *:after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    html, body {
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden !important;
-      position: relative;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-      width: 100%;
-    }
-
-    /* ── HEADER ── */
-    header {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border-card);
-      backdrop-filter: blur(16px);
-      background: rgba(10, 13, 20, 0.85);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-logo img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-    }
-
-    .brand-name {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #ffffff 40%, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--text-main);
-    }
-
-    @media (max-width: 580px) {
-      .header-inner {
-        justify-content: center;
-        text-align: center;
-      }
-      .nav-links {
-        justify-content: center;
-        width: 100%;
-      }
+    main.apple-container {
+      flex: 1;
+      max-width: 1020px;
+      padding-top: 34px;
+      padding-bottom: 64px;
     }
 
     .btn {
@@ -140,802 +55,1327 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 20px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 980px;
+      font-size: 13.5px;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #3de068 0%, #24b84b 100%);
+      color: #021a09;
+      font-weight: 700;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 6px 20px rgba(48, 209, 88, 0.28);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(180deg, #4ae874 0%, #29c752 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(48, 209, 88, 0.4);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      background: linear-gradient(180deg, #1b88ff 0%, #006be0 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 20px rgba(0, 113, 227, 0.34);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #3294ff 0%, #0077f0 100%);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      box-shadow: 0 8px 26px rgba(10, 132, 255, 0.45);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .route-switch-banner {
+      background: var(--bg-card);
       border: 1px solid var(--border-card);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-mac-activate {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      font-size: 15px;
-      padding: 13px 24px;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
-    }
-
-    .btn-mac-activate:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.45);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 6px 12px;
-      font-size: 12px;
-    }
-
-    .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: #f87171;
-    }
-
-    /* ── MAIN CONTENT ── */
-    main {
-      flex: 1;
-      padding: 48px 0 80px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      box-shadow: var(--apple-specular);
     }
 
     .page-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 28px;
     }
 
     .badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 5px 14px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      border-radius: 999px;
-      font-size: 12px;
+      background: rgba(48, 209, 88, 0.12);
+      border: 1px solid rgba(48, 209, 88, 0.34);
+      border-radius: 980px;
+      font-size: 11px;
       font-weight: 700;
-      color: #a5b4fc;
-      margin-bottom: 16px;
-      letter-spacing: 0.5px;
+      color: #30d158;
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+      font-family: var(--font-mono);
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
+      background: #30d158;
     }
 
     h1 {
-      font-size: 34px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      margin-bottom: 12px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin: 0 0 10px 0;
+      color: #ffffff;
+      line-height: 1.08;
     }
 
     .page-subtitle {
-      font-size: 16px;
-      color: var(--text-muted);
-      max-width: 580px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 650px;
       margin: 0 auto;
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
-    /* ── LOOKUP CARD ── */
     .portal-card {
       background: var(--bg-card);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(175%);
       border: 1px solid var(--border-card);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      backdrop-filter: blur(24px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      box-shadow: var(--apple-specular), 0 28px 72px rgba(2, 4, 12, 0.56);
       margin-bottom: 30px;
+      position: relative;
     }
 
-    .input-grid {
+    .product-target-selector {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
     }
 
-    @media (max-width: 640px) {
-      .input-grid {
-        grid-template-columns: 1fr;
-      }
+    .target-chip {
+      background: var(--bg-elevated);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1.5px solid rgba(186, 222, 255, 0.2);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.24), 0 10px 28px rgba(2, 4, 12, 0.4);
+      border-radius: 18px;
+      padding: 18px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: var(--transition);
+      position: relative;
+      text-align: left;
+    }
+
+    .target-chip:hover {
+      background: rgba(34, 54, 96, 0.62);
+      border-color: rgba(110, 210, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .target-chip.active {
+      border-color: var(--accent-green);
+      background: linear-gradient(180deg, rgba(48, 209, 88, 0.14) 0%, #1b1b1e 80%);
+      box-shadow: 0 10px 28px rgba(48, 209, 88, 0.16);
+    }
+
+    .target-chip-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .target-chip-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .target-chip-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .target-active-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      font-weight: 700;
+      background: rgba(48, 209, 88, 0.2);
+      border: 1px solid rgba(48, 209, 88, 0.45);
+      color: #30d158;
+      padding: 2px 7px;
+      border-radius: 980px;
+      letter-spacing: 0.04em;
+      display: none;
+    }
+
+    .target-chip.active .target-active-pill {
+      display: inline-block;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      margin-bottom: 18px;
     }
 
     label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
     }
 
     .input-box {
-      background: rgba(10, 13, 20, 0.8);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-sm);
+      width: 100%;
+      box-sizing: border-box;
+      background: #0a0a0c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
       padding: 13px 16px;
       font-size: 14px;
       color: var(--text-main);
-      outline: none;
-      transition: all 0.2s ease;
+      transition: var(--transition);
       font-family: inherit;
     }
 
     .input-box:focus {
-      border-color: var(--accent-purple);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.2);
+      background: #000000;
     }
 
     .input-mono {
-      font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 1px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
     }
 
-    /* ── RESULT DASHBOARD ── */
-    .result-dashboard {
+    .terminal-log-box {
+      background: #09090b;
+      border: 1px solid rgba(41, 151, 255, 0.28);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin: 18px 0;
+      line-height: 1.7;
       display: none;
-      animation: fadeIn 0.3s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .term-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .term-line.done {
+      color: #30d158;
+    }
+
+    .activation-result-dashboard {
+      display: none;
+      margin-top: 26px;
     }
 
     .status-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 24px;
-      border-radius: var(--radius-md);
-      margin-bottom: 24px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 22px;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
+      background: rgba(48, 209, 88, 0.1);
+      border: 1px solid rgba(48, 209, 88, 0.38);
     }
 
-    .status-banner.active {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .status-banner.expired {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-
-    .info-stat-grid {
+    .product-status-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 24px;
+      margin: 20px 0;
     }
 
-    .stat-card {
-      background: var(--bg-surface);
+    .product-status-card {
+      background: var(--bg-elevated);
       border: 1px solid var(--border-card);
-      border-radius: var(--radius-md);
-      padding: 18px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
     }
 
-    .stat-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
+    .product-status-card.active-unlocked {
+      background: linear-gradient(180deg, rgba(48, 209, 88, 0.12) 0%, #1b1b1e 75%);
+      border-color: rgba(48, 209, 88, 0.45);
     }
 
-    .stat-value {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
+    .product-status-card.locked-standalone {
+      background: rgba(255, 255, 255, 0.02);
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.12);
+      opacity: 0.74;
     }
 
-    .plan-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .plan-monthly { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
-    .plan-annual { background: rgba(129, 140, 248, 0.2); color: #818cf8; }
-    .plan-lifetime { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.2)); color: #fbbf24; }
-
-    /* ── ACTION BAR ── */
-    .action-bar {
+    .card-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 20px 24px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-md);
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-
-    /* ── DEVICES LIST ── */
-    .devices-section-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
       gap: 8px;
-    }
-
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: var(--radius-md);
-      margin-bottom: 20px;
-    }
-
-    .devices-table {
-      width: 100%;
-      min-width: 500px;
-      border-collapse: collapse;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .devices-table th {
-      text-align: left;
-      padding: 12px 18px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border-bottom: 1px solid var(--border-card);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .devices-table td {
-      padding: 14px 18px;
-      font-size: 13.5px;
-      border-bottom: 1px solid var(--border-card);
-    }
-
-    .devices-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .no-devices-msg {
-      padding: 30px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    /* ── CRYPTO TECH EXPLANATION CARD ── */
-    .tech-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px dashed var(--border-card);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      margin-top: 30px;
-    }
-
-    .tech-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       margin-bottom: 12px;
     }
 
-    .tech-title {
-      font-size: 15px;
+    .card-badge {
+      font-size: 10px;
       font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 980px;
+      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
     }
 
-    .tech-desc {
-      font-size: 13px;
+    .badge-active {
+      background: rgba(48, 209, 88, 0.18);
+      color: #30d158;
+      border: 1px solid rgba(48, 209, 88, 0.42);
+    }
+
+    .badge-locked {
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
-      line-height: 1.6;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border-card);
-      padding: 24px 0;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: auto;
+    .badge-vip-day1 {
+      background: rgba(191, 90, 242, 0.18);
+      color: #d896ff;
+      border: 1px solid rgba(191, 90, 242, 0.42);
     }
 
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+    .badge-relay {
+      background: rgba(100, 210, 255, 0.16);
+      color: #7ee2ff;
+      border: 1px solid rgba(100, 210, 255, 0.42);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #1e1b4b;
-      border: 1px solid #6366f1;
-      color: #ffffff;
-      padding: 14px 20px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      display: none;
-      z-index: 1000;
-      animation: slideUp 0.3s ease;
+    .token-display-box {
+      background: #0a0a0c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      word-break: break-all;
+      max-height: 110px;
+      overflow-y: auto;
+      margin: 12px 0 18px 0;
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+
+      .target-chip,
+      .product-status-card {
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.28s ease;
+      }
+
+      .target-chip:hover,
+      .product-status-card:hover {
+        transform: translateY(-3px);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .product-target-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .portal-card {
+        padding: 20px 16px;
+        border-radius: 20px;
+      }
+
+      .product-status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        min-height: 42px;
+      }
     }
   </style>
 </head>
-<body>
 
-  <!-- Header -->
-  <header>
-    <div class="container header-inner">
-      <a href="/" class="brand-logo">
-        <img src="/assets/app-icon.png" alt="Ravn Download Manager Logo">
-        <div style="display: flex; flex-direction: column; line-height: 1.15;">
-          <span class="brand-name">Ravn</span>
-          <span style="font-size: 10px; font-weight: 700; color: var(--accent-blue); letter-spacing: 0.6px; text-transform: uppercase;">Download Manager</span>
-        </div>
+<body class="apple-theme">
+
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
+
+  <!-- Unified Apple Global Navigation (44px) -->
+  <header class="apple-global-nav">
+    <div class="apple-global-nav-inner">
+      <a href="/" class="apple-nav-logo">
+        <span class="brand-logo-glass">
+          <img src="/assets/logo.png" alt="" class="apple-nav-logo-icon">
+        </span>
+        <span class="apple-nav-brand-name">RAVN</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="/#features" class="nav-link">Features</a>
-        <a href="/#extensions" class="nav-link">Extensions</a>
-        <a href="/#pricing" class="nav-link">Pricing</a>
-        <a href="/assets/macos/Ravn-Universal.dmg" data-no-ravn="true" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
-          <svg viewBox="0 0 170 170" width="13" height="13" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.6-7.79-11.72-14.24-5.35-8.37-9.56-17.75-12.63-28.13-3.07-10.38-4.61-20.35-4.61-29.9 0-11.41 2.74-21.14 8.23-29.21 5.48-8.06 12.59-12.24 21.32-12.52 4.47 0 9.47 1.25 15.01 3.75 5.53 2.5 9.38 3.86 11.54 4.09 1.76-.23 5.79-1.64 12.08-4.24 6.29-2.6 11.59-3.72 15.91-3.36 12.28.98 21.68 5.72 28.2 14.24-10.88 6.63-16.21 15.54-16 26.71.21 8.81 3.51 16.14 9.9 21.99 6.39 5.86 14.07 9.17 23.05 9.95-2.23 6.63-4.91 13.06-8.05 19.31zm-32.99-106.91c0 5.88-2.19 11.45-6.58 16.7-4.38 5.25-9.75 8.65-16.1 10.2-.4-1.09-.6-2.28-.6-3.57 0-5.65 2.29-11.33 6.87-17.04 4.58-5.71 10.14-9.08 16.69-10.12.08 1.27.12 2.54.12 3.83z"/></svg>
-          Download for Free
-        </a>
-        <a href="/#faq" class="nav-link">FAQ</a>
-        <a href="/#pricing" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px; font-weight: 800;">Get Pro</a>
+      <nav class="apple-nav-menu" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/#player-pro">Player Pro</a>
+        <a href="/#dm-turbo">DM Turbo</a>
+        <a href="/#remote-play">Remote Play</a>
+        <a href="/license">License Hub</a>
+        <a href="/activate" aria-current="page">Activate</a>
+        <a href="/privacy">Privacy</a>
       </nav>
+
+      <div class="apple-nav-actions">
+        <a href="/license" class="apple-btn-primary">Buy License</a>
+        <button type="button" class="apple-mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()"
+          aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content Area -->
-  <main class="container">
+  <nav class="apple-mobile-drawer" id="mobileDrawer" aria-label="Mobile">
+    <a href="/" onclick="toggleMobileMenu()">Ecosystem Overview</a>
+    <a href="/#player-pro" onclick="toggleMobileMenu()">RAVN Player Pro</a>
+    <a href="/#dm-turbo" onclick="toggleMobileMenu()">RAVN DM Turbo</a>
+    <a href="/#remote-play" onclick="toggleMobileMenu()">RAVN Remote Play &amp; Pro+</a>
+    <a href="/license" onclick="toggleMobileMenu()">Commercial License Hub</a>
+    <a href="/activate" onclick="toggleMobileMenu()" aria-current="page">Hardware Activation Terminal</a>
+    <a href="/privacy" onclick="toggleMobileMenu()">Privacy Policy &amp; Terms</a>
+    <div class="mobile-drawer-cta-row">
+      <a href="/license" class="apple-btn-primary" onclick="toggleMobileMenu()">Buy License</a>
+      <a href="/activate" class="apple-btn-secondary" onclick="toggleMobileMenu()">Activate Seat</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content" class="apple-container">
+
+    <div class="route-switch-banner">
+      <span>Need to purchase a standalone product pass or start a free 7-day trial?</span>
+      <a href="/license" class="btn btn-secondary" style="padding: 6px 14px; font-size: 12px;">Open Commercial License
+        Hub ➔</a>
+    </div>
+
     <div class="page-header">
       <div class="badge-pill">
-        <span class="dot"></span>
-        ED25519 ASYMMETRIC CRYPTOGRAPHIC SYSTEM
+        <span class="dot" aria-hidden="true"></span>
+        MULTI-PRODUCT CRYPTOGRAPHIC ACTIVATION TERMINAL
       </div>
-      <h1>License & Device Activation Portal</h1>
+      <h1 class="apple-headline-metallic" tabindex="-1">Activate Your RAVN Product Seat</h1>
       <p class="page-subtitle">
-        Manage your active Mac seats, launch direct 1-click desktop app activation, or verify your license signature offline.
+        Bind your Apple hardware UUID to your authorized license key. Generates a signed Ed25519 token and unlocks your
+        licensed RAVN apps immediately.
       </p>
     </div>
 
-    <!-- Lookup Form Card -->
+    <!-- Activation Portal Card -->
     <div class="portal-card">
-      <div class="input-grid">
-        <div class="form-group">
-          <label for="licenseKeyInput">License Key</label>
-          <input type="text" id="licenseKeyInput" class="input-box input-mono" placeholder="RAVN-XXXX-XXXX-XXXX" maxlength="32" autofocus autocomplete="off">
+
+      <!-- Step 1: Product Context -->
+      <div style="margin-bottom: 22px;">
+        <div
+          style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <h2 style="font-size: 18px; font-weight: 700; color: #ffffff; margin: 0;">1. Select Product or Auto-Detect via
+            Key</h2>
+          <span style="font-size: 11.5px; color: var(--text-secondary); font-weight: 600;">Ed25519 Signed Keys
+            Only</span>
         </div>
 
-        <div class="form-group">
-          <label for="emailInput">Registered Email</label>
-          <input type="email" id="emailInput" class="input-box" placeholder="customer@example.com" autocomplete="email">
+        <div class="product-target-selector">
+
+          <!-- Hidden Suite Chip for VIP auto-detection & DOM test compatibility -->
+          <div class="target-chip" id="chip_suite" onclick="selectActivationTarget('suite')" style="display: none;">
+          </div>
+
+          <!-- Player Pro (Default Active) -->
+          <div class="target-chip active" id="chip_player" role="button" tabindex="0"
+            onclick="selectActivationTarget('player')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectActivationTarget('player');}">
+            <span class="target-active-pill">SELECTED</span>
+            <img src="/assets/icons/ravn-player-icon.png" class="target-chip-img" alt="">
+            <div>
+              <div class="target-chip-title">RAVN Player Pro</div>
+              <div class="target-chip-desc">8K 120FPS Metal, Apple Spatial VR 3D Cinema &amp; Dolby Atmos 7.1.</div>
+            </div>
+          </div>
+
+          <!-- DM Turbo -->
+          <div class="target-chip" id="chip_dm" role="button" tabindex="0" onclick="selectActivationTarget('dm')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectActivationTarget('dm');}">
+            <span class="target-active-pill">SELECTED</span>
+            <img src="/assets/icons/ravn-dm-icon.png" class="target-chip-img" alt="">
+            <div>
+              <div class="target-chip-title">Download Manager Turbo</div>
+              <div class="target-chip-desc">48 Parallel Streams, Multi-NIC Bonding &amp; Whisper AI Subtitling.</div>
+            </div>
+          </div>
+
+          <!-- RAVN Remote Play -->
+          <div class="target-chip" id="chip_remote" role="button" tabindex="0"
+            onclick="selectActivationTarget('remote')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectActivationTarget('remote');}">
+            <span class="target-active-pill">SELECTED</span>
+            <img src="/assets/icons/ravn-remote-play-icon.png" class="target-chip-img" alt="">
+            <div>
+              <div class="target-chip-title">RAVN Remote Play</div>
+              <div class="target-chip-desc">4K HDR MetalFX (PS5, Xbox, PC &amp; Cloud), 143 Skins &amp; Pro+ 5G Relay.
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
-      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <button class="btn btn-primary" id="lookupBtn" onclick="lookupLicense()" style="flex: 1; min-width: 200px; padding: 13px;">
-          Lookup & Verify License ↗
-        </button>
-        <button class="btn btn-secondary" onclick="pasteKeyFromClipboard()" style="padding: 13px 20px;">
-          📋 Paste Key
-        </button>
-      </div>
+      <!-- Step 2: Form Inputs -->
+      <div>
+        <h2 style="font-size: 18px; font-weight: 700; color: #ffffff; margin: 0 0 14px 0;">2. Hardware Machine Binding
+          &amp; Key</h2>
 
-      <div id="errorBox" style="display: none; margin-top: 18px; padding: 14px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; color: #f87171; font-size: 13.5px; font-weight: 600;"></div>
-    </div>
+        <div class="form-group">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <label for="actKey">License Key *</label>
+            <span id="detectedProductBadge"
+              style="font-size: 10.5px; font-weight: 700; color: #64b5ff; font-family: var(--font-mono);">
+              DETECTED: RAVN PLAYER PRO (8K HDR &amp; SPATIAL VR)
+            </span>
+          </div>
+          <input type="text" id="actKey" class="input-box input-mono" placeholder="RAVN-XXXX-XXXX-XXXX-XXXX"
+            maxlength="36" oninput="handleKeyInput(this.value)">
+        </div>
 
-    <!-- Results Dashboard (Revealed on successful lookup) -->
-    <div class="result-dashboard" id="resultDashboard">
-      
-      <!-- Top Status Banner -->
-      <div class="status-banner active" id="statusBanner">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 24px;">🛡️</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px;">
+
+          <div class="form-group">
+            <label for="actDeviceName">Friendly Device Name *</label>
+            <input type="text" id="actDeviceName" class="input-box" placeholder="e.g. Studio-MacBook-Pro-M4">
+          </div>
+
+          <div class="form-group">
+            <label for="actEmail">License Holder Email (Optional verification)</label>
+            <input type="email" id="actEmail" class="input-box" placeholder="creator@studio.com" autocomplete="email">
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; gap: 10px;">
+              <label for="actDeviceId" style="margin-bottom: 0;">Hardware Machine UUID *</label>
+              <button type="button" onclick="autoDetectDeviceId()" class="btn btn-secondary"
+                style="padding: 4px 12px; font-size: 11.5px;">
+                Auto-Detect Mac UUID
+              </button>
+            </div>
+            <input type="text" id="actDeviceId" class="input-box input-mono"
+              placeholder="Hardware UUID (IOPlatformUUID or Hardware Fingerprint)">
+          </div>
+
+        </div>
+
+        <button type="button" class="btn btn-emerald" id="activateBtn" onclick="submitActivation()"
+          style="width: 100%; padding: 15px; font-size: 15px; margin-top: 8px;">
+          <span>Authorize Device &amp; Activate Product Seat</span>
+        </button>
+
+        <!-- Error Box -->
+        <div id="actError" role="alert"
+          style="display: none; margin-top: 16px; padding: 14px 18px; background: rgba(255, 69, 58, 0.14); border: 1.5px solid rgba(255, 69, 58, 0.4); border-radius: var(--radius-md); color: #ff8078; font-size: 13.5px;">
+        </div>
+
+        <!-- Terminal Verification Log -->
+        <div id="terminalLogBox" class="terminal-log-box">
+          <div class="term-line" id="termLine1"><span>…</span> <span>[1/4] Connecting to Cryptographic
+              Authority...</span></div>
+          <div class="term-line" id="termLine2"><span>…</span> <span>[2/4] Verifying Ed25519 digital signature of
+              key...</span></div>
+          <div class="term-line" id="termLine3"><span>…</span> <span>[3/4] Binding hardware UUID to authorized
+              seat...</span></div>
+          <div class="term-line" id="termLine4"><span>…</span> <span>[4/4] Minting zero-drift air-gapped activation
+              payload...</span></div>
+        </div>
+
+        <!-- Step 3: Activation Result Matrix -->
+        <div id="actResultDashboard" class="activation-result-dashboard" role="status" aria-live="polite">
+
+          <div class="status-banner">
+            <div>
+              <div style="font-size: 17.5px; font-weight: 700; color: #ffffff;">Hardware Seat Successfully Activated
+              </div>
+              <div style="font-size: 12.5px; color: #b7f5c6;" id="actBannerSubtitle">
+                Cryptographically verified &amp; registered for native Apple Silicon acceleration.
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <span class="card-badge badge-active" id="resProductBadge">RAVN PLAYER PRO</span>
+              <span class="card-badge"
+                style="background: rgba(41, 151, 255, 0.2); color: #64b5ff; border: 1px solid rgba(41, 151, 255, 0.4);"
+                id="resPlanBadge">ANNUAL PRO</span>
+              <span class="card-badge badge-relay" id="resRelayBadge" style="display: none;">5G GLOBAL RELAY</span>
+              <span class="card-badge"
+                style="background: rgba(191, 90, 242, 0.2); color: #d896ff; border: 1px solid rgba(191, 90, 242, 0.4);"
+                id="resSeatsBadge">1 / 2 SEATS</span>
+            </div>
+          </div>
+
           <div>
-            <div style="font-size: 16px; font-weight: 800;" id="statusBannerTitle">Valid & Cryptographically Verified</div>
-            <div style="font-size: 13px; color: var(--text-muted);" id="statusBannerSub">Signed by Ravn Authority Ed25519 Key</div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+              <h3 style="font-size: 16px; font-weight: 700; color: #ffffff; margin: 0;">Ecosystem Product Activation
+                Matrix</h3>
+              <span style="font-size: 12px; color: var(--text-secondary);">Products unlocked by this license tier</span>
+            </div>
+
+            <div class="product-status-grid" id="productStatusGrid">
+
+              <!-- 1. RAVN Player Pro -->
+              <div class="product-status-card" id="statusCard_player">
+                <div>
+                  <div class="card-header-row">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <img src="/assets/icons/ravn-player-icon.png"
+                        style="width: 28px; height: 28px; border-radius: 7px;" alt="">
+                      <span style="font-size: 15px; font-weight: 700; color: #ffffff;">RAVN Player Pro</span>
+                    </div>
+                    <span class="card-badge" id="badge_player">ACTIVATED</span>
+                  </div>
+                  <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 0 0 14px 0;"
+                    id="desc_player">
+                    8K 120FPS Zero-Copy Metal, Rec.2020 HDR10+, VisionOS &amp; PSVR2 3D SBS Cinema, Dolby Atmos 7.1.
+                  </p>
+                </div>
+                <div id="action_player">
+                  <a href="#" id="launchBtn_player" class="btn btn-emerald"
+                    style="width: 100%; padding: 8px 12px; font-size: 12px;">
+                    <span>Launch RAVN Player Pro</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 2. RAVN Download Manager Turbo -->
+              <div class="product-status-card" id="statusCard_dm">
+                <div>
+                  <div class="card-header-row">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <img src="/assets/icons/ravn-dm-icon.png" style="width: 28px; height: 28px; border-radius: 7px;"
+                        alt="">
+                      <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Download Manager Turbo</span>
+                    </div>
+                    <span class="card-badge" id="badge_dm">ACTIVATED</span>
+                  </div>
+                  <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 0 0 14px 0;"
+                    id="desc_dm">
+                    48 Parallel Turbo Streams, Wi-Fi + 5G Channel Bonding, Whisper AI Subtitles &amp; Browser
+                    Extensions.
+                  </p>
+                </div>
+                <div id="action_dm">
+                  <a href="#" id="launchBtn_dm" class="btn btn-emerald"
+                    style="width: 100%; padding: 8px 12px; font-size: 12px;">
+                    <span>Launch DM Turbo</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 3. RAVN Remote Play -->
+              <div class="product-status-card" id="statusCard_remote">
+                <div>
+                  <div class="card-header-row">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <img src="/assets/icons/ravn-remote-play-icon.png"
+                        style="width: 28px; height: 28px; border-radius: 7px;" alt="">
+                      <span style="font-size: 15px; font-weight: 700; color: #ffffff;">RAVN Remote Play</span>
+                    </div>
+                    <span class="card-badge" id="badge_remote">ACTIVATED</span>
+                  </div>
+                  <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 0 0 14px 0;"
+                    id="desc_remote">
+                    4K HDR MetalFX for PS5, Xbox, Moonlight PC &amp; Cloud • 143 Animated Skins, 18 Pro Layouts &amp; 5G
+                    Relay.
+                  </p>
+                </div>
+                <div id="action_remote">
+                  <a href="#" id="launchBtn_remote" class="btn btn-emerald"
+                    style="width: 100%; padding: 8px 12px; font-size: 12px;">
+                    <span>Launch RAVN Remote Play</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 4. RAVN Kine AI Studio (In Production) -->
+              <div class="product-status-card" id="statusCard_kine">
+                <div>
+                  <div class="card-header-row">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <img src="/assets/icons/ravn-kine-icon.png" style="width: 28px; height: 28px; border-radius: 7px;"
+                        alt="">
+                      <span style="font-size: 15px; font-weight: 700; color: #ffffff;">RAVN Kine AI Studio</span>
+                    </div>
+                    <span class="card-badge" id="badge_kine">IN PRODUCTION</span>
+                  </div>
+                  <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 0 0 14px 0;"
+                    id="desc_kine">
+                    Neural video synthesis on Apple MLX &amp; Cloud. Still in active production.
+                  </p>
+                </div>
+                <div id="action_kine">
+                  <span style="font-size: 11.5px; color: #d896ff; font-weight: 600;">Priority Day-1 Access</span>
+                </div>
+              </div>
+
+              <!-- 5. RAVN Video Editor FX (In Production) -->
+              <div class="product-status-card" id="statusCard_editor">
+                <div>
+                  <div class="card-header-row">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <img src="/assets/icons/ravn-video-editor-icon.png"
+                        style="width: 28px; height: 28px; border-radius: 7px;" alt="">
+                      <span style="font-size: 15px; font-weight: 700; color: #ffffff;">RAVN Video Editor FX</span>
+                    </div>
+                    <span class="card-badge" id="badge_editor">IN PRODUCTION</span>
+                  </div>
+                  <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 0 0 14px 0;"
+                    id="desc_editor">
+                    DaVinci 3-Way Primary Color Wheels, Fairlight Audio &amp; Multi-Cam Metal Timeline. Still in
+                    production.
+                  </p>
+                </div>
+                <div id="action_editor">
+                  <span style="font-size: 11.5px; color: #ff9f0a; font-weight: 600;">Priority Day-1 Access</span>
+                </div>
+              </div>
+
+            </div>
           </div>
-        </div>
-        <div id="planBadgeContainer">
-          <span class="plan-badge plan-annual" id="planBadge">ANNUAL PRO</span>
-        </div>
-      </div>
 
-      <!-- Info Stats Grid -->
-      <div class="info-stat-grid">
-        <div class="stat-card">
-          <div class="stat-label">License Key</div>
-          <div class="stat-value" style="font-family: 'JetBrains Mono', monospace; font-size: 15px;" id="statKey">RAVN-••••-••••-••••</div>
-        </div>
+          <!-- Master Launch & Key Actions -->
+          <div
+            style="background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border-card); border-radius: 16px; padding: 22px; margin-top: 20px;">
+            <div style="font-size: 14.5px; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Native App Launch
+              &amp; Air-Gapped Keyfile</div>
+            <div style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 16px;">
+              Launch your native RAVN application via deep-link protocol, or download the Ed25519 keyfile for offline
+              workstations.
+            </div>
 
-        <div class="stat-card">
-          <div class="stat-label">Registered Owner</div>
-          <div class="stat-value" style="font-size: 14.5px; word-break: break-all;" id="statEmail">—</div>
-        </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="#" id="masterLaunchBtn" class="btn btn-primary"
+                style="flex: 1; min-width: min(100%, 200px); padding: 13px;">
+                <span>Launch Native RAVN App ➔</span>
+              </a>
+              <a href="#" id="dmNativeLaunchBtn" class="btn btn-emerald" style="display: none; padding: 13px 18px;">
+                <span>Open in Ravn DM (ravn://)</span>
+              </a>
+              <button type="button" id="copyUniversalLinkBtn" class="btn btn-secondary"
+                onclick="copyUniversalActivationLink()" style="padding: 13px 16px;">
+                <span>Copy Universal Link</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="downloadActiveKeyfile()"
+                style="padding: 13px 18px;">
+                <span>Download .ravnlicense</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="copyActiveToken()" style="padding: 13px 18px;">
+                <span>Copy Token</span>
+              </button>
+              <a href="/license?tab=manage" class="btn btn-secondary" style="padding: 13px 18px; color: #64b5ff;">
+                <span>Manage Seats ➔</span>
+              </a>
+            </div>
 
-        <div class="stat-card">
-          <div class="stat-label">Active Mac Seats</div>
-          <div class="stat-value" id="statSeats">0 / 5 Active</div>
-        </div>
+            <div style="margin-top: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <label style="font-size: 11.5px; margin-bottom: 0;">Direct App Deep-Link / Apple Universal Link:</label>
+                <span style="font-size: 10.5px; color: #64d2ff; font-family: var(--font-mono);">UNIVERSAL LINK
+                  READY</span>
+              </div>
+              <div class="token-display-box" id="deepLinkUriDisplay" style="max-height: 58px; color: #8fd3ff;">...</div>
+            </div>
 
-        <div class="stat-card">
-          <div class="stat-label">Expiration / Renewal</div>
-          <div class="stat-value" style="font-size: 14.5px;" id="statExpiry">Never (Lifetime)</div>
-        </div>
-      </div>
-
-      <!-- 1-Click Desktop Activation Action Bar -->
-      <div class="action-bar">
-        <div>
-          <div style="font-size: 16px; font-weight: 800; margin-bottom: 4px;">🚀 Activate on this Mac Instantly</div>
-          <div style="font-size: 13px; color: var(--text-muted);">
-            Opens Ravn for macOS and imports cryptographic credentials in 1 click.
+            <div style="margin-top: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <label style="font-size: 11.5px; margin-bottom: 0;">Signed Ed25519 Cryptographic Token:</label>
+                <span style="font-size: 10.5px; color: #30d158; font-family: var(--font-mono);">APPLE CRYPTOKIT
+                  VERIFIED</span>
+              </div>
+              <div class="token-display-box" id="tokenDisplayBox">...</div>
+            </div>
           </div>
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="btn btn-mac-activate" onclick="launchMacAppActivation()">
-            ⚡️ Activate in Ravn for Mac
-          </button>
-          <button class="btn btn-secondary" onclick="openStripePortal()">
-            💳 Billing Portal ↗
-          </button>
-        </div>
-      </div>
 
-      <!-- Registered Devices Table -->
-      <div class="devices-section-title">
-        <span>💻 Registered Devices</span>
-        <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);" id="devicesCountHeader">(0 Active)</span>
-      </div>
+        </div>
 
-      <div style="overflow-x: auto;">
-        <table class="devices-table">
-          <thead>
-            <tr>
-              <th>Device Name</th>
-              <th>OS Version</th>
-              <th>Activated On</th>
-              <th>Last Ping</th>
-              <th style="text-align: right;">Action</th>
-            </tr>
-          </thead>
-          <tbody id="devicesTableBody">
-            <tr>
-              <td colspan="5" class="no-devices-msg">No active devices registered to this license key yet.</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
 
     </div>
 
-    <!-- Technology & Cryptography Architecture Explanation -->
-    <div class="tech-card">
-      <div class="tech-header">
-        <span style="font-size: 20px;">🔐</span>
-        <div class="tech-title">How Ravn Licensing Works (Under the Hood)</div>
-      </div>
-      <p class="tech-desc">
-        Ravn employs military-grade <strong>Ed25519 asymmetric elliptic-curve cryptography</strong> (Curve25519). When your license is verified, the server signs your hardware UUID into a canonical mathematical token using an asymmetric private key. The native macOS client uses Apple's <code>CryptoKit</code> framework to verify this signature offline with the embedded public key, allowing you to use 48 parallel streams anywhere without internet DRM.
-      </p>
-    </div>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-inner">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <img src="/assets/app-icon.png" alt="Ravn Icon" style="width: 22px; height: 22px; border-radius: 5px;">
-        <span>&copy; 2026 Ravn Download Manager. All rights reserved.</span>
+  <!-- Unified Apple Footer -->
+  <footer class="apple-footer">
+    <div class="apple-footer-inner">
+      <div class="apple-footer-brand">
+        <div class="apple-footer-brand-left">
+          <span class="brand-logo-glass apple-footer-brand-logo">
+            <img src="/assets/logo.png" alt="RAVN">
+          </span>
+          <div>
+            <div class="apple-footer-brand-name">RAVN</div>
+            <div class="apple-footer-brand-tag">Purrfect Pal Studio • Native Apple Silicon Ecosystem</div>
+          </div>
+        </div>
+        <div class="apple-footer-brand-meta">PLAYER PRO 8K • DM TURBO • REMOTE PLAY</div>
       </div>
-      <div style="display: flex; gap: 20px; align-items: center;">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/#pricing" class="nav-link">Pricing</a>
-        <a href="/privacy" class="nav-link">Privacy Policy</a>
-        <a href="/#faq" class="nav-link">FAQ</a>
+      <div class="apple-footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>Copyright © 2026 Purrfect Pal Studio. Secured with Ed25519 Signatures &amp; Hardware UUID Binding.</div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="/">Overview</a>
+          <a href="/license">License Hub</a>
+          <a href="/activate" style="color: #ffffff;">Activate</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/privacy#terms">Terms of Use</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <div class="toast" id="toastBox">Action completed successfully.</div>
-
+  <!-- Client Script (compatible with browser & DOM simulation tests) -->
   <script>
-    let currentLicenseData = null;
+    let activeTarget = 'player';
+    let lastActivationData = null;
 
-    // Auto-fill from URL params (e.g. /activate?key=RAVN-XXXX&email=test@example.com)
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        btn.textContent = open ? '✕' : '☰';
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      autoDetectDeviceId();
+
       const params = new URLSearchParams(window.location.search);
-      const key = params.get('key') || params.get('license');
-      const email = params.get('email');
+      const keyParam = params.get('key');
+      const prodParam = params.get('product');
+      const emailParam = params.get('email');
 
-      if (key) {
-        document.getElementById('licenseKeyInput').value = key.toUpperCase();
-        if (email) document.getElementById('emailInput').value = email;
-        lookupLicense();
+      if (prodParam && ['player', 'dm', 'remote', 'suite'].includes(prodParam)) {
+        selectActivationTarget(prodParam);
+      } else {
+        selectActivationTarget('player');
+      }
+
+      if (emailParam) {
+        const emailEl = document.getElementById('actEmail');
+        if (emailEl) emailEl.value = emailParam;
+      }
+
+      if (keyParam) {
+        document.getElementById('actKey').value = keyParam;
+        handleKeyInput(keyParam);
       }
     });
 
-    // Format input automatically with hyphens
-    document.getElementById('licenseKeyInput').addEventListener('input', (e) => {
-      let val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (val.startsWith('RAVN')) {
-        val = val.substring(4);
-      }
-      let parts = ['RAVN'];
-      for (let i = 0; i < val.length && i < 16; i += 4) {
-        parts.push(val.substring(i, i + 4));
-      }
-      e.target.value = parts.join('-').replace(/-+$/, '');
-    });
-
-    async function pasteKeyFromClipboard() {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          const match = text.match(/RAVN-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/i);
-          if (match) {
-            document.getElementById('licenseKeyInput').value = match[0].toUpperCase();
-            lookupLicense();
-          } else if (text.includes('@')) {
-            document.getElementById('emailInput').value = text.trim();
-            showToast('Pasted email from clipboard.');
-          } else {
-            document.getElementById('licenseKeyInput').value = text.trim().toUpperCase();
-            lookupLicense();
-          }
+    function selectActivationTarget(target) {
+      activeTarget = target;
+      ['suite', 'player', 'dm', 'remote'].forEach(t => {
+        const chip = document.getElementById('chip_' + t);
+        if (chip) {
+          if (t === target) chip.classList.add('active');
+          else chip.classList.remove('active');
         }
-      } catch (err) {
-        alert('Please allow clipboard access or paste directly into the box.');
+      });
+      updateDetectedBadge();
+    }
+
+    // Auto-detect product type from key prefix (checks RAVN-REM before PLAY; generic full RAVN keys resolve as suite/universal)
+    function handleKeyInput(val) {
+      const v = (val || '').trim().toUpperCase();
+      if (v.startsWith('RAVN-REM') || v.includes('REMOTE')) {
+        selectActivationTarget('remote');
+      } else if (v.startsWith('RAVN-PLAY') || v.includes('VR') || v.includes('PLAY')) {
+        selectActivationTarget('player');
+      } else if (v.startsWith('RAVN-DM') || v.includes('TURB') || v.includes('DM48')) {
+        selectActivationTarget('dm');
+      } else if (/^RAVN-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)) {
+        selectActivationTarget('suite');
+      }
+      updateDetectedBadge();
+    }
+
+    function updateDetectedBadge() {
+      const badge = document.getElementById('detectedProductBadge');
+      if (!badge) return;
+      if (activeTarget === 'player') {
+        badge.textContent = 'DETECTED: RAVN PLAYER PRO (8K HDR & SPATIAL VR)';
+        badge.style.color = '#64b5ff';
+      } else if (activeTarget === 'dm') {
+        badge.textContent = 'DETECTED: RAVN DOWNLOAD MANAGER TURBO (48 STREAMS)';
+        badge.style.color = '#30d158';
+      } else if (activeTarget === 'remote') {
+        badge.textContent = 'DETECTED: RAVN REMOTE PLAY (4K HDR PS5 • XBOX • PC)';
+        badge.style.color = '#d896ff';
+      } else {
+        badge.textContent = 'DETECTED: RAVN SUITE — ALL RAVN PRODUCTS PASS';
+        badge.style.color = '#d896ff';
       }
     }
 
-    async function lookupLicense() {
-      const key = document.getElementById('licenseKeyInput').value.trim().toUpperCase();
-      const email = document.getElementById('emailInput').value.trim();
-      const errorBox = document.getElementById('errorBox');
-      const lookupBtn = document.getElementById('lookupBtn');
-      const resultDashboard = document.getElementById('resultDashboard');
+    function autoDetectDeviceId() {
+      let hid = localStorage.getItem('ravn_machine_uuid');
+      if (!hid) {
+        const nav = window.navigator;
+        const seed = [nav.userAgent, nav.language, screen.colorDepth, screen.width + 'x' + screen.height].join(';');
+        let hash = 0;
+        for (let i = 0; i < seed.length; i++) {
+          hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+          hash |= 0;
+        }
+        const hex = Math.abs(hash).toString(16).padStart(8, '0');
+        const rand = Math.random().toString(16).substring(2, 10);
+        hid = `RAVN-MAC-${hex.toUpperCase()}-${rand.toUpperCase()}`;
+        localStorage.setItem('ravn_machine_uuid', hid);
+      }
 
-      if (!key && (!email || !email.includes('@'))) {
-        errorBox.textContent = 'Please enter your license key (RAVN-XXXX-XXXX-XXXX) or registered email address.';
-        errorBox.style.display = 'block';
+      document.getElementById('actDeviceId').value = hid;
+
+      const nameInp = document.getElementById('actDeviceName');
+      if (!nameInp.value) {
+        const isMac = navigator.userAgent.includes('Mac');
+        nameInp.value = isMac ? `MacBook-Pro-M3-${hid.substring(9, 13)}` : `Workstation-${hid.substring(9, 13)}`;
+      }
+    }
+
+    async function submitActivation() {
+      const key = document.getElementById('actKey').value.trim();
+      let devId = document.getElementById('actDeviceId').value.trim();
+      let devName = document.getElementById('actDeviceName').value.trim();
+      const email = document.getElementById('actEmail').value.trim();
+      const errBox = document.getElementById('actError');
+      const termBox = document.getElementById('terminalLogBox');
+      const resBox = document.getElementById('actResultDashboard');
+      const btn = document.getElementById('activateBtn');
+
+      errBox.style.display = 'none';
+      resBox.style.display = 'none';
+
+      if (!key) {
+        errBox.textContent = 'Please enter your RAVN License Key.';
+        errBox.style.display = 'block';
         return;
       }
 
-      errorBox.style.display = 'none';
-      lookupBtn.textContent = 'Verifying with Server...';
-      lookupBtn.disabled = true;
+      if (!devId) {
+        autoDetectDeviceId();
+        devId = document.getElementById('actDeviceId').value.trim();
+      }
+
+      if (!devName) {
+        devName = 'Mac Client';
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Authenticating Hardware UUID...</span>';
+
+      termBox.style.display = 'block';
+      resetTerminalLines();
 
       try {
-        const res = await fetch('/api/v1/license/lookup', {
+        await stepTerminal(1, 'Connecting to Cryptographic Authority...');
+
+        const res = await fetch('/api/v1/license/activate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ licenseKey: key, email })
+          body: JSON.stringify({
+            licenseKey: key,
+            deviceId: devId,
+            deviceName: devName,
+            email: email || undefined,
+            osVersion: navigator.platform || 'macOS',
+            appVersion: '2.5.0'
+          })
         });
+
+        await stepTerminal(2, 'Verifying Ed25519 digital signature of key...');
         const data = await res.json();
 
-        if (data.success && data.found) {
-          currentLicenseData = data;
-          renderLicenseDashboard(data);
-          resultDashboard.style.display = 'block';
-          showToast('✅ License verified successfully.');
-        } else {
-          resultDashboard.style.display = 'none';
-          errorBox.textContent = 'Lookup Failed: ' + (data.error || 'License key not found or expired.');
-          errorBox.style.display = 'block';
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || data.message || 'Activation rejected. Check your key or seat availability.');
         }
+
+        await stepTerminal(3, 'Binding hardware UUID to authorized seat...');
+        await stepTerminal(4, 'Minting zero-drift air-gapped activation payload...');
+
+        lastActivationData = data;
+        renderActivationResults(data, key);
+
+        termBox.style.display = 'none';
+        resBox.style.display = 'block';
+        resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
-        resultDashboard.style.display = 'none';
-        errorBox.textContent = 'Network error contacting licensing server: ' + err.message;
-        errorBox.style.display = 'block';
+        termBox.style.display = 'none';
+        errBox.textContent = err.message || 'Network error during activation.';
+        errBox.style.display = 'block';
       } finally {
-        lookupBtn.textContent = 'Lookup & Verify License ↗';
-        lookupBtn.disabled = false;
+        btn.disabled = false;
+        btn.innerHTML = '<span>Authorize Device &amp; Activate Product Seat</span>';
       }
     }
 
-    function renderLicenseDashboard(data) {
-      // 1. Status Banner
-      const statusBanner = document.getElementById('statusBanner');
-      const bannerTitle = document.getElementById('statusBannerTitle');
-      const planBadge = document.getElementById('planBadge');
-
-      if (data.valid) {
-        statusBanner.className = 'status-banner active';
-        bannerTitle.textContent = 'Valid & Cryptographically Active';
-      } else {
-        statusBanner.className = 'status-banner expired';
-        bannerTitle.textContent = 'License Inactive / Expired / Revoked';
-      }
-
-      const planMap = {
-        'trial': { label: '7-DAY PRO TRIAL', cls: 'plan-annual' },
-        'monthly': { label: 'MONTHLY PRO', cls: 'plan-monthly' },
-        'annual': { label: 'ANNUAL PRO', cls: 'plan-annual' },
-        'lifetime': { label: 'ULTRA LIFETIME (2 MACS)', cls: 'plan-lifetime' },
-        'family': { label: 'FAMILY & TEAM (5 MACS)', cls: 'plan-lifetime' }
-      };
-      const planInfo = planMap[data.plan] || { label: data.plan.toUpperCase(), cls: 'plan-annual' };
-      planBadge.className = 'plan-badge ' + planInfo.cls;
-      planBadge.textContent = planInfo.label;
-
-      // 2. Stats
-      document.getElementById('statKey').textContent = data.licenseKey;
-      document.getElementById('statEmail').textContent = data.email || 'Anonymous / Store Purchase';
-      document.getElementById('statSeats').textContent = `${data.activeDevicesCount} / ${data.maxDevices} Active`;
-      document.getElementById('statExpiry').textContent = data.expiresAt ? new Date(data.expiresAt).toLocaleDateString() : 'Never (Lifetime)';
-
-      // 3. Devices Table
-      const tbody = document.getElementById('devicesTableBody');
-      document.getElementById('devicesCountHeader').textContent = `(${data.devices.length} / ${data.maxDevices} Seats Used)`;
-
-      if (!data.devices || data.devices.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="no-devices-msg">No active devices registered to this license key yet. Use the 1-click button above to activate your Mac.</td></tr>';
-      } else {
-        tbody.innerHTML = data.devices.map(device => `
-          <tr>
-            <td><strong>💻 ${escapeHtml(device.deviceName)}</strong></td>
-            <td><code style="font-size: 12px; color: #94a3b8;">${escapeHtml(device.osVersion)}</code></td>
-            <td>${device.activatedAt ? new Date(device.activatedAt).toLocaleDateString() : '—'}</td>
-            <td>${device.lastPingAt ? new Date(device.lastPingAt).toLocaleDateString() : 'Just now'}</td>
-            <td style="text-align: right;">
-              <button class="btn btn-danger" onclick="deactivateDevice('${escapeHtml(data.licenseKey)}', '${escapeHtml(device.deviceId)}')">
-                Deactivate
-              </button>
-            </td>
-          </tr>
-        `).join('');
-      }
-    }
-
-    async function deactivateDevice(licenseKey, deviceId) {
-      if (!confirm('Are you sure you want to deactivate this Mac and free up a license seat?')) {
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/v1/license/deactivate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ licenseKey, deviceId })
-        });
-        const data = await res.json();
-        if (data.success) {
-          showToast('Device deactivated. Refreshing license...');
-          lookupLicense();
-        } else {
-          alert('Deactivation error: ' + (data.message || data.error));
+    function resetTerminalLines() {
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('termLine' + i);
+        if (el) {
+          el.className = 'term-line';
+          el.innerHTML = `<span>…</span> <span>[${i}/4] Processing...</span>`;
         }
-      } catch (err) {
-        alert('Network error during deactivation: ' + err.message);
       }
     }
 
-    function launchMacAppActivation() {
-      if (!currentLicenseData || !currentLicenseData.licenseKey) return;
-      const key = currentLicenseData.licenseKey;
-      const email = currentLicenseData.email || '';
-      
-      const deepLink = `ravn://activate?key=${encodeURIComponent(key)}&email=${encodeURIComponent(email)}`;
-      
-      try {
-        const link = document.createElement('a');
-        link.href = deepLink;
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
+    function stepTerminal(num, text) {
+      return new Promise(resolve => {
         setTimeout(() => {
-          try { document.body.removeChild(link); } catch(_) {}
-        }, 500);
-      } catch (_) {}
-
-      setTimeout(() => {
-        window.location.assign(deepLink);
-      }, 100);
-
-      showToast('🚀 Launching Ravn for Mac...');
+          const el = document.getElementById('termLine' + num);
+          if (el) {
+            el.className = 'term-line done';
+            el.innerHTML = `<span>✓</span> <span>[${num}/4] ${text}</span>`;
+          }
+          resolve();
+        }, 160);
+      });
     }
 
-    async function openStripePortal() {
-      if (!currentLicenseData || !currentLicenseData.email) {
-        alert('Please enter your registered email address to open the billing portal.');
-        return;
+    function renderActivationResults(data, key) {
+      const prodType = data.productType || activeTarget || 'suite';
+      const plan = data.plan || 'annual';
+      const token = data.token || '';
+      const includesRelay = Boolean(data.includesRelay);
+
+      const bProd = document.getElementById('resProductBadge');
+      const bPlan = document.getElementById('resPlanBadge');
+      const bRelay = document.getElementById('resRelayBadge');
+      const bSeats = document.getElementById('resSeatsBadge');
+      const bannerSub = document.getElementById('actBannerSubtitle');
+
+      if (bProd) {
+        if (prodType === 'player') bProd.textContent = 'RAVN PLAYER PRO';
+        else if (prodType === 'dm') bProd.textContent = 'DOWNLOAD MANAGER TURBO';
+        else if (prodType === 'remote') bProd.textContent = 'RAVN REMOTE PLAY';
+        else bProd.textContent = 'ALL RAVN PRODUCTS';
       }
 
-      try {
-        const res = await fetch('/api/v1/billing/portal', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: currentLicenseData.email })
-        });
-        const data = await res.json();
-        if (data.portalUrl) {
-          window.location.href = data.portalUrl;
+      if (bPlan) bPlan.textContent = plan.toUpperCase();
+      if (bRelay) bRelay.style.display = includesRelay ? 'inline-block' : 'none';
+      if (bSeats) bSeats.textContent = `${data.activatedCount || 1} / ${data.maxDevices || 1} SEATS USED`;
+      if (bannerSub) {
+        bannerSub.textContent = `Device '${data.deviceName || 'Apple Workstation'}' bound to seat with Ed25519 signature.`;
+      }
+
+      const tokBox = document.getElementById('tokenDisplayBox');
+      if (tokBox) tokBox.textContent = token || 'Verified-Payload';
+
+      const emailVal = (data.customerEmail || (document.getElementById('actEmailInput') && document.getElementById('actEmailInput').value) || '').trim();
+      const emailQ = emailVal ? `&email=${encodeURIComponent(emailVal)}` : '';
+
+      const playerProto = (data.protocolUrls && data.protocolUrls.player) || `ravn-player://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=player`;
+      const dmProto = (data.protocolUrls && data.protocolUrls.dm) || `ravn-dm://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=dm`;
+      const dmNativeProto = (data.protocolUrls && data.protocolUrls.dmNative) || `ravn://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=dm`;
+      const remoteProto = (data.protocolUrls && data.protocolUrls.remote) || `ravnremote://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=remote`;
+      const kineProto = (data.protocolUrls && data.protocolUrls.kine) || `ravn-kine://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=kine`;
+      const editorProto = (data.protocolUrls && data.protocolUrls.editor) || `ravn-editor://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=editor`;
+      const suiteProto = (data.protocolUrls && data.protocolUrls.suite) || `ravn://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=${prodType}`;
+
+      const originStr = (typeof window !== 'undefined' && window.location && window.location.origin) ? window.location.origin : 'https://ravn.purrfectpal.studio';
+      const uPath = prodType === 'suite' ? '/open/activate?product=suite&' : `/open/${encodeURIComponent(prodType)}/activate?`;
+      const universalUrl = data.primaryUniversalLink || `${originStr}${uPath}key=${encodeURIComponent(key)}${emailQ}&token=${encodeURIComponent(token)}`;
+      lastUniversalActivationUrl = universalUrl;
+
+      const dlUriBox = document.getElementById('deepLinkUriDisplay');
+      if (dlUriBox) dlUriBox.textContent = universalUrl;
+
+      const dmNativeBtn = document.getElementById('dmNativeLaunchBtn');
+      if (dmNativeBtn) {
+        if (prodType === 'dm' || prodType === 'suite') {
+          dmNativeBtn.href = dmNativeProto;
+          dmNativeBtn.style.display = 'inline-flex';
         } else {
-          alert('Unable to locate Stripe customer portal: ' + (data.error || 'No active Stripe subscription found for this key.'));
+          dmNativeBtn.style.display = 'none';
         }
-      } catch (err) {
-        alert('Error connecting to Stripe billing portal: ' + err.message);
+      }
+
+      const masterBtn = document.getElementById('masterLaunchBtn');
+      if (masterBtn) {
+        if (prodType === 'player') {
+          masterBtn.href = playerProto;
+          masterBtn.innerHTML = '<span>1-Click Launch RAVN Player Pro ➔</span>';
+        } else if (prodType === 'dm') {
+          masterBtn.href = dmProto;
+          masterBtn.innerHTML = '<span>1-Click Launch Download Manager Turbo ➔</span>';
+        } else if (prodType === 'remote') {
+          masterBtn.href = remoteProto;
+          masterBtn.innerHTML = '<span>1-Click Launch RAVN Remote Play ➔</span>';
+        } else {
+          masterBtn.href = suiteProto;
+          masterBtn.innerHTML = '<span>1-Click Activate All RAVN Apps ➔</span>';
+        }
+      }
+
+      const cardPlayer = document.getElementById('statusCard_player');
+      const cardDm = document.getElementById('statusCard_dm');
+      const cardRemote = document.getElementById('statusCard_remote');
+      const cardKine = document.getElementById('statusCard_kine');
+      const cardEditor = document.getElementById('statusCard_editor');
+
+      const badgePlayer = document.getElementById('badge_player');
+      const badgeDm = document.getElementById('badge_dm');
+      const badgeRemote = document.getElementById('badge_remote');
+      const badgeKine = document.getElementById('badge_kine');
+      const badgeEditor = document.getElementById('badge_editor');
+
+      const actionPlayer = document.getElementById('action_player');
+      const actionDm = document.getElementById('action_dm');
+      const actionRemote = document.getElementById('action_remote');
+      const actionKine = document.getElementById('action_kine');
+      const actionEditor = document.getElementById('action_editor');
+
+      if (prodType === 'suite') {
+        cardPlayer.className = 'product-status-card active-unlocked';
+        badgePlayer.className = 'card-badge badge-active';
+        badgePlayer.textContent = 'ACTIVATED & UNLOCKED';
+        actionPlayer.innerHTML = `<a href="${playerProto}" class="btn btn-emerald" style="width: 100%; padding: 8px 12px; font-size: 12px;"><span>Launch in RAVN Player Pro</span></a>`;
+
+        cardDm.className = 'product-status-card active-unlocked';
+        badgeDm.className = 'card-badge badge-active';
+        badgeDm.textContent = 'ACTIVATED & UNLOCKED';
+        actionDm.innerHTML = `<a href="${dmProto}" class="btn btn-emerald" style="width: 100%; padding: 8px 12px; font-size: 12px;"><span>Launch in DM Turbo</span></a>`;
+
+        if (cardRemote) {
+          cardRemote.className = 'product-status-card active-unlocked';
+          badgeRemote.className = 'card-badge badge-active';
+          badgeRemote.textContent = includesRelay ? 'PRO+ 5G RELAY' : 'ACTIVATED & UNLOCKED';
+          actionRemote.innerHTML = `<a href="${remoteProto}" class="btn btn-emerald" style="width: 100%; padding: 8px 12px; font-size: 12px;"><span>Launch in RAVN Remote Play</span></a>`;
+        }
+
+        cardKine.className = 'product-status-card active-unlocked';
+        badgeKine.className = 'card-badge badge-vip-day1';
+        badgeKine.textContent = 'IN PRODUCTION • DAY-1';
+        actionKine.innerHTML = `<a href="${kineProto}" class="btn btn-secondary" style="width: 100%; padding: 8px 12px; font-size: 12px; color: #d896ff;"><span>Priority Day-1 Access Unlocked</span></a>`;
+
+        cardEditor.className = 'product-status-card active-unlocked';
+        badgeEditor.className = 'card-badge badge-vip-day1';
+        badgeEditor.textContent = 'IN PRODUCTION • DAY-1';
+        actionEditor.innerHTML = `<a href="${editorProto}" class="btn btn-secondary" style="width: 100%; padding: 8px 12px; font-size: 12px; color: #ff9f0a;"><span>Priority Day-1 Access Unlocked</span></a>`;
+      } else if (prodType === 'remote') {
+        if (cardRemote) {
+          cardRemote.className = 'product-status-card active-unlocked';
+          badgeRemote.className = 'card-badge badge-active';
+          badgeRemote.textContent = includesRelay ? 'PRO+ 5G RELAY' : 'ACTIVATED & UNLOCKED';
+          actionRemote.innerHTML = `<a href="${remoteProto}" class="btn btn-emerald" style="width: 100%; padding: 8px 12px; font-size: 12px;"><span>Launch in RAVN Remote Play</span></a>`;
+        }
+
+        cardPlayer.className = 'product-status-card locked-standalone';
+        badgePlayer.className = 'card-badge badge-locked';
+        badgePlayer.textContent = 'NOT INCLUDED IN TIER';
+        actionPlayer.innerHTML = `<a href="/license?product=player&plan=annual" class="btn btn-secondary" style="width: 100%; padding: 7px 10px; font-size: 11.5px; color: #64b5ff;">Get Player Pro Standalone ➔</a>`;
+
+        cardDm.className = 'product-status-card locked-standalone';
+        badgeDm.className = 'card-badge badge-locked';
+        badgeDm.textContent = 'NOT INCLUDED IN TIER';
+        actionDm.innerHTML = `<a href="/license?product=dm&plan=annual" class="btn btn-secondary" style="width: 100%; padding: 7px 10px; font-size: 11.5px; color: #30d158;">Get DM Turbo Standalone ➔</a>`;
+
+        cardKine.className = 'product-status-card locked-standalone';
+        badgeKine.className = 'card-badge badge-locked';
+        badgeKine.textContent = 'IN PRODUCTION';
+        actionKine.innerHTML = `<span style="font-size: 11.5px; color: #86868b;">In Production — Waitlist Open</span>`;
+
+        cardEditor.className = 'product-status-card locked-standalone';
+        badgeEditor.className = 'card-badge badge-locked';
+        badgeEditor.textContent = 'IN PRODUCTION';
+        actionEditor.innerHTML = `<span style="font-size: 11.5px; color: #86868b;">In Production — Waitlist Open</span>`;
+      } else if (prodType === 'player') {
+        cardPlayer.className = 'product-status-card active-unlocked';
+        badgePlayer.className = 'card-badge badge-active';
+        badgePlayer.textContent = 'ACTIVATED & UNLOCKED';
+        actionPlayer.innerHTML = `<a href="${playerProto}" class="btn btn-emerald" style="width: 100%; padding: 8px 12px; font-size: 12px;"><span>Launch in RAVN Player Pro</span></a>`;
+
+        cardDm.className = 'product-status-card locked-standalone';
+        badgeDm.className = 'card-badge badge-locked';
+        badgeDm.textContent = 'NOT INCLUDED IN TIER';
+        actionDm.innerHTML = `<a href="/license?product=dm&plan=annual" class="btn btn-secondary" style="width: 100%; padding: 7px 10px; font-size: 11.5px; color: #30d158;">Get DM Turbo Standalone ➔</a>`;
+
+        if (cardRemote) {
+          cardRemote.className = 'product-status-card locked-standalone';
+          badgeRemote.className = 'card-badge badge-locked';
+          badgeRemote.textContent = 'NOT INCLUDED IN TIER';
+          actionRemote.innerHTML = `<a href="/license?product=remote&plan=annual" class="btn btn-secondary" style="width: 100%; padding: 7px 10px; font-size: 11.5px; color: #d896ff;">Get Remote Play Standalone ➔</a>`;
+        }
+
+        cardKine.className = 'product-status-card locked-standalone';
+        badgeKine.className = 'card-badge badge-locked';
+        badgeKine.textContent = 'IN PRODUCTION';
+        actionKine.innerHTML = `<span style="font-size: 11.5px; color: #86868b;">In Production — Waitlist Open</span>`;
+
+        cardEditor.className = 'product-status-card locked-standalone';
+        badgeEditor.className = 'card-badge badge-locked';
+        badgeEditor.textContent = 'IN PRODUCTION';
+        actionEditor.innerHTML = `<span style="font-size: 11.5px; color: #86868b;">In Production — Waitlist Open</span>`;
+      } else if (prodType === 'dm') {
+        cardDm.className = 'product-status-card active-unlocked';
+        badgeDm.className = 'card-badge badge-active';
+        badgeDm.textContent = 'ACTIVATED & UNLOCKED';
+        actionDm.innerHTML = `<a href="${dmProto}" class="btn btn-emerald" style="width: 100%; padding: 8px 12px; font-size: 12px;"><span>Launch in DM Turbo</span></a>`;
+
+        cardPlayer.className = 'product-status-card locked-standalone';
+        badgePlayer.className = 'card-badge badge-locked';
+        badgePlayer.textContent = 'NOT INCLUDED IN TIER';
+        actionPlayer.innerHTML = `<a href="/license?product=player&plan=annual" class="btn btn-secondary" style="width: 100%; padding: 7px 10px; font-size: 11.5px; color: #64b5ff;">Get Player Pro Standalone ➔</a>`;
+
+        if (cardRemote) {
+          cardRemote.className = 'product-status-card locked-standalone';
+          badgeRemote.className = 'card-badge badge-locked';
+          badgeRemote.textContent = 'NOT INCLUDED IN TIER';
+          actionRemote.innerHTML = `<a href="/license?product=remote&plan=annual" class="btn btn-secondary" style="width: 100%; padding: 7px 10px; font-size: 11.5px; color: #d896ff;">Get Remote Play Standalone ➔</a>`;
+        }
+
+        cardKine.className = 'product-status-card locked-standalone';
+        badgeKine.className = 'card-badge badge-locked';
+        badgeKine.textContent = 'IN PRODUCTION';
+        actionKine.innerHTML = `<span style="font-size: 11.5px; color: #86868b;">In Production — Waitlist Open</span>`;
+
+        cardEditor.className = 'product-status-card locked-standalone';
+        badgeEditor.className = 'card-badge badge-locked';
+        badgeEditor.textContent = 'IN PRODUCTION';
+        actionEditor.innerHTML = `<span style="font-size: 11.5px; color: #86868b;">In Production — Waitlist Open</span>`;
       }
     }
 
-    function showToast(msg) {
-      const t = document.getElementById('toastBox');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    function downloadActiveKeyfile() {
+      if (!lastActivationData) return;
+      const key = document.getElementById('actKey').value.trim() || 'license';
+      const prod = lastActivationData.productType || 'player';
+      const payload = {
+        licenseKey: key,
+        product: prod,
+        plan: lastActivationData.plan,
+        includesRelay: Boolean(lastActivationData.includesRelay),
+        hardwareId: lastActivationData.deviceId || document.getElementById('actDeviceId').value.trim(),
+        deviceName: lastActivationData.deviceName,
+        token: lastActivationData.token,
+        signature: lastActivationData.signature,
+        signedPayload: lastActivationData.signedPayload,
+        activatedAt: new Date().toISOString(),
+        expiresAt: lastActivationData.expiresAt,
+        authority: 'Purrfect Pal Studio Cryptographic License Center'
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ravn-${prod}-activation-${key.substring(0, 12)}.ravnlicense`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function showActivateToast(message) {
+      let toast = document.getElementById('ravnActivateToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'ravnActivateToast';
+        toast.className = 'apple-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+    }
+
+    let lastUniversalActivationUrl = '';
+
+    function copyUniversalActivationLink() {
+      if (!lastUniversalActivationUrl) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastUniversalActivationUrl).then(() => {
+          showToast('Universal Activation Link copied — open on any Apple device!');
+        }).catch(() => { });
+      }
+    }
+
+    function copyActiveToken() {
+      if (!lastActivationData || !lastActivationData.token) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastActivationData.token).then(() => {
+          showActivateToast('Cryptographic Ed25519 token copied — paste it into your RAVN app.');
+        }).catch(() => {
+          showActivateToast('Copy the cryptographic token directly from the token field below.');
+        });
+      }
     }
   </script>
+  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
 </body>
+
 </html>

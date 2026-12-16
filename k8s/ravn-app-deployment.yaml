@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ravn-app
+  namespace: ravn-system
+  labels:
+    app: ravn-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ravn-app
+  template:
+    metadata:
+      labels:
+        app: ravn-app
+    spec:
+      containers:
+        - name: ravn-app
+          image: purrfectpal/ravn-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: ravn-config
+            - secretRef:
+                name: ravn-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1.5Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ravn-app-service
+  namespace: ravn-system
+  labels:
+    app: ravn-app
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3000
+      targetPort: 3000
+      name: http
+  selector:
+    app: ravn-app
+

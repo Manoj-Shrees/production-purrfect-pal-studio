@@ -24,8 +24,8 @@ ON DUPLICATE KEY UPDATE status = 'active', max_activations = VALUES(max_activati
 EOF
   done
 
-  echo "[init-certs] Rebuilding ravn-api container with latest code..."
-  docker compose up -d --build --force-recreate --no-deps ravn-api || true
+  echo "[init-certs] Rebuilding ravn-api and ravn-player-server containers with latest code..."
+  docker compose up -d --build --force-recreate --no-deps ravn-api ravn-player-server || true
 fi
 
 CERT_DIR="./letsencrypt/live/purrfectpal.studio"

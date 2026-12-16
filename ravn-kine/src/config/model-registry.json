@@ -1,0 +1,1213 @@
+[
+  {
+    "id": "cinematic-photorealism-engine",
+    "name": "Cinematic Photorealism Engine 2.4",
+    "version": "2.4",
+    "family": "Photorealism",
+    "description": "Flagship Hollywood 35mm film diffusion engine. Photorealistic skin subsurface scattering, Arri Alexa LF optics, volumetric lighting, and 24fps cinema cadence.",
+    "provider": "local",
+    "backend": "comfyui",
+    "adapterId": "cinematic-synthesizer-adapter",
+    "workflowTemplate": "cinematic_synthesizer.json",
+    "license": "Proprietary Ravn Kine Studio",
+    "licenseUrl": "https://ravn.ai",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 8,
+    "recommendedMemoryGB": 16,
+    "hardwareTargets": [
+      "apple-silicon-mps",
+      "nvidia-cuda",
+      "cpu-fallback"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        25,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 65,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "bf16",
+        "fp8_e4m3fn",
+        "q8_0"
+      ],
+      "defaultPrecision": "fp8_e4m3fn",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": true,
+      "recommendedSteps": 18,
+      "minSteps": 12,
+      "maxSteps": 25,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.5,
+      "maxCfg": 6.0
+    },
+    "artifacts": [],
+    "isDefault": true,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 5900000000,
+    "pricingTier": "free-open-source",
+    "pricingEstimate": "100% Free \u2022 Native Apple Silicon GPU",
+    "requiresApiKey": false,
+    "badge": "FREE \u2022 35MM CINEMA MASTER"
+  },
+  {
+    "id": "wan-2.2-ti2v-5b",
+    "name": "Wan 2.2 TI2V-5B (Unified T2V & I2V)",
+    "version": "2.2",
+    "family": "Wan Video",
+    "description": "Alibaba's advanced 5B DiT video foundation model. Excels at complex physical motion, fluid dynamics, and accurate prompt following.",
+    "provider": "local",
+    "backend": "comfyui",
+    "adapterId": "wan-video-adapter",
+    "workflowTemplate": "wan2_2_5b.json",
+    "license": "Apache 2.0 Open Source",
+    "licenseUrl": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 12,
+    "recommendedMemoryGB": 16,
+    "hardwareTargets": [
+      "apple-silicon-mps",
+      "nvidia-cuda"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        25,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 65,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "bf16",
+        "fp8_e4m3fn"
+      ],
+      "defaultPrecision": "bf16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": true,
+      "recommendedSteps": 18,
+      "minSteps": 12,
+      "maxSteps": 25,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.5,
+      "maxCfg": 6.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 5000000000,
+    "pricingTier": "free-open-source",
+    "pricingEstimate": "100% Free \u2022 Open Weights",
+    "requiresApiKey": false,
+    "badge": "FREE \u2022 UNIFIED 5B DIT"
+  },
+  {
+    "id": "ltx-video-2b-v0.9.5",
+    "name": "LTX-Video 2B (Ultra-Fast DiT)",
+    "version": "0.9.5",
+    "family": "LTX Video",
+    "description": "Lightricks 2B spatial-temporal diffusion transformer powered by T5-XXL text encoder. Lightning fast generation in 20-30 seconds on Apple Silicon.",
+    "provider": "local",
+    "backend": "comfyui",
+    "adapterId": "ltx-video-adapter",
+    "workflowTemplate": "ltx_video_comfy.json",
+    "license": "OpenRAIL-M Permissive",
+    "licenseUrl": "https://huggingface.co/Lightricks/LTX-Video",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 8,
+    "recommendedMemoryGB": 16,
+    "hardwareTargets": [
+      "apple-silicon-mps",
+      "nvidia-cuda"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        25,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 65,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "fp16",
+        "bf16",
+        "fp8_e4m3fn"
+      ],
+      "defaultPrecision": "fp16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": false,
+      "supportsSTG": true,
+      "recommendedSteps": 18,
+      "minSteps": 12,
+      "maxSteps": 25,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.5,
+      "maxCfg": 6.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 5900000000,
+    "pricingTier": "free-open-source",
+    "pricingEstimate": "100% Free \u2022 Installed Locally",
+    "requiresApiKey": false,
+    "badge": "FREE \u2022 ULTRA FAST"
+  },
+  {
+    "id": "ltx-2.5",
+    "name": "LTX-2.5 (Native Synchronized Audio DiT)",
+    "version": "2.5",
+    "family": "LTX Video",
+    "description": "Next-gen Lightricks video model featuring native audio-visual temporal alignment and spatial acoustic scoring.",
+    "provider": "local",
+    "backend": "comfyui",
+    "adapterId": "ltx-25-adapter",
+    "workflowTemplate": "ltx25_audio_video.json",
+    "license": "OpenRAIL-M Permissive",
+    "licenseUrl": "https://huggingface.co/Lightricks",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 8,
+    "recommendedMemoryGB": 16,
+    "hardwareTargets": [
+      "apple-silicon-mps",
+      "nvidia-cuda"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        25,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 65,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "bf16",
+        "fp8_e4m3fn"
+      ],
+      "defaultPrecision": "bf16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": false,
+      "supportsSTG": true,
+      "recommendedSteps": 18,
+      "minSteps": 12,
+      "maxSteps": 25,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.5,
+      "maxCfg": 6.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 5900000000,
+    "pricingTier": "free-open-source",
+    "pricingEstimate": "100% Free \u2022 Open Weights",
+    "requiresApiKey": false,
+    "badge": "FREE \u2022 SYNCED AUDIO"
+  },
+  {
+    "id": "hunyuan-video-1.5",
+    "name": "HunyuanVideo 1.5 (Tencent Cinema DiT)",
+    "version": "1.5",
+    "family": "HunyuanVideo",
+    "description": "Tencent's premier video diffusion model. Outstanding cinematic framing, complex character choreography, and camera control.",
+    "provider": "local",
+    "backend": "comfyui",
+    "adapterId": "hunyuan-video-adapter",
+    "workflowTemplate": "hunyuan_video15.json",
+    "license": "Tencent Hunyuan Community License",
+    "licenseUrl": "https://github.com/Tencent/HunyuanVideo",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 16,
+    "recommendedMemoryGB": 24,
+    "hardwareTargets": [
+      "apple-silicon-mps",
+      "nvidia-cuda"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        25,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 65,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "bf16",
+        "fp8_e4m3fn"
+      ],
+      "defaultPrecision": "bf16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": true,
+      "recommendedSteps": 18,
+      "minSteps": 12,
+      "maxSteps": 25,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.5,
+      "maxCfg": 6.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 13000000000,
+    "pricingTier": "free-open-source",
+    "pricingEstimate": "100% Free \u2022 Open Weights",
+    "requiresApiKey": false,
+    "badge": "FREE \u2022 TENCENT DIT"
+  },
+  {
+    "id": "cogvideox-5b",
+    "name": "CogVideoX 5B (THUDM / Zhipu)",
+    "version": "5B",
+    "family": "CogVideo",
+    "description": "3D causal VAE and expert transformer video architecture for realistic human body mechanics and environmental interaction.",
+    "provider": "local",
+    "backend": "comfyui",
+    "adapterId": "cogvideox-adapter",
+    "workflowTemplate": "cogvideox_5b.json",
+    "license": "Apache 2.0 Open Source",
+    "licenseUrl": "https://github.com/THUDM/CogVideo",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 12,
+    "recommendedMemoryGB": 16,
+    "hardwareTargets": [
+      "apple-silicon-mps",
+      "nvidia-cuda"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        25,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 65,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "bf16",
+        "fp8_e4m3fn"
+      ],
+      "defaultPrecision": "bf16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": true,
+      "recommendedSteps": 18,
+      "minSteps": 12,
+      "maxSteps": 25,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.5,
+      "maxCfg": 6.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 5000000000,
+    "pricingTier": "free-open-source",
+    "pricingEstimate": "100% Free \u2022 Open Weights",
+    "requiresApiKey": false,
+    "badge": "FREE \u2022 EXPERT DIT"
+  },
+  {
+    "id": "flux-1-schnell",
+    "name": "FLUX.1 Schnell (Photoreal Character & Keyframe)",
+    "version": "1.0",
+    "family": "FLUX.1",
+    "description": "Black Forest Labs high-speed 12B rectified flow transformer. Generates photorealistic anchor keyframes for Image-to-Video actor animation.",
+    "provider": "local",
+    "backend": "comfyui",
+    "adapterId": "flux-schnell-adapter",
+    "workflowTemplate": "flux_schnell.json",
+    "license": "Apache 2.0 Open Source",
+    "licenseUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 12,
+    "recommendedMemoryGB": 16,
+    "hardwareTargets": [
+      "apple-silicon-mps",
+      "nvidia-cuda"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 97,
+      "defaultFrames": 49,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "fp8_e4m3fn",
+        "bf16"
+      ],
+      "defaultPrecision": "fp8_e4m3fn",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": false,
+      "supportsSTG": false,
+      "recommendedSteps": 4,
+      "minSteps": 4,
+      "maxSteps": 8,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.0,
+      "maxCfg": 5.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 12000000000,
+    "pricingTier": "free-open-source",
+    "pricingEstimate": "100% Free \u2022 Open Weights",
+    "requiresApiKey": false,
+    "badge": "FREE \u2022 RECTIFIED FLOW"
+  },
+  {
+    "id": "google-veo-2",
+    "name": "Google Veo 2 (Cinematic 1080p)",
+    "version": "2.0",
+    "family": "Google DeepMind",
+    "description": "Google DeepMind's flagship generative video foundation model. Generates high-definition 1080p cinematic video sequences with advanced camera controls.",
+    "provider": "cloud-gpu",
+    "backend": "comfyui",
+    "adapterId": "google-veo-adapter",
+    "workflowTemplate": "veo2_cloud.json",
+    "license": "Commercial Cloud API",
+    "licenseUrl": "https://deepmind.google/technologies/veo/",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 0,
+    "recommendedMemoryGB": 0,
+    "hardwareTargets": [
+      "cloud-gpu"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        30,
+        60
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 161,
+      "defaultFrames": 97,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "fp16"
+      ],
+      "defaultPrecision": "fp16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": true,
+      "recommendedSteps": 25,
+      "minSteps": 15,
+      "maxSteps": 50,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.0,
+      "maxCfg": 7.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 0,
+    "pricingTier": "paid-commercial-api",
+    "pricingEstimate": "Google Gemini API / Veo 2 Key Required",
+    "requiresApiKey": true,
+    "badge": "DEEPMIND 1080P"
+  },
+  {
+    "id": "runway-gen3-alpha",
+    "name": "Runway Gen-3 Alpha",
+    "version": "3.0",
+    "family": "Runway",
+    "description": "Industry standard Hollywood cloud video generation model for commercial film production, dynamic lighting, and VFX.",
+    "provider": "cloud-gpu",
+    "backend": "comfyui",
+    "adapterId": "runway-adapter",
+    "workflowTemplate": "runway_gen3.json",
+    "license": "Commercial Cloud API",
+    "licenseUrl": "https://runwayml.com",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 0,
+    "recommendedMemoryGB": 0,
+    "hardwareTargets": [
+      "cloud-gpu"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 97,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "fp16"
+      ],
+      "defaultPrecision": "fp16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": false,
+      "recommendedSteps": 25,
+      "minSteps": 15,
+      "maxSteps": 50,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.0,
+      "maxCfg": 7.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 0,
+    "pricingTier": "paid-commercial-api",
+    "pricingEstimate": "Runway Cloud API Key Required",
+    "requiresApiKey": true,
+    "badge": "HOLLYWOOD VFX"
+  },
+  {
+    "id": "luma-ray-2",
+    "name": "Luma Dream Machine Ray 2",
+    "version": "2.0",
+    "family": "Luma AI",
+    "description": "Fluid camera trajectories, natural physics, and cinematic motion continuity.",
+    "provider": "cloud-gpu",
+    "backend": "comfyui",
+    "adapterId": "luma-adapter",
+    "workflowTemplate": "luma_ray2.json",
+    "license": "Commercial Cloud API",
+    "licenseUrl": "https://lumalabs.ai",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 0,
+    "recommendedMemoryGB": 0,
+    "hardwareTargets": [
+      "cloud-gpu"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 97,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "fp16"
+      ],
+      "defaultPrecision": "fp16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": false,
+      "recommendedSteps": 25,
+      "minSteps": 15,
+      "maxSteps": 50,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.0,
+      "maxCfg": 7.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 0,
+    "pricingTier": "paid-commercial-api",
+    "pricingEstimate": "Luma Cloud API Key Required",
+    "requiresApiKey": true,
+    "badge": "FLUID CAMERA"
+  },
+  {
+    "id": "kling-ai-v16-pro",
+    "name": "Kling AI v1.6 Pro",
+    "version": "1.6",
+    "family": "Kling AI",
+    "description": "Kuaishou's high-fidelity physical simulation video model. Excels at complex human actions, sports, and facial expressions.",
+    "provider": "cloud-gpu",
+    "backend": "comfyui",
+    "adapterId": "kling-adapter",
+    "workflowTemplate": "kling_v16.json",
+    "license": "Commercial Cloud API",
+    "licenseUrl": "https://klingai.com",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 0,
+    "recommendedMemoryGB": 0,
+    "hardwareTargets": [
+      "cloud-gpu"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        30
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 97,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "fp16"
+      ],
+      "defaultPrecision": "fp16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": false,
+      "recommendedSteps": 25,
+      "minSteps": 15,
+      "maxSteps": 50,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.0,
+      "maxCfg": 7.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 0,
+    "pricingTier": "paid-commercial-api",
+    "pricingEstimate": "Kling Cloud API Key Required",
+    "requiresApiKey": true,
+    "badge": "PHYSICAL SIM"
+  },
+  {
+    "id": "minimax-hailuo-01",
+    "name": "MiniMax Hailuo Video-01",
+    "version": "01",
+    "family": "MiniMax",
+    "description": "High-definition character acting with nuanced micro-expressions and rich emotional depth.",
+    "provider": "cloud-gpu",
+    "backend": "comfyui",
+    "adapterId": "minimax-adapter",
+    "workflowTemplate": "minimax_hailuo.json",
+    "license": "Commercial Cloud API",
+    "licenseUrl": "https://hailuoai.video",
+    "commercialUseAllowed": true,
+    "minimumMemoryGB": 0,
+    "recommendedMemoryGB": 0,
+    "hardwareTargets": [
+      "cloud-gpu"
+    ],
+    "capabilities": {
+      "supportedModes": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "resolutions": [
+        {
+          "id": "768x512-16-9",
+          "label": "768 \u00d7 512 (16:9 Cinema)",
+          "width": 768,
+          "height": 512,
+          "aspectRatio": "16:9",
+          "recommended": true
+        },
+        {
+          "id": "1024x576-16-9",
+          "label": "1024 \u00d7 576 (16:9 HD)",
+          "width": 1024,
+          "height": 576,
+          "aspectRatio": "16:9",
+          "recommended": false
+        },
+        {
+          "id": "896x384-21-9",
+          "label": "896 \u00d7 384 (21:9 Scope)",
+          "width": 896,
+          "height": 384,
+          "aspectRatio": "21:9",
+          "recommended": false
+        },
+        {
+          "id": "512x768-9-16",
+          "label": "512 \u00d7 768 (9:16 Portrait)",
+          "width": 512,
+          "height": 768,
+          "aspectRatio": "9:16",
+          "recommended": false
+        },
+        {
+          "id": "512x512-1-1",
+          "label": "512 \u00d7 512 (1:1 Square)",
+          "width": 512,
+          "height": 512,
+          "aspectRatio": "1:1",
+          "recommended": false
+        }
+      ],
+      "frameRates": [
+        24,
+        25
+      ],
+      "defaultFrameRate": 24,
+      "minFrames": 49,
+      "maxFrames": 121,
+      "defaultFrames": 97,
+      "frameStep": 8,
+      "supportedPrecisions": [
+        "fp16"
+      ],
+      "defaultPrecision": "fp16",
+      "supportsSeed": true,
+      "supportsNegativePrompt": true,
+      "supportsMotionBucket": true,
+      "supportsSTG": false,
+      "recommendedSteps": 25,
+      "minSteps": 15,
+      "maxSteps": 50,
+      "recommendedCfg": 3.5,
+      "minCfg": 1.0,
+      "maxCfg": 7.0
+    },
+    "artifacts": [],
+    "isDefault": false,
+    "enabled": true,
+    "installed": true,
+    "diskSizeBytes": 0,
+    "pricingTier": "paid-commercial-api",
+    "pricingEstimate": "MiniMax Cloud API Key Required",
+    "requiresApiKey": true,
+    "badge": "CHARACTER ACTING"
+  }
+]

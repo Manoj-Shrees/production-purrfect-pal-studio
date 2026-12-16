@@ -52,7 +52,7 @@ reload_nginx() {
 # Is the cert at a given path a real Let's Encrypt cert (not self-signed)?
 is_real_cert() {
   openssl x509 -in "$1" -noout -issuer 2>/dev/null \
-    | grep -q -E "Let's Encrypt|ISRG|R3|R10|R11|E1|E2|DST Root"
+    | grep -q -E "Let's Encrypt|ISRG|R3|R10|R11|R12|R13|R14|E1|E2|E5|E6|E7|E8|YE1|YE2|YR1|YR2|DST Root"
 }
 
 # Extracts all DNS alternative names from the certificate, one per line
@@ -177,10 +177,14 @@ fi
 
 # ── 4. Obtain real certificate (only when needed) ─────────────────────────────
 do_certbot() {
+  FORCE_ARG=""
   # Only purge dummy files at the canonical path if it is NOT a real cert
   if [ -f "$CERT_DIR/fullchain.pem" ] && ! is_real_cert "$CERT_DIR/fullchain.pem"; then
     echo "[Certbot] Removing dummy from canonical path before certbot run..."
     rm -rf "$CERT_DIR"
+  elif [ -f "$CERT_DIR/fullchain.pem" ] && ! openssl x509 -in "$CERT_DIR/fullchain.pem" -noout -checkend 604800 2>/dev/null; then
+    echo "[Certbot] Active cert is expired or expires within 7 days — forcing safe renewal."
+    FORCE_ARG="--force-renewal"
   fi
 
   # shellcheck disable=SC2086
@@ -194,6 +198,7 @@ do_certbot() {
     --non-interactive \
     --expand \
     --allow-subset-of-names \
+    $FORCE_ARG \
     $CERTBOT_DOMAINS
 }
 

@@ -1,0 +1,183 @@
+import { Request, Response, NextFunction } from 'express';
+import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
+import { config } from '../config';
+import { getDbPool } from '../db/connection';
+
+interface CachedStreamSettings {
+  requireStreamToken: boolean;
+  fetchedAt: number;
+}
+
+interface CachedTokenValidation {
+  valid: boolean;
+  tokenId?: string;
+  checkedAt: number;
+}
+
+let settingsCache: CachedStreamSettings | null = null;
+const tokenValidationCache = new Map<string, CachedTokenValidation>();
+const CACHE_TTL_MS = 15_000;
+
+export function invalidateStreamAuthCache(): void {
+  settingsCache = null;
+  tokenValidationCache.clear();
+}
+
+function timingSafeEqualString(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+export async function isStreamTokenRequired(): Promise<boolean> {
+  if (settingsCache && Date.now() - settingsCache.fetchedAt < CACHE_TTL_MS) {
+    return settingsCache.requireStreamToken;
+  }
+
+  let required = config.streaming.requireStreamToken;
+  try {
+    const db = getDbPool();
+    const [rows]: any = await db.query(
+      'SELECT setting_value FROM ravn_api_settings WHERE setting_key = ? LIMIT 1',
+      ['requireStreamToken']
+    );
+    if (Array.isArray(rows) && rows.length > 0) {
+      const raw = String(rows[0].setting_value).trim().toLowerCase();
+      if (raw === 'false' || raw === '0') required = false;
+      else if (raw === 'true' || raw === '1') required = true;
+    }
+  } catch {
+    // Fallback cleanly to env default (true in production)
+  }
+
+  settingsCache = { requireStreamToken: required, fetchedAt: Date.now() };
+  return required;
+}
+
+function extractCandidateTokens(req: Request): string[] {
+  const authHeader = typeof req.headers.authorization === 'string' ? req.headers.authorization : '';
+  const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : authHeader.trim();
+  const queryToken = typeof req.query.token === 'string'
+    ? req.query.token
+    : (typeof req.query.api_key === 'string' ? req.query.api_key : '');
+
+  return [
+    req.headers['x-stream-token'],
+    req.headers['x-api-key'],
+    req.headers['x-proxy-key'],
+    req.headers['x-admin-token'],
+    bearerToken,
+    queryToken
+  ]
+    .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+    .map(v => v.trim());
+}
+
+function matchesAdminOrStaticKey(candidateTokens: string[]): boolean {
+  const privilegedKeys = [
+    config.admin.apiKey,
+    config.admin.adminKey,
+    config.admin.proxyKey,
+    config.streaming.staticAccessToken
+  ].filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
+
+  for (const token of candidateTokens) {
+    if (privilegedKeys.some(expected => timingSafeEqualString(token, expected))) {
+      return true;
+    }
+    try {
+      const decoded = jwt.verify(token, config.jwtSecret) as { role?: string };
+      if (decoded && decoded.role === 'admin') {
+        return true;
+      }
+    } catch {
+      // Not a valid admin JWT
+    }
+  }
+  return false;
+}
+
+async function validateIssuedStreamToken(token: string): Promise<{ valid: boolean; tokenId?: string }> {
+  const cached = tokenValidationCache.get(token);
+  if (cached && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
+    return { valid: cached.valid, tokenId: cached.tokenId };
+  }
+
+  try {
+    const db = getDbPool();
+    const [rows]: any = await db.query(
+      `SELECT id, is_active, expires_at
+       FROM ravn_stream_tokens
+       WHERE token_value = ?
+       LIMIT 1`,
+      [token]
+    );
+
+    if (Array.isArray(rows) && rows.length > 0) {
+      const row = rows[0];
+      const active = Boolean(row.is_active);
+      const notExpired = !row.expires_at || new Date(row.expires_at).getTime() > Date.now();
+      const valid = active && notExpired;
+      tokenValidationCache.set(token, { valid, tokenId: row.id, checkedAt: Date.now() });
+      if (valid) {
+        db.query('UPDATE ravn_stream_tokens SET last_used_at = NOW() WHERE id = ?', [row.id]).catch(() => null);
+      }
+      return { valid, tokenId: row.id };
+    }
+  } catch (err) {
+    console.warn('[streamAuthMiddleware] Token lookup failed:', (err as Error).message);
+  }
+
+  tokenValidationCache.set(token, { valid: false, checkedAt: Date.now() });
+  return { valid: false };
+}
+
+/**
+ * Protects all private Ravn Player streaming, catalog, media, subtitle, DRM, and profile endpoints.
+ * Default users without a valid Streaming Access Token issued from Purrfect Pal Studio Admin
+ * receive HTTP 401 and cannot access hosted streams or catalog items.
+ */
+export async function streamAuthMiddleware(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const required = await isStreamTokenRequired();
+    if (!required) {
+      next();
+      return;
+    }
+
+    const candidates = extractCandidateTokens(req);
+    if (candidates.length === 0) {
+      res.status(401).json({
+        success: false,
+        error: 'Streaming access denied: No API token provided. Request a Streaming Access Token from Purrfect Pal Studio Admin.'
+      });
+      return;
+    }
+
+    if (matchesAdminOrStaticKey(candidates)) {
+      next();
+      return;
+    }
+
+    for (const candidate of candidates) {
+      const result = await validateIssuedStreamToken(candidate);
+      if (result.valid) {
+        next();
+        return;
+      }
+    }
+
+    res.status(401).json({
+      success: false,
+      error: 'Streaming access denied: Invalid, expired, or revoked Streaming Access Token.'
+    });
+  } catch (err: any) {
+    console.error('[streamAuthMiddleware] Error:', err);
+    res.status(500).json({
+      success: false,
+      error: 'Streaming authentication service error.'
+    });
+  }
+}

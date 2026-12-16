@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ravn-system
+  labels:
+    app.kubernetes.io/name: ravn-suite
+    app.kubernetes.io/part-of: ravn-ecosystem
+

@@ -75,7 +75,49 @@ export const config = {
         priceCents: 1999,
         maxDevices: 1,
       },
+      proplus_monthly: {
+        id: 'plan_proplus_monthly',
+        priceId: process.env.STRIPE_PRICE_PROPLUS_MONTHLY || 'price_proplus_monthly_sample',
+        name: 'Ravn Pro+ 5G Relay Monthly',
+        priceCents: 499,
+        maxDevices: 1,
+      },
+      proplus_annual: {
+        id: 'plan_proplus_annual',
+        priceId: process.env.STRIPE_PRICE_PROPLUS_ANNUAL || 'price_proplus_annual_sample',
+        name: 'Ravn Pro+ 5G Relay Annual',
+        priceCents: 2999,
+        maxDevices: 2,
+      },
     },
+  },
+
+  relay: {
+    edgeEnabled: process.env.RELAY_EDGE_ENABLED === 'true',
+    defaultPort: parseInt(process.env.RELAY_DEFAULT_PORT || '9296', 10),
+    tokenTtlSeconds: parseInt(process.env.RELAY_TOKEN_TTL_SECONDS || '14400', 10),
+    appleBundleId: process.env.APPLE_REMOTE_PLAY_BUNDLE_ID || 'Purrfect-pal-studio.Ravn-remote-play',
+    allowSandboxStoreKit: process.env.ALLOW_SANDBOX_STOREKIT === 'true' || (process.env.NODE_ENV || 'production') !== 'production',
+  },
+
+  allowMemoryFallback: process.env.ALLOW_MEMORY_FALLBACK === 'true',
+
+  appleReview: {
+    enabled: process.env.APPLE_REVIEW_ENABLED !== 'false',
+    strictIp: process.env.APPLE_REVIEW_STRICT_IP !== 'false',
+    allowLocalhost:
+      process.env.APPLE_REVIEW_ALLOW_LOCALHOST === 'true' ||
+      (process.env.NODE_ENV || 'production') !== 'production',
+    licenseKey: (process.env.APPLE_REVIEW_LICENSE_KEY || 'RAVN-QVPJ-Z6GM-YDNK-C2TN').trim().toUpperCase(),
+    email: (process.env.APPLE_REVIEW_EMAIL || 'apple-review@purrfectpal.studio').trim().toLowerCase(),
+    secret: (process.env.APPLE_REVIEW_SECRET || '').trim(),
+    allowedIps: (process.env.APPLE_REVIEW_ALLOWED_IPS || '')
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean),
+    tokenTtlHours: Math.max(1, Math.min(168, parseInt(process.env.APPLE_REVIEW_TOKEN_TTL_HOURS || '48', 10) || 48)),
+    maxDevices: Math.max(1, Math.min(5, parseInt(process.env.APPLE_REVIEW_MAX_DEVICES || '3', 10) || 3)),
+    expiresAt: process.env.APPLE_REVIEW_EXPIRES_AT || '2027-03-31T23:59:59.000Z',
   },
 
   crypto: {
@@ -93,9 +135,75 @@ export const config = {
   },
 
   admin: {
-    apiKey: process.env.ADMIN_API_KEY || (() => {
-      console.error('[CONFIG] CRITICAL: ADMIN_API_KEY is not set in .env! Admin endpoints will reject all requests.');
-      return ''; // Empty string = all admin requests will 401
-    })(),
+    apiKey: process.env.ADMIN_API_KEY || '',
+    adminKey: process.env.ADMIN_KEY || '',
+    proxyKey: process.env.PPS_KEY || '',
+    jwtSecret: process.env.JWT_SECRET || 'ravn_ultra_secure_jwt_secret_998877',
+  },
+
+  downloads: {
+    player: {
+      macosUrl: process.env.MACOS_PLAYER_DOWNLOAD_URL || '',
+      iosUrl: process.env.APP_STORE_PLAYER_URL || 'https://apps.apple.com/search?term=RAVN+Player+Purrfect+Pal+Studio',
+      visionosUrl: process.env.VISIONOS_PLAYER_URL || process.env.APP_STORE_PLAYER_URL || 'https://apps.apple.com/search?term=RAVN+Player+visionOS+Purrfect+Pal+Studio',
+      tvosUrl: process.env.TVOS_PLAYER_URL || process.env.APP_STORE_PLAYER_URL || 'https://apps.apple.com/search?term=RAVN+Player+Apple+TV+Purrfect+Pal+Studio',
+    },
+    dm: {
+      macosUrl: process.env.MACOS_DM_DOWNLOAD_URL || '/downloads/macos/Ravn%20DM/Ravn-Universal.dmg',
+      iosUrl: process.env.APP_STORE_DM_URL || 'https://apps.apple.com/search?term=RAVN+Download+Manager+Purrfect+Pal+Studio',
+    },
+    remote: {
+      macosUrl: process.env.MACOS_REMOTE_DOWNLOAD_URL || '',
+      iosUrl: process.env.APP_STORE_REMOTE_URL || 'https://apps.apple.com/search?term=RAVN+Remote+Play+Purrfect+Pal+Studio',
+      visionosUrl: process.env.VISIONOS_REMOTE_URL || process.env.APP_STORE_REMOTE_URL || 'https://apps.apple.com/search?term=RAVN+Remote+Play+visionOS+Purrfect+Pal+Studio',
+      tvosUrl: process.env.TVOS_REMOTE_URL || process.env.APP_STORE_REMOTE_URL || 'https://apps.apple.com/search?term=RAVN+Remote+Play+Apple+TV+Purrfect+Pal+Studio',
+    },
+  },
+
+  deepLinks: {
+    appleTeamId: process.env.APPLE_TEAM_ID || '78YS9Y4X69',
+    apps: {
+      player: {
+        name: 'RAVN Player Pro',
+        bundleId: process.env.APPLE_PLAYER_BUNDLE_ID || 'Purrfect-pal-studio.Ravn-Player',
+        primaryScheme: 'ravn-player',
+        fallbackSchemes: ['ravnplayer', 'ravn'],
+        universalPath: '/open/player/activate',
+        platforms: ['macos', 'ios', 'visionos', 'tvos'] as const,
+      },
+      dm: {
+        name: 'RAVN Download Manager Turbo',
+        bundleId: process.env.APPLE_DM_BUNDLE_ID || 'Purrfect-pal-studio.Ravn',
+        primaryScheme: 'ravn',
+        legacyScheme: 'ravn-dm',
+        fallbackSchemes: ['ravn-dm', 'swiftdm'],
+        universalPath: '/open/dm/activate',
+        platforms: ['macos', 'ios'] as const,
+      },
+      remote: {
+        name: 'RAVN Remote Play',
+        bundleId: process.env.APPLE_REMOTE_PLAY_BUNDLE_ID || 'Purrfect-pal-studio.Ravn-remote-play',
+        primaryScheme: 'ravnremote',
+        fallbackSchemes: ['ravn-remote', 'ravn'],
+        universalPath: '/open/remote/activate',
+        platforms: ['macos', 'ios', 'visionos', 'tvos'] as const,
+      },
+      kine: {
+        name: 'RAVN Kine AI Studio',
+        bundleId: process.env.APPLE_KINE_BUNDLE_ID || 'Purrfect-pal-studio.Ravn-Kine',
+        primaryScheme: 'ravn-kine',
+        fallbackSchemes: ['ravn'],
+        universalPath: '/open/kine/activate',
+        platforms: ['macos'] as const,
+      },
+      editor: {
+        name: 'RAVN Video Editor FX',
+        bundleId: process.env.APPLE_EDITOR_BUNDLE_ID || 'Purrfect-pal-studio.Ravn-Video-Editor',
+        primaryScheme: 'ravn-editor',
+        fallbackSchemes: ['ravn'],
+        universalPath: '/open/editor/activate',
+        platforms: ['macos'] as const,
+      },
+    },
   },
 };

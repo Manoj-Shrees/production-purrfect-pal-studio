@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ravn-player-server
+  namespace: ravn-system
+  labels:
+    app: ravn-player-server
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ravn-player-server
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: ravn-player-server
+    spec:
+      containers:
+        - name: ravn-player-server
+          image: purrfectpal/ravn-player-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: ravn-config
+            - secretRef:
+                name: ravn-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "4000m"
+              memory: "4Gi"
+          volumeMounts:
+            - name: media-storage
+              mountPath: /media
+            - name: transcode-cache
+              mountPath: /tmp/ravn_hls
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 4000
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 4000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+      volumes:
+        - name: media-storage
+          persistentVolumeClaim:
+            claimName: ravn-media-storage-pvc
+        - name: transcode-cache
+          persistentVolumeClaim:
+            claimName: ravn-transcode-cache-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ravn-player-server-service
+  namespace: ravn-system
+  labels:
+    app: ravn-player-server
+spec:
+  type: ClusterIP
+  ports:
+    - port: 4000
+      targetPort: 4000
+      name: http
+  selector:
+    app: ravn-player-server
+

@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { config } from '../config.js';
+import { DeepLinkService } from './deepLinkService.js';
 export class EmailService {
     static transporter = null;
     /**
@@ -34,28 +35,88 @@ export class EmailService {
             return null;
         }
     }
+    static resolveProductEmailMeta(productType) {
+        switch ((productType || 'dm').toLowerCase()) {
+            case 'remote':
+                return {
+                    appName: 'RAVN Remote Play',
+                    tagline: '4K HDR MetalFX streaming for PS5, PS4, Xbox, Moonlight PC & Cloud across Apple devices',
+                    scheme: 'ravnremote',
+                    ctaLabel: '🎮 1-Click Activate in RAVN Remote Play',
+                    featuresLine: '4K HDR10 MetalFX, all 143 animated controller skins, 18 Pro layouts, Go Live RTMP & iCloud Sync',
+                    trialHighlight1Label: 'Streaming Resolution',
+                    trialHighlight1Value: '1440p / 4K UHD HDR10 + MetalFX',
+                    trialHighlight2Label: 'Skins & Layouts',
+                    trialHighlight2Value: '143 Animated Skins • 18 Pro Layouts',
+                    trialHighlight3Value: 'PS5/Xbox/PC, Pro Audio EQ, Go Live & Replay',
+                };
+            case 'player':
+                return {
+                    appName: 'RAVN Player Pro',
+                    tagline: '8K 120FPS ProRes, Rec.2020 HDR10+ & Spatial VR Cinema for Apple Silicon',
+                    scheme: 'ravn-player',
+                    ctaLabel: '🎬 1-Click Activate in RAVN Player Pro',
+                    featuresLine: '8K 120FPS Metal playback, Rec.2020 HDR10+, VisionOS 3D SBS Cinema & Dolby Atmos 7.1',
+                    trialHighlight1Label: 'Playback Engine',
+                    trialHighlight1Value: '8K 120FPS Zero-Copy Metal',
+                    trialHighlight2Label: 'Cinema Audio & VR',
+                    trialHighlight2Value: 'Dolby Atmos 7.1 • VisionOS SBS',
+                    trialHighlight3Value: 'ProRes 4444 XQ, HDR10+ & 10-Band EQ',
+                };
+            case 'suite':
+                return {
+                    appName: 'RAVN Ecosystem VIP',
+                    tagline: 'All-in-one access across RAVN Player Pro, Download Manager Turbo & Remote Play',
+                    scheme: 'ravn',
+                    ctaLabel: '⚡️ 1-Click Activate RAVN Suite',
+                    featuresLine: 'RAVN Player Pro 8K, Download Manager Turbo 48-Stream & RAVN Remote Play 4K HDR',
+                    trialHighlight1Label: 'Access Scope',
+                    trialHighlight1Value: 'Full RAVN Ecosystem',
+                    trialHighlight2Label: 'Cryptography',
+                    trialHighlight2Value: 'Ed25519 Offline Verified',
+                    trialHighlight3Value: 'Player Pro, DM Turbo & Remote Play',
+                };
+            default:
+                return {
+                    appName: 'RAVN Download Manager',
+                    tagline: 'Your high-speed gigabit download accelerator is ready for macOS',
+                    scheme: 'ravn',
+                    ctaLabel: '⚡️ 1-Click Activate in Ravn for Mac',
+                    featuresLine: '48-segment downloads, Turbo Boost Channel Bonding, VR converter, Media Studio & theme studio',
+                    trialHighlight1Label: 'Max Speed',
+                    trialHighlight1Value: '80 MB/s (Pro Preview)',
+                    trialHighlight2Label: 'Parallel Segments',
+                    trialHighlight2Value: '16 Connections / File',
+                    trialHighlight3Value: 'Media Studio, VR 3D, HLS Sniffer',
+                };
+        }
+    }
     /**
      * Formats human-readable plan name
      */
     static formatPlanName(planType) {
         switch (planType?.toLowerCase()) {
+            case 'proplus_annual':
+                return 'Ravn Pro+ 5G Relay Annual';
+            case 'proplus_monthly':
+                return 'Ravn Pro+ 5G Relay Monthly';
             case 'annual':
             case 'pro_annual':
-                return 'Ravn Pro Annual (1 Mac)';
+                return 'Ravn Pro Annual';
             case 'lifetime':
             case 'ultra_lifetime':
-                return 'Ravn Ultra Lifetime (2 Macs)';
+                return 'Ravn Pro Lifetime';
             case 'family':
             case 'family_pass':
-                return 'Ravn Family & Team Pass (5 Macs)';
+                return 'Ravn Family & Team Pass (5 Devices)';
             case 'seat_addon':
-                return 'Ravn Extra Mac Seat Add-on (+1 Mac)';
+                return 'Ravn Extra Device Seat Add-on (+1 Seat)';
             case 'trial':
                 return 'Ravn 7-Day Free Trial';
             case 'monthly':
             case 'pro_monthly':
             default:
-                return 'Ravn Pro Monthly (1 Mac)';
+                return 'Ravn Pro Monthly';
         }
     }
     /**
@@ -63,12 +124,16 @@ export class EmailService {
      */
     static getPlanBadgeInfo(planType) {
         switch (planType?.toLowerCase()) {
+            case 'proplus_annual':
+                return { label: '📡 PRO+ 5G RELAY ANNUAL', bg: 'rgba(16, 185, 129, 0.18)', color: '#34d399', border: 'rgba(16, 185, 129, 0.4)' };
+            case 'proplus_monthly':
+                return { label: '📡 PRO+ 5G RELAY MONTHLY', bg: 'rgba(34, 211, 238, 0.18)', color: '#22d3ee', border: 'rgba(34, 211, 238, 0.4)' };
             case 'lifetime':
             case 'ultra_lifetime':
-                return { label: '👑 ULTRA LIFETIME', bg: 'rgba(168, 85, 247, 0.18)', color: '#c084fc', border: 'rgba(168, 85, 247, 0.35)' };
+                return { label: '👑 PRO LIFETIME', bg: 'rgba(168, 85, 247, 0.18)', color: '#c084fc', border: 'rgba(168, 85, 247, 0.35)' };
             case 'family':
             case 'family_pass':
-                return { label: '👨‍👩‍👧‍👦 FAMILY PASS (5 MACS)', bg: 'rgba(236, 72, 153, 0.18)', color: '#f472b6', border: 'rgba(236, 72, 153, 0.35)' };
+                return { label: '👨‍👩‍👧‍👦 FAMILY FLEET (5 SEATS)', bg: 'rgba(236, 72, 153, 0.18)', color: '#f472b6', border: 'rgba(236, 72, 153, 0.35)' };
             case 'annual':
             case 'pro_annual':
                 return { label: '⚡ ANNUAL PRO (BESTSELLER)', bg: 'rgba(16, 185, 129, 0.18)', color: '#34d399', border: 'rgba(16, 185, 129, 0.35)' };
@@ -80,20 +145,48 @@ export class EmailService {
                 return { label: '🚀 PRO MONTHLY', bg: 'rgba(99, 102, 241, 0.18)', color: '#818cf8', border: 'rgba(99, 102, 241, 0.35)' };
         }
     }
+    static resolveProductDownloadUrl(productType) {
+        switch ((productType || 'dm').toLowerCase()) {
+            case 'remote':
+                return `${config.appBaseUrl}/downloads/macos/Ravn%20RP/Ravn-RP-Universal.dmg`;
+            case 'player':
+                return `${config.appBaseUrl}/downloads/macos/Ravn%20VP/Ravn-VP-Universal.dmg`;
+            case 'dm':
+            case 'suite':
+            default:
+                return `${config.appBaseUrl}/downloads/macos/Ravn%20DM/Ravn-Universal.dmg`;
+        }
+    }
     /**
      * Sends a receipt and cryptographic license delivery email after a successful purchase
      */
     static async sendPurchaseConfirmationEmail(options) {
-        const { email, name, licenseKey, planType, maxDevices, expiresAt, amountPaid } = options;
+        const { email, name, licenseKey, planType, maxDevices, expiresAt, amountPaid, productType } = options;
         const recipientName = name || 'Ravn Creator';
-        const readablePlan = this.formatPlanName(planType);
+        const meta = this.resolveProductEmailMeta(productType);
+        const readablePlan = `${meta.appName} — ${this.formatPlanName(planType)}`;
         const badge = this.getPlanBadgeInfo(planType);
         const expiryText = expiresAt
             ? new Date(expiresAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
             : 'Lifetime Pass (Never Expires)';
-        const downloadUrl = `${config.appBaseUrl}/assets/macos/Ravn-Universal.dmg`;
-        const portalUrl = `${config.appBaseUrl}/activate`;
-        const deepLinkUrl = `ravn://activate?key=${encodeURIComponent(licenseKey)}&email=${encodeURIComponent(email)}`;
+        const isRemote = (productType || '').toLowerCase() === 'remote';
+        const downloadUrl = this.resolveProductDownloadUrl(productType);
+        const portalUrl = `${config.appBaseUrl}/activate${productType ? `?product=${encodeURIComponent(productType)}` : ''}`;
+        const manageUrl = `${config.appBaseUrl}/license?tab=manage`;
+        const linkBundle = DeepLinkService.buildActivationLinks({
+            productType: productType || 'dm',
+            licenseKey,
+            email,
+        });
+        // Use HTTPS Universal Link in emails so Apple Mail, Gmail & Outlook never strip the 1-click button
+        const deepLinkUrl = linkBundle.primaryUniversalUrl;
+        const seatUnit = isRemote ? 'Apple Device(s)' : 'Mac(s)';
+        const installStepHtml = isRemote
+            ? `<strong>Open RAVN Remote Play on your Apple Device:</strong> Install on iPhone, iPad, Mac, Apple TV, or Apple Vision Pro.`
+            : `<strong>Open ${meta.appName} on your Mac:</strong> Native Apple Silicon &amp; Intel universal application.`;
+        const primarySecondaryBtnHtml = isRemote
+            ? `<a href="${manageUrl}" class="btn-secondary">⚙️ Manage Seats &amp; Relay</a>`
+            : `<a href="${downloadUrl}" class="btn-secondary">📥 Download ${meta.appName}</a>`;
         const htmlContent = `
 <!DOCTYPE html>
 <html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -168,7 +261,7 @@ export class EmailService {
                   <span class="logo-text">⚡️ RAVN</span>
                 </div>
                 <h1 class="header-title">License Key &amp; Order Receipt</h1>
-                <p class="header-sub">Your high-speed gigabit download accelerator is ready for macOS</p>
+                <p class="header-sub">${meta.tagline}</p>
               </td>
             </tr>
 
@@ -186,10 +279,10 @@ export class EmailService {
                   <div class="key-display">${licenseKey}</div>
                   
                   <a href="${deepLinkUrl}" class="btn-deep-link">
-                    ⚡️ 1-Click Activate in Ravn for Mac
+                    ${meta.ctaLabel}
                   </a>
                   <div style="font-size: 11.5px; color: #64748b; margin-top: 8px;">
-                    Opens Ravn on your Mac and imports your license instantly.
+                    Opens ${meta.appName} and imports your Ed25519 license instantly.
                   </div>
                 </div>
 
@@ -204,8 +297,8 @@ export class EmailService {
                     </td>
                   </tr>
                   <tr>
-                    <td class="spec-label">Mac Devices Allowed</td>
-                    <td class="spec-value">${maxDevices} Mac Seat${maxDevices > 1 ? 's' : ''}</td>
+                    <td class="spec-label">Devices Allowed</td>
+                    <td class="spec-value">${maxDevices} Device Seat${maxDevices > 1 ? 's' : ''}</td>
                   </tr>
                   <tr>
                     <td class="spec-label">Licensed Email</td>
@@ -228,7 +321,7 @@ export class EmailService {
                   
                   <div class="step-item">
                     <span class="step-num">1</span>
-                    <div><strong>Download Ravn for macOS:</strong> Get the latest Apple Silicon &amp; Intel universal binary.</div>
+                    <div>${installStepHtml}</div>
                   </div>
                   
                   <div class="step-item">
@@ -238,7 +331,7 @@ export class EmailService {
                   
                   <div class="step-item" style="margin-bottom: 0;">
                     <span class="step-num">3</span>
-                    <div><strong>Enjoy Pro Power:</strong> Unlock 48-segment downloads, Turbo Boost Channel Bonding, VR converter, Media Studio, and theme studio.</div>
+                    <div><strong>Enjoy Pro Power:</strong> Unlock ${meta.featuresLine}.</div>
                   </div>
                 </div>
 
@@ -246,11 +339,9 @@ export class EmailService {
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 20px;">
                   <tr>
                     <td align="center" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                      <a href="${downloadUrl}" class="btn-secondary">
-                        📥 Download Ravn DMG
-                      </a>
+                      ${primarySecondaryBtnHtml}
                       <a href="${portalUrl}" class="btn-secondary">
-                        🌐 Manage Seats &amp; Devices
+                        🌐 Activate &amp; Manage Seats
                       </a>
                     </td>
                   </tr>
@@ -283,21 +374,33 @@ export class EmailService {
             to: email,
             subject: `⚡️ Your Ravn License Key: ${readablePlan}`,
             html: htmlContent,
-            text: `Hi ${recipientName},\n\nThank you for purchasing ${readablePlan}!\n\nYour Personal License Key:\n${licenseKey}\n\nSeats Allowed: ${maxDevices} Mac(s)\nDuration: ${expiryText}\n\n1-Click Mac Activation:\n${deepLinkUrl}\n\nDownload Ravn for macOS:\n${downloadUrl}\n\nManage Devices in Web Portal:\n${portalUrl}\n\nEnjoy high-speed downloads!\n— Ravn Team (support@purrfectpal.studio)`,
+            text: `Hi ${recipientName},\n\nThank you for purchasing ${readablePlan}!\n\nYour Personal License Key:\n${licenseKey}\n\nSeats Allowed: ${maxDevices} ${seatUnit}\nDuration: ${expiryText}\n\n1-Click Activation:\n${deepLinkUrl}\n\nManage Devices in Web Portal:\n${portalUrl}\n\nEnjoy ${meta.appName}!\n— Ravn Team (support@purrfectpal.studio)`,
         });
     }
     /**
      * Sends a 7-day trial license email
      */
     static async sendTrialLicenseEmail(options) {
-        const { email, name, licenseKey, expiresAt } = options;
+        const { email, name, licenseKey, expiresAt, productType } = options;
         const recipientName = name || 'Ravn Creator';
+        const meta = this.resolveProductEmailMeta(productType);
         const expiryText = expiresAt
             ? new Date(expiresAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
             : '7 Days from Activation';
-        const downloadUrl = `${config.appBaseUrl}/assets/macos/Ravn-Universal.dmg`;
-        const portalUrl = `${config.appBaseUrl}/activate`;
-        const deepLinkUrl = `ravn://activate?key=${encodeURIComponent(licenseKey)}&email=${encodeURIComponent(email)}`;
+        const isRemote = (productType || '').toLowerCase() === 'remote';
+        const downloadUrl = this.resolveProductDownloadUrl(productType);
+        const portalUrl = `${config.appBaseUrl}/activate${productType ? `?product=${encodeURIComponent(productType)}` : ''}`;
+        const manageUrl = `${config.appBaseUrl}/license?tab=manage`;
+        const linkBundle = DeepLinkService.buildActivationLinks({
+            productType: productType || 'dm',
+            licenseKey,
+            email,
+        });
+        // Use HTTPS Universal Link in emails so Apple Mail, Gmail & Outlook never strip the 1-click button
+        const deepLinkUrl = linkBundle.primaryUniversalUrl;
+        const trialCtaHtml = isRemote
+            ? `<a href="${manageUrl}" class="btn-secondary">⚙️ Manage Seats &amp; Devices</a>`
+            : `<a href="${downloadUrl}" class="btn-secondary">📥 Download ${meta.appName}</a>`;
         const htmlContent = `
 <!DOCTYPE html>
 <html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -357,7 +460,7 @@ export class EmailService {
                   <span class="logo-text">⚡️ RAVN</span>
                 </div>
                 <h1 class="header-title">7-Day Free Trial Activated</h1>
-                <p class="header-sub">Experience accelerated multi-segment downloads on macOS</p>
+                <p class="header-sub">${meta.tagline}</p>
               </td>
             </tr>
 
@@ -375,10 +478,10 @@ export class EmailService {
                   <div class="key-display">${licenseKey}</div>
                   
                   <a href="${deepLinkUrl}" class="btn-deep-link">
-                    ⚡️ 1-Click Activate in Ravn for Mac
+                    ${meta.ctaLabel}
                   </a>
                   <div style="font-size: 11.5px; color: #64748b; margin-top: 8px;">
-                    Opens Ravn on your Mac and activates your trial instantly.
+                    Opens ${meta.appName} and activates your 7-day trial instantly.
                   </div>
                 </div>
 
@@ -397,16 +500,16 @@ export class EmailService {
                     <td class="spec-value">${expiryText}</td>
                   </tr>
                   <tr>
-                    <td class="spec-label">Max Speed</td>
-                    <td class="spec-value" style="color: #34d399;">80 MB/s (Pro Preview)</td>
+                    <td class="spec-label">${meta.trialHighlight1Label}</td>
+                    <td class="spec-value" style="color: #34d399;">${meta.trialHighlight1Value}</td>
                   </tr>
                   <tr>
-                    <td class="spec-label">Parallel Segments</td>
-                    <td class="spec-value">16 Connections / File</td>
+                    <td class="spec-label">${meta.trialHighlight2Label}</td>
+                    <td class="spec-value">${meta.trialHighlight2Value}</td>
                   </tr>
                   <tr>
                     <td class="spec-label">Features Included</td>
-                    <td class="spec-value" style="font-size: 12px; color: #cbd5e1;">Media Studio, VR 3D, HLS Sniffer</td>
+                    <td class="spec-value" style="font-size: 12px; color: #cbd5e1;">${meta.trialHighlight3Value}</td>
                   </tr>
                 </table>
 
@@ -414,9 +517,7 @@ export class EmailService {
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 20px;">
                   <tr>
                     <td align="center" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                      <a href="${downloadUrl}" class="btn-secondary">
-                        📥 Download Ravn DMG
-                      </a>
+                      ${trialCtaHtml}
                       <a href="${portalUrl}" class="btn-secondary">
                         🌐 Web License Portal
                       </a>
@@ -449,9 +550,9 @@ export class EmailService {
     `;
         return this.sendMail({
             to: email,
-            subject: '⚡️ Your Ravn 7-Day Free Trial License Key',
+            subject: `⚡️ Your ${meta.appName} 7-Day Free Trial License Key`,
             html: htmlContent,
-            text: `Hi ${recipientName},\n\nWelcome to Ravn!\n\nYour 7-Day Free Trial License Key:\n${licenseKey}\n\nExpires: ${expiryText}\nIncludes: 16 parallel segments, 80 MB/s speed, Media Studio & VR Converter.\n\n1-Click Mac Activation:\n${deepLinkUrl}\n\nDownload Ravn for macOS:\n${downloadUrl}\n\nManage in Web Portal:\n${portalUrl}\n\nEnjoy!\n— Ravn Team (support@purrfectpal.studio)`,
+            text: `Hi ${recipientName},\n\nWelcome to ${meta.appName}!\n\nYour 7-Day Free Trial License Key:\n${licenseKey}\n\nExpires: ${expiryText}\nIncludes: ${meta.featuresLine}.\n\n1-Click Activation:\n${deepLinkUrl}\n\nManage in Web Portal:\n${portalUrl}\n\nEnjoy!\n— Ravn Team (support@purrfectpal.studio)`,
         });
     }
     /**

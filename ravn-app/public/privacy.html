@@ -1,427 +1,441 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Ravn Download Manager</title>
-  <meta name="description" content="Privacy Policy for Ravn Download Manager application, browser extensions, and web services. Learn about our local-first, zero-telemetry approach.">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04060c">
+  <title>Privacy Policy &amp; Terms of Use — RAVN by Purrfect Pal Studio</title>
+  <meta name="description"
+    content="Privacy Policy and Terms of Use for RAVN Remote Play, RAVN Player Pro, and RAVN Download Manager Turbo. Local-first architecture with zero telemetry and Ed25519 cryptographic licensing.">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+
   <style>
-    :root {
-      --bg-base: #07090e;
-      --bg-card: rgba(13, 18, 31, 0.75);
-      --border-card: rgba(255, 255, 255, 0.08);
-      --border-focus: #6366f1;
-      --text-primary: #ffffff;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent-blue: #38bdf8;
-      --accent-indigo: #6366f1;
-      --accent-purple: #a855f7;
-      --accent-green: #22c55e;
-      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      font-family: var(--font-main);
-      overflow-x: hidden !important;
-      width: 100%;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Ambient Background Glows */
-    .glow-sphere {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(140px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.25;
-    }
-    .glow-1 { top: -100px; left: -100px; width: 500px; height: 500px; background: #6366f1; }
-    .glow-2 { top: 40%; right: -150px; width: 600px; height: 600px; background: #38bdf8; }
-    .glow-3 { bottom: -100px; left: 30%; width: 550px; height: 550px; background: #a855f7; }
-
-    .container {
-      max-width: 960px;
+    .policy-hero {
+      padding: 58px 0 30px;
+      text-align: center;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
     }
 
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(7, 9, 14, 0.82);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
+    .policy-meta-row {
+      display: inline-flex;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 16px;
     }
 
-    .brand-logo {
+    .policy-date-chip {
+      font-size: 12px;
+      font-family: var(--apple-font-mono);
+      color: var(--apple-text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--apple-border);
+      padding: 5px 13px;
+      border-radius: 980px;
+    }
+
+    .policy-toc {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px 0 40px;
+    }
+
+    .policy-toc a {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      padding: 6px 14px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--apple-border);
+      color: var(--apple-text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
       text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .brand-logo img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    .policy-toc a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--apple-border-hover);
+      color: #ffffff;
     }
 
-    .brand-text {
+    .policy-stack {
+      max-width: 860px;
+      margin: 0 auto 72px;
       display: flex;
       flex-direction: column;
-    }
-
-    .brand-name {
-      font-size: 19px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.1;
-      letter-spacing: -0.3px;
-    }
-
-    .brand-badge {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--accent-blue);
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
       gap: 20px;
     }
 
-    .nav-link {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    .nav-link:hover {
-      color: #ffffff;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
-      color: #ffffff;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
-    }
-
-    /* Policy Content */
-    .policy-hero {
-      padding: 60px 0 30px;
-      text-align: center;
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: var(--accent-blue);
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .policy-hero h1 {
-      font-size: clamp(32px, 5vw, 46px);
-      font-weight: 900;
-      letter-spacing: -1px;
-      line-height: 1.15;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
-    }
-
-    .policy-hero p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .last-updated {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 4px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border-card);
-    }
-
-    /* Policy Cards */
     .policy-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 18px;
-      padding: 36px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      margin-bottom: 28px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      background: var(--apple-card-bg);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--apple-border);
+      box-shadow: var(--apple-specular), 0 22px 58px rgba(2, 4, 12, 0.56);
+      border-radius: 24px;
+      padding: 34px 36px;
     }
 
     .policy-card h2 {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 650;
       color: #ffffff;
-      margin-bottom: 16px;
+      margin: 0 0 16px 0;
       display: flex;
       align-items: center;
       gap: 12px;
+      letter-spacing: -0.02em;
     }
 
-    .policy-card h2 .sec-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: rgba(99, 102, 241, 0.2);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      color: var(--accent-blue);
-      font-size: 14px;
+    .sec-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(41, 151, 255, 0.14);
+      border: 1px solid rgba(41, 151, 255, 0.34);
+      color: #64b5ff;
+      font-family: var(--apple-font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
     .policy-card p {
-      color: #cbd5e1;
+      color: var(--apple-text-secondary);
       font-size: 14.5px;
-      line-height: 1.75;
-      margin-bottom: 16px;
+      line-height: 1.72;
+      margin: 0 0 14px 0;
     }
 
-    .policy-card ul, .policy-card ol {
-      margin-left: 20px;
-      margin-bottom: 16px;
-      color: #cbd5e1;
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--apple-text-secondary);
       font-size: 14.5px;
+      line-height: 1.72;
     }
 
     .policy-card li {
       margin-bottom: 10px;
-      line-height: 1.65;
+    }
+
+    .policy-card li:last-child {
+      margin-bottom: 0;
     }
 
     .policy-card strong {
-      color: #ffffff;
+      color: var(--apple-text-primary);
+      font-weight: 600;
     }
 
-    .highlight-box {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
+    .policy-card code {
+      font-family: var(--apple-font-mono);
+      font-size: 12.5px;
+      color: #7ee2ff;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .policy-card a {
+      color: var(--apple-text-link);
+      text-decoration: none;
+    }
+
+    .policy-card a:hover {
+      text-decoration: underline;
+    }
+
+    .policy-callout {
+      background: rgba(48, 209, 88, 0.09);
+      border: 1px solid rgba(48, 209, 88, 0.32);
+      border-radius: 14px;
       padding: 16px 20px;
-      margin: 18px 0;
-      font-size: 13.5px;
-      color: #e0f2fe;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #d8ffe1;
     }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 40px 24px;
-      background: rgba(7, 9, 14, 0.95);
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 60px;
+    .policy-callout-blue {
+      background: rgba(41, 151, 255, 0.09);
+      border: 1px solid rgba(41, 151, 255, 0.3);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--apple-text-primary);
     }
 
     @media (max-width: 640px) {
       .policy-card {
-        padding: 24px 18px;
-      }
-      .nav-links {
-        display: none;
+        padding: 24px 20px;
+        border-radius: 20px;
       }
     }
   </style>
 </head>
-<body>
 
-  <div class="glow-sphere glow-1"></div>
-  <div class="glow-sphere glow-2"></div>
-  <div class="glow-sphere glow-3"></div>
+<body class="apple-theme">
 
-  <!-- Sticky Header -->
-  <header>
-    <a href="/" class="brand-logo">
-      <img src="/assets/app-icon.png" alt="Ravn Logo">
-      <div class="brand-text">
-        <span class="brand-name">Ravn</span>
-        <span class="brand-badge">DOWNLOAD MANAGER</span>
-      </div>
-    </a>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
 
-    <nav class="nav-links">
-      <a href="/" class="nav-link">Home</a>
-      <a href="/activate" class="nav-link">License Portal</a>
-      <a href="/#extensions" class="nav-link">Extensions</a>
-      <a href="/#faq" class="nav-link">FAQ</a>
-      <a href="/assets/macos/Ravn-Universal.dmg" data-no-ravn="true" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 6px;">
-        <svg viewBox="0 0 170 170" width="13" height="13" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.6-7.79-11.72-14.24-5.35-8.37-9.56-17.75-12.63-28.13-3.07-10.38-4.61-20.35-4.61-29.9 0-11.41 2.74-21.14 8.23-29.21 5.48-8.06 12.59-12.24 21.32-12.52 4.47 0 9.47 1.25 15.01 3.75 5.53 2.5 9.38 3.86 11.54 4.09 1.76-.23 5.79-1.64 12.08-4.24 6.29-2.6 11.59-3.72 15.91-3.36 12.28.98 21.68 5.72 28.2 14.24-10.88 6.63-16.21 15.54-16 26.71.21 8.81 3.51 16.14 9.9 21.99 6.39 5.86 14.07 9.17 23.05 9.95-2.23 6.63-4.91 13.06-8.05 19.31zm-32.99-106.91c0 5.88-2.19 11.45-6.58 16.7-4.38 5.25-9.75 8.65-16.1 10.2-.4-1.09-.6-2.28-.6-3.57 0-5.65 2.29-11.33 6.87-17.04 4.58-5.71 10.14-9.08 16.69-10.12.08 1.27.12 2.54.12 3.83z"/></svg>
-        Download for Free
+  <!-- Unified Apple Global Navigation (44px) -->
+  <header class="apple-global-nav">
+    <div class="apple-global-nav-inner">
+      <a href="/" class="apple-nav-logo">
+        <span class="brand-logo-glass">
+          <img src="/assets/logo.png" alt="" class="apple-nav-logo-icon">
+        </span>
+        <span class="apple-nav-brand-name">RAVN</span>
       </a>
-    </nav>
+
+      <nav class="apple-nav-menu" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/#player-pro">Player Pro</a>
+        <a href="/#dm-turbo">DM Turbo</a>
+        <a href="/#remote-play">Remote Play</a>
+        <a href="/license">License Hub</a>
+        <a href="/activate">Activate</a>
+        <a href="/privacy" aria-current="page">Privacy</a>
+      </nav>
+
+      <div class="apple-nav-actions">
+        <a href="/license" class="apple-btn-primary">Buy License</a>
+        <a href="/activate" class="apple-btn-secondary"
+          style="color: #30d158 !important; border-color: rgba(48, 209, 88, 0.35);">Activate</a>
+        <button type="button" class="apple-mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()"
+          aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+      </div>
+    </div>
   </header>
 
-  <main class="container">
-    <div class="policy-hero">
-      <div class="badge-pill">PRIVACY FIRST • ZERO TELEMETRY</div>
-      <h1>Privacy Policy</h1>
-      <p>Your privacy is non-negotiable. Ravn is built on a local-first philosophy with zero analytics tracking, zero behavioral tracking, and strict local cryptographic licensing.</p>
-      <div class="last-updated">Last Updated: September 2, 2026</div>
+  <nav class="apple-mobile-drawer" id="mobileDrawer" aria-label="Mobile">
+    <a href="/" onclick="toggleMobileMenu()">Ecosystem Overview</a>
+    <a href="/#player-pro" onclick="toggleMobileMenu()">RAVN Player Pro</a>
+    <a href="/#dm-turbo" onclick="toggleMobileMenu()">RAVN DM Turbo</a>
+    <a href="/#remote-play" onclick="toggleMobileMenu()">RAVN Remote Play &amp; Pro+</a>
+    <a href="/license" onclick="toggleMobileMenu()">Commercial License Hub</a>
+    <a href="/activate" onclick="toggleMobileMenu()">Activate Device Seat</a>
+    <a href="/privacy" onclick="toggleMobileMenu()" aria-current="page">Privacy Policy &amp; Terms</a>
+    <div class="mobile-drawer-cta-row">
+      <a href="/license" class="apple-btn-primary" onclick="toggleMobileMenu()">Buy License</a>
+      <a href="/activate" class="apple-btn-secondary" onclick="toggleMobileMenu()">Activate Seat</a>
     </div>
+  </nav>
 
-    <!-- Section 1 -->
-    <div class="policy-card">
-      <h2><span class="sec-num">1</span> Our Core Privacy Philosophy</h2>
-      <p>
-        <strong>Ravn Download Manager</strong> ("Ravn", "we", "our", or "us") is committed to protecting your privacy. Unlike legacy download accelerators or ad-supported utilities, Ravn is built with an absolute <strong>local-first, zero-tracking architecture</strong>.
+  <main id="main-content" class="apple-container">
+
+    <section class="policy-hero">
+      <span class="apple-badge-sequoia" style="color: #30d158; border-color: rgba(48, 209, 88, 0.38); background: rgba(48, 209, 88, 0.12); margin-bottom: 16px;">
+        PRIVACY FIRST • ZERO TELEMETRY
+      </span>
+      <h1 class="apple-headline-section apple-headline-metallic" tabindex="-1">Privacy Policy &amp; Terms of Use</h1>
+      <p class="apple-subhead" style="margin-bottom: 0;">
+        Your privacy is non-negotiable. RAVN Remote Play, RAVN Player Pro, and RAVN Download Manager Turbo are engineered
+        on a local-first philosophy with zero behavioral tracking and strict cryptographic licensing.
       </p>
-      <div class="highlight-box">
-        🛡️ <strong>Zero Data Selling:</strong> We do not sell, rent, monetize, or harvest user data, browsing histories, or downloaded content under any circumstance.
+      <div class="policy-meta-row">
+        <span class="policy-date-chip">Last Updated: December 14, 2026</span>
+        <span class="policy-date-chip">Ed25519 Offline Verified</span>
+        <span class="policy-date-chip">Apple StoreKit 2 &amp; Stripe Compliant</span>
       </div>
-    </div>
+    </section>
 
-    <!-- Section 2 -->
-    <div class="policy-card">
-      <h2><span class="sec-num">2</span> Data We Do NOT Collect</h2>
-      <p>When using the Ravn macOS Desktop Application or Browser Extensions, we <strong>never</strong> record, collect, or transmit:</p>
-      <ul>
-        <li><strong>Downloaded File Contents:</strong> The files, videos, music, archives, or ISOs you download remain 100% private on your local disk.</li>
-        <li><strong>Browsing History &amp; URLs:</strong> We do not maintain any logs or telemetry of the websites you visit or the URLs you add to your download queue.</li>
-        <li><strong>Authentication Credentials:</strong> Passwords, session cookies, or authorization tokens used for downloads remain strictly within your local machine and browser.</li>
-        <li><strong>Third-Party Analytics Telemetry:</strong> No Google Analytics, Mixpanel, or telemetry SDKs are embedded inside the macOS application.</li>
-      </ul>
-    </div>
+    <nav class="policy-toc" aria-label="Policy sections">
+      <a href="#philosophy">1. Philosophy</a>
+      <a href="#not-collected">2. Never Collected</a>
+      <a href="#collected">3. Minimal Processing</a>
+      <a href="#extensions">4. Browser Extensions</a>
+      <a href="#remote-play-privacy">4b. Remote Play &amp; Relay</a>
+      <a href="#cryptography">5. Security</a>
+      <a href="#rights">6. GDPR &amp; CCPA</a>
+      <a href="#terms">7. Terms &amp; Subscriptions</a>
+      <a href="#contact">8. Contact</a>
+    </nav>
 
-    <!-- Section 3 -->
-    <div class="policy-card">
-      <h2><span class="sec-num">3</span> Data We Collect &amp; Process</h2>
-      <p>We only collect and process minimal data necessary to fulfill purchases and validate cryptographic licenses:</p>
-      <ul>
-        <li><strong>Email Address:</strong> Provided during checkout or 7-day trial registration to deliver your cryptographic license key, purchase invoice, and customer support notifications.</li>
-        <li><strong>Hardware UUID Hash:</strong> A non-reversible cryptographic hash of your Mac's hardware identifier (IOPlatformUUID) is transmitted solely during initial license activation or 7-day trial validation to prevent unauthorized license duplication. This identifier cannot be used to trace your physical location or personal identity.</li>
-        <li><strong>Payment &amp; Billing Data:</strong> Payments are processed directly by <strong>Stripe, Inc.</strong> (a PCI-DSS Level 1 certified payment processor). We never view or store full credit card numbers, CVVs, or bank details on our servers.</li>
-      </ul>
-    </div>
+    <div class="policy-stack">
 
-    <!-- Section 4 -->
-    <div class="policy-card">
-      <h2><span class="sec-num">4</span> Browser Extensions (Chrome &amp; Safari)</h2>
-      <p>The Ravn companion browser extension operates under a strict <strong>Single Purpose Policy</strong>:</p>
-      <ul>
-        <li><strong>Local Proxy Communication:</strong> The extension detects download links or media streams (.m3u8, .mpd) and transmits them directly to your locally running Ravn desktop application via local loopback (<code>http://127.0.0.1:6543</code>).</li>
-        <li><strong>No Cloud Routing:</strong> No URLs, cookies, or video stream metadata captured by the extension are ever routed through our remote web servers.</li>
-        <li><strong>Permission Declarations:</strong> Permissions requested (e.g. <code>contextMenus</code>, <code>downloads</code>, <code>cookies</code>) are utilized solely to intercept file requests and transfer them to your local download client with authentic headers intact.</li>
-      </ul>
-    </div>
+      <!-- Section 1 -->
+      <article class="policy-card apple-reveal" id="philosophy">
+        <h2><span class="sec-num">01</span> Our Core Privacy Philosophy</h2>
+        <p>
+          <strong>Purrfect Pal Studio</strong> ("RAVN", "we", "our", or "us") builds native Apple applications including
+          <strong>RAVN Remote Play</strong> (iOS, iPadOS, macOS, tvOS, visionOS), <strong>RAVN Player Pro</strong>, and
+          <strong>RAVN Download Manager Turbo</strong>. All RAVN apps operate on an absolute
+          <strong>local-first, zero-tracking architecture</strong>.
+        </p>
+        <div class="policy-callout">
+          <strong>Zero Data Selling:</strong> We do not sell, rent, monetize, or harvest user data, console credentials,
+          game video streams, browsing histories, or downloaded content under any circumstance.
+        </div>
+      </article>
 
-    <!-- Section 5 -->
-    <div class="policy-card">
-      <h2><span class="sec-num">5</span> Security &amp; Cryptography</h2>
-      <p>
-        Ravn utilizes <strong>Ed25519 asymmetric cryptography</strong> via Apple CryptoKit. Once your license key is issued, all license verification and feature tier checks execute <strong>100% offline</strong> on your Mac without requiring persistent server heartbeats.
-      </p>
-      <p>
-        All communication between the web portal, payment endpoints, and SMTP transactional email servers is encrypted using modern <strong>TLS 1.3 / HTTPS</strong> protocols.
-      </p>
-    </div>
+      <!-- Section 2 -->
+      <article class="policy-card apple-reveal" id="not-collected">
+        <h2><span class="sec-num">02</span> Data We Do NOT Collect</h2>
+        <p>When using any RAVN Apple Application or Browser Extension, we <strong>never</strong> record, collect, or transmit:</p>
+        <ul>
+          <li><strong>Downloaded File Contents:</strong> The files, videos, music, archives, or ISOs you download remain 100% private on your local disk.</li>
+          <li><strong>Browsing History &amp; URLs:</strong> We do not maintain any logs or telemetry of the websites you visit or the URLs you add to your download queue.</li>
+          <li><strong>Authentication Credentials:</strong> Passwords, session cookies, or authorization tokens used for downloads remain strictly within your local machine and browser.</li>
+          <li><strong>Third-Party Analytics Telemetry:</strong> No Google Analytics, Mixpanel, ad networks, or behavioral telemetry SDKs are embedded inside our native Apple applications.</li>
+        </ul>
+      </article>
 
-    <!-- Section 6 -->
-    <div class="policy-card">
-      <h2><span class="sec-num">6</span> Data Retention &amp; User Rights (GDPR &amp; CCPA)</h2>
-      <p>Under international privacy regulations (including the EU General Data Protection Regulation and California Consumer Privacy Act), you retain full rights over your data:</p>
-      <ul>
-        <li><strong>Right to Access:</strong> You may retrieve your active licenses at any time through our <a href="/activate" style="color: var(--accent-blue);">License Portal</a> using your registered email.</li>
-        <li><strong>Right to Erasure:</strong> You may request complete deletion of your customer record and email from our database by contacting support.</li>
-      </ul>
-    </div>
+      <!-- Section 3 -->
+      <article class="policy-card apple-reveal" id="collected">
+        <h2><span class="sec-num">03</span> Minimal Data We Collect &amp; Process</h2>
+        <p>We process only the minimum data strictly required to fulfill purchases and validate cryptographic licenses:</p>
+        <ul>
+          <li><strong>Email Address:</strong> Provided during checkout or 7-day trial registration to deliver your cryptographic license key, purchase receipt, and customer support notifications.</li>
+          <li><strong>Hardware UUID Identifier:</strong> An anonymized hardware identifier (such as macOS <code>IOPlatformUUID</code> or Apple vendor identifier) is used solely during license activation, seat transfers, or 7-day trial validation to enforce seat limits and prevent unauthorized duplication.</li>
+          <li><strong>Payment &amp; Billing Data:</strong> Web purchases are processed directly by <strong>Stripe, Inc.</strong> (PCI-DSS Level 1 certified) and App Store purchases are processed solely by <strong>Apple Inc.</strong> via StoreKit 2. We never view or store credit card numbers or CVVs on our servers.</li>
+        </ul>
+      </article>
 
-    <!-- Section 7 -->
-    <div class="policy-card">
-      <h2><span class="sec-num">7</span> Contact Us</h2>
-      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or data handling, please contact us directly:</p>
-      <div class="highlight-box">
-        📧 <strong>Email:</strong> <a href="mailto:support@purrfectpal.studio" style="color: #38bdf8; text-decoration: none;">support@purrfectpal.studio</a><br>
-        🌐 <strong>Website:</strong> <a href="https://ravn.purrfectpal.studio" style="color: #38bdf8; text-decoration: none;">https://ravn.purrfectpal.studio</a>
-      </div>
+      <!-- Section 4 -->
+      <article class="policy-card apple-reveal" id="extensions">
+        <h2><span class="sec-num">04</span> Browser Extensions (Chrome, Firefox, Edge, Brave &amp; Safari)</h2>
+        <p>The RAVN companion browser extensions operate under a strict <strong>Single Purpose Policy</strong>:</p>
+        <ul>
+          <li><strong>Local Loopback Communication:</strong> The extension detects download links or media streams (<code>.m3u8</code>, <code>.mpd</code>) and hands them directly to your locally running RAVN desktop client via local loopback (<code>http://127.0.0.1:6543</code>).</li>
+          <li><strong>No Cloud Routing:</strong> No URLs, cookies, or video stream metadata captured by the extension are ever routed through our remote web servers.</li>
+          <li><strong>Permission Declarations:</strong> Permissions requested (such as <code>contextMenus</code>, <code>downloads</code>, and <code>cookies</code>) are utilized solely to transfer requested files to your local download client with authentic session headers intact.</li>
+        </ul>
+      </article>
+
+      <!-- Section 4b -->
+      <article class="policy-card apple-reveal" id="remote-play-privacy">
+        <h2><span class="sec-num">4b</span> RAVN Remote Play (Console, PC &amp; Cloud Streaming)</h2>
+        <p>When using <strong>RAVN Remote Play</strong> on iPhone, iPad, Mac, Apple TV, or Apple Vision Pro:</p>
+        <ul>
+          <li><strong>Direct Local Streaming:</strong> PlayStation, Xbox, and Moonlight/Sunshine PC video, audio, and controller input travel directly between your Apple device and your console or PC over your local network or your own VPN/Tailscale tunnel.</li>
+          <li><strong>Credentials &amp; Apple Keychain:</strong> Console pairing PINs, registration keys, PSN/Xbox tokens, and license records are stored exclusively in Apple's hardware-encrypted Keychain on your device and are never uploaded to Purrfect Pal Studio servers.</li>
+          <li><strong>Apple StoreKit 2 &amp; iCloud Sync:</strong> App Store subscriptions and one-time purchases are processed solely by Apple Inc. Optional console and layout profile sync uses your private Apple iCloud CloudKit database.</li>
+          <li><strong>Optional Pro+ Zero-Config 5G Global Relay:</strong> If you explicitly enable Pro+ Zero-Config Relay, only your anonymized device UUID, selected region (<code>IAD</code>, <code>PDX</code>, <code>FRA</code>, <code>SYD</code>, or <code>NRT</code>), and cryptographic entitlement proof (StoreKit 2 JWS or Ed25519 license) are verified to allocate an ephemeral encrypted relay tunnel.</li>
+          <li><strong>Microphone &amp; Broadcast Permissions:</strong> Voice chat microphone input and optional Go Live RTMP streaming activate only when explicitly triggered by you and stream directly to your console or chosen RTMP endpoint.</li>
+        </ul>
+      </article>
+
+      <!-- Section 5 -->
+      <article class="policy-card apple-reveal" id="cryptography">
+        <h2><span class="sec-num">05</span> Security &amp; Ed25519 Cryptography</h2>
+        <p>
+          RAVN utilizes <strong>Ed25519 asymmetric cryptography</strong> verified natively via Apple CryptoKit. Once your
+          license key is bound to your device, license verification and feature entitlements execute <strong>offline</strong>
+          without requiring continuous surveillance heartbeats.
+        </p>
+        <p>
+          All communication between our web portal, Stripe payment endpoints, licensing APIs, and transactional email
+          delivery is encrypted using modern <strong>TLS 1.3 / HTTPS</strong> with HSTS enforced.
+        </p>
+      </article>
+
+      <!-- Section 6 -->
+      <article class="policy-card apple-reveal" id="rights">
+        <h2><span class="sec-num">06</span> Data Retention &amp; User Rights (GDPR &amp; CCPA)</h2>
+        <p>Under international privacy regulations (including the EU GDPR and California CCPA), you retain full control over your data:</p>
+        <ul>
+          <li><strong>Right to Access &amp; Portability:</strong> Retrieve your active license and hardware seat records anytime via the <a href="/license?tab=manage">RAVN Seat Manager &amp; Lookup Portal</a>.</li>
+          <li><strong>Right to Erasure:</strong> Request permanent deletion of your email and customer record from our database by emailing <a href="mailto:support@purrfectpal.studio">support@purrfectpal.studio</a>.</li>
+        </ul>
+      </article>
+
+      <!-- Section 7 -->
+      <article class="policy-card apple-reveal" id="terms">
+        <h2><span class="sec-num">07</span> Terms of Use &amp; Subscriptions</h2>
+        <ul>
+          <li><strong>License Scope:</strong> Each RAVN license (Apple App Store StoreKit 2 purchase or Purrfect Pal Ed25519 license key) grants a personal, non-transferable right to use the licensed RAVN product according to its device seat and feature tier limits.</li>
+          <li><strong>Auto-Renewable Subscriptions:</strong> App Store subscriptions (Ravn Pro Monthly/Yearly, Ravn Pro+ 5G Relay Monthly/Yearly) renew automatically unless canceled at least 24 hours before the end of the current billing period in your Apple Account Settings. Stripe web subscriptions can be canceled anytime via the License Hub or support.</li>
+          <li><strong>Third-Party Trademarks:</strong> PlayStation, PS5, PS4, DualSense, Xbox, Steam, GeForce NOW, and Amazon Luna are trademarks of their respective owners. RAVN Remote Play is an independent third-party client developed by Purrfect Pal Studio.</li>
+        </ul>
+      </article>
+
+      <!-- Section 8 -->
+      <article class="policy-card apple-reveal" id="contact">
+        <h2><span class="sec-num">08</span> Contact Us</h2>
+        <p>If you have questions, privacy requests, or licensing support inquiries, contact our team directly:</p>
+        <div class="policy-callout-blue">
+          <strong>Email:</strong> <a href="mailto:support@purrfectpal.studio">support@purrfectpal.studio</a><br>
+          <strong>Website:</strong> <a href="https://ravn.purrfectpal.studio">https://ravn.purrfectpal.studio</a><br>
+          <strong>License &amp; Seat Portal:</strong> <a href="/license">https://ravn.purrfectpal.studio/license</a>
+        </div>
+      </article>
+
     </div>
   </main>
 
-  <footer>
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <img src="/assets/app-icon.png" alt="Ravn App Icon" style="width: 24px; height: 24px; border-radius: 6px;">
-        <span>&copy; 2026 Ravn Download Manager. All rights reserved.</span>
+  <!-- Unified Apple Footer -->
+  <footer class="apple-footer">
+    <div class="apple-footer-inner">
+      <div class="apple-footer-brand">
+        <div class="apple-footer-brand-left">
+          <span class="brand-logo-glass apple-footer-brand-logo">
+            <img src="/assets/logo.png" alt="RAVN">
+          </span>
+          <div>
+            <div class="apple-footer-brand-name">RAVN</div>
+            <div class="apple-footer-brand-tag">Purrfect Pal Studio • Native Apple Silicon Ecosystem</div>
+          </div>
+        </div>
+        <div class="apple-footer-brand-meta">PLAYER PRO 8K • DM TURBO • REMOTE PLAY</div>
       </div>
-      <div style="display: flex; gap: 20px; align-items: center;">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/activate" class="nav-link">License Portal</a>
-        <a href="/privacy" class="nav-link" style="color: var(--accent-blue);">Privacy Policy</a>
+      <div class="apple-footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>Copyright © 2026 Purrfect Pal Studio — RAVN Ecosystem. All rights reserved.</div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="/">Overview</a>
+          <a href="/license">License Hub</a>
+          <a href="/activate">Activate Device</a>
+          <a href="/privacy" style="color: #ffffff;">Privacy Policy</a>
+          <a href="/privacy#terms">Terms of Use</a>
+        </div>
       </div>
     </div>
   </footer>
 
+  <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        btn.textContent = open ? '✕' : '☰';
+      }
+    }
+  </script>
+  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
 </body>
+
 </html>

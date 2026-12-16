@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04060c">
+  <title>Direct App Activation Deep Link — RAVN by Purrfect Pal Studio</title>
+  <meta name="description"
+    content="Launch your native RAVN application on macOS, iOS, visionOS, or Apple TV for direct 1-tap Ed25519 license activation.">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+
+  <style>
+    main.open-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 20px 72px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .open-card {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 30px;
+      padding: 36px 34px;
+      background: linear-gradient(155deg, rgba(226, 240, 255, 0.145) 0%, rgba(18, 28, 56, 0.56) 55%, rgba(8, 12, 24, 0.68) 100%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid rgba(186, 222, 255, 0.26);
+      box-shadow: var(--apple-specular), 0 36px 96px rgba(2, 4, 12, 0.72);
+      text-align: center;
+    }
+
+    .open-app-icon {
+      width: 108px;
+      height: 108px;
+      padding: 5px;
+      box-sizing: border-box;
+      border-radius: 28px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 18px;
+      background: linear-gradient(145deg, rgba(210, 232, 255, 0.34) 0%, rgba(16, 28, 56, 0.8) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .open-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 980px;
+      background: rgba(48, 209, 88, 0.14);
+      border: 1px solid rgba(48, 209, 88, 0.36);
+      color: #4ae874;
+      font-family: var(--apple-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .open-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ae874;
+      box-shadow: 0 0 10px #4ae874;
+    }
+
+    .open-key-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      text-align: left;
+    }
+
+    .open-key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .open-key-value {
+      font-family: var(--apple-font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      word-break: break-all;
+    }
+
+    .open-uri-preview {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--apple-font-mono);
+      font-size: 11px;
+      color: #8fd3ff;
+      word-break: break-all;
+      max-height: 72px;
+      overflow-y: auto;
+    }
+
+    .open-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .open-action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .open-suite-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .open-suite-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      text-decoration: none;
+      color: #f5f5f7;
+      font-size: 12px;
+      font-weight: 650;
+      transition: transform 0.2s var(--apple-ease), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .open-suite-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100, 210, 255, 0.55);
+      background: rgba(56, 160, 255, 0.12);
+    }
+
+    .open-suite-btn img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .open-download-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    @media (max-width: 600px) {
+      .open-card {
+        padding: 26px 18px;
+        border-radius: 22px;
+      }
+      .open-suite-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body class="apple-theme">
+
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
+
+  <header class="apple-global-nav">
+    <div class="apple-global-nav-inner">
+      <a href="/" class="apple-nav-logo">
+        <span class="brand-logo-glass">
+          <img src="/assets/logo.png" alt="" class="apple-nav-logo-icon">
+        </span>
+        <span class="apple-nav-brand-name">RAVN</span>
+      </a>
+      <nav class="apple-nav-menu" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/#player-pro">Player Pro</a>
+        <a href="/#dm-turbo">DM Turbo</a>
+        <a href="/#remote-play">Remote Play</a>
+        <a href="/license">License Hub</a>
+        <a href="/activate">Activate</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <div class="apple-nav-actions">
+        <a href="/license" class="apple-btn-secondary">License Hub</a>
+        <a href="/activate" class="apple-btn-primary">Activate Seat</a>
+        <button type="button" class="apple-mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()"
+          aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="apple-mobile-drawer" id="mobileDrawer" aria-label="Mobile">
+    <a href="/" onclick="toggleMobileMenu()">Ecosystem Overview</a>
+    <a href="/#player-pro" onclick="toggleMobileMenu()">RAVN Player Pro</a>
+    <a href="/#dm-turbo" onclick="toggleMobileMenu()">RAVN DM Turbo</a>
+    <a href="/#remote-play" onclick="toggleMobileMenu()">RAVN Remote Play &amp; Pro+</a>
+    <a href="/license" onclick="toggleMobileMenu()">Commercial License Hub</a>
+    <a href="/activate" onclick="toggleMobileMenu()">Activate Device Seat</a>
+    <a href="/privacy" onclick="toggleMobileMenu()">Privacy Policy &amp; Terms</a>
+    <div class="mobile-drawer-cta-row">
+      <a href="/license" class="apple-btn-primary" onclick="toggleMobileMenu()">Buy License</a>
+      <a href="/activate" class="apple-btn-secondary" onclick="toggleMobileMenu()">Activate Seat</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="open-shell">
+    <section class="open-card" aria-labelledby="openHeadline">
+      <img id="openAppIcon" src="/assets/icons/ravn-player-icon.png" alt="" class="open-app-icon">
+
+      <div class="open-status-pill" id="openStatusPill">
+        <span class="open-status-dot" aria-hidden="true"></span>
+        <span id="openStatusText">DIRECT APP ACTIVATION HANDOFF</span>
+      </div>
+
+      <h1 id="openHeadline" class="apple-headline-metallic" style="font-size: clamp(26px, 4vw, 36px); margin: 0 0 10px 0;">
+        Opening RAVN App…
+      </h1>
+      <p id="openSubtitle" style="font-size: 14.5px; color: var(--apple-text-secondary); margin: 0 auto 14px; max-width: 520px; line-height: 1.55;">
+        Passing your verified RAVN license directly into the native application via Apple Universal Links and custom URL scheme.
+      </p>
+
+      <div id="openPlatformChips" class="platform-badge-row" style="justify-content: center; margin-bottom: 10px;"></div>
+
+      <div class="open-key-box">
+        <div class="open-key-row">
+          <div>
+            <div style="font-size: 10.5px; font-family: var(--apple-font-mono); color: var(--apple-text-tertiary); letter-spacing: 0.06em; text-transform: uppercase;">
+              LICENSE KEY PAYLOAD
+            </div>
+            <div class="open-key-value" id="openKeyDisplay">Resolving activation link…</div>
+            <div id="openEmailDisplay" style="font-size: 12px; color: var(--apple-text-secondary); margin-top: 3px; display: none;"></div>
+          </div>
+          <button type="button" id="btnCopyKey" class="apple-btn-secondary" style="padding: 8px 14px; font-size: 12px;" onclick="copyActivationKey()">
+            Copy Key
+          </button>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <div style="font-size: 10px; font-family: var(--apple-font-mono); color: var(--apple-text-tertiary); letter-spacing: 0.06em; text-transform: uppercase;">
+            NATIVE APP DEEP-LINK URI
+          </div>
+          <div class="open-uri-preview" id="openUriPreview">Preparing protocol URI…</div>
+        </div>
+      </div>
+
+      <div class="open-action-stack">
+        <a id="openPrimaryBtn" href="#" class="apple-btn-primary" style="width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px;">
+          Open in RAVN App Now ➔
+        </a>
+
+        <!-- Multi-App Suite Launch Grid (shown when product=suite) -->
+        <div id="openSuiteGrid" class="open-suite-grid" style="display: none;"></div>
+
+        <div class="open-action-row">
+          <a id="openAltSchemeBtn" href="#" class="apple-btn-secondary" style="display: none; padding: 10px 16px; font-size: 12.5px;">
+            Try Alternate Scheme
+          </a>
+          <button type="button" id="btnCopyDeepLink" class="apple-btn-secondary" style="padding: 10px 16px; font-size: 12.5px;" onclick="copyUniversalDeepLink()">
+            Copy Universal Link
+          </button>
+          <a id="openWebActivatorLink" href="/activate" class="apple-btn-secondary" style="padding: 10px 16px; font-size: 12.5px;">
+            Web Hardware Activator
+          </a>
+        </div>
+      </div>
+
+      <div class="open-download-footer">
+        <div style="font-size: 12.5px; font-family: var(--apple-font-mono); color: var(--apple-text-tertiary); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;" id="openDownloadHeading">
+          DON'T HAVE THE APP INSTALLED YET?
+        </div>
+        <div id="openDownloadLinks" class="platform-dl-mini-row" style="justify-content: center; margin-top: 0; padding-top: 0; border-top: none;"></div>
+        <div class="apple-footer-brand" style="margin-top: 22px; margin-bottom: 0; padding: 18px 0 0 0; border-bottom: none; border-top: 1px solid rgba(186, 222, 255, 0.12); justify-content: center;">
+          <div class="apple-footer-brand-left">
+            <span class="brand-logo-glass apple-footer-brand-logo" style="width: 46px; height: 46px; border-radius: 13px;">
+              <img src="/assets/logo.png" alt="RAVN">
+            </span>
+            <div style="text-align: left;">
+              <div class="apple-footer-brand-name" style="font-size: 20px;">RAVN</div>
+              <div class="apple-footer-brand-tag" style="font-size: 13px;">Purrfect Pal Studio • Native Apple Silicon Ecosystem</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="apple-toast" id="openToast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCT_CATALOG = {
+      player: {
+        name: 'RAVN Player Pro',
+        icon: '/assets/icons/ravn-player-icon.png',
+        primaryScheme: 'ravn-player',
+        altScheme: 'ravnplayer',
+        altLabel: 'Try ravnplayer:// Scheme',
+        platforms: [
+          { key: 'macos', label: 'macOS', chipCls: 'platform-chip-macos', icon: '/assets/icons/platforms/macos.png', href: '/downloads/macos/Ravn%20VP/Ravn-VP-Universal.dmg', external: false },
+          { key: 'ios', label: 'iOS App Store', chipCls: 'platform-chip-ios', icon: '/assets/icons/platforms/ios.png', href: '/download/player/ios', external: true },
+          { key: 'visionos', label: 'visionOS', chipCls: 'platform-chip-vision', icon: '/assets/icons/platforms/visionos.png', href: '/download/player/visionos', external: true },
+          { key: 'tvos', label: 'Apple TV', chipCls: 'platform-chip-tv', icon: '/assets/icons/platforms/tvos.png', href: '/download/player/tvos', external: true }
+        ]
+      },
+      dm: {
+        name: 'RAVN DM Turbo',
+        icon: '/assets/icons/ravn-dm-icon.png',
+        primaryScheme: 'ravn',
+        altScheme: 'ravn-dm',
+        altLabel: 'Try ravn-dm:// Scheme',
+        platforms: [
+          { key: 'macos', label: 'macOS', chipCls: 'platform-chip-macos', icon: '/assets/icons/platforms/macos.png', href: '/downloads/macos/Ravn%20DM/Ravn-Universal.dmg', external: false },
+          { key: 'ios', label: 'iOS App Store', chipCls: 'platform-chip-ios', icon: '/assets/icons/platforms/ios.png', href: '/download/dm/ios', external: true }
+        ]
+      },
+      remote: {
+        name: 'RAVN Remote Play',
+        icon: '/assets/icons/ravn-remote-play-icon.png',
+        primaryScheme: 'ravnremote',
+        altScheme: 'ravn-remote',
+        altLabel: 'Try ravn-remote:// Scheme',
+        platforms: [
+          { key: 'macos', label: 'macOS', chipCls: 'platform-chip-macos', icon: '/assets/icons/platforms/macos.png', href: '/downloads/macos/Ravn%20RP/Ravn-RP-Universal.dmg', external: false },
+          { key: 'ios', label: 'iOS App Store', chipCls: 'platform-chip-ios', icon: '/assets/icons/platforms/ios.png', href: '/download/remote/ios', external: true },
+          { key: 'visionos', label: 'visionOS', chipCls: 'platform-chip-vision', icon: '/assets/icons/platforms/visionos.png', href: '/download/remote/visionos', external: true },
+          { key: 'tvos', label: 'Apple TV', chipCls: 'platform-chip-tv', icon: '/assets/icons/platforms/tvos.png', href: '/download/remote/tvos', external: true }
+        ]
+      },
+      suite: {
+        name: 'All RAVN Apps',
+        icon: '/assets/logo.png',
+        primaryScheme: 'ravn',
+        altScheme: '',
+        altLabel: '',
+        platforms: [
+          { key: 'macos', label: 'macOS', chipCls: 'platform-chip-macos', icon: '/assets/icons/platforms/macos.png', href: '/#pricing', external: false },
+          { key: 'ios', label: 'iOS App Store', chipCls: 'platform-chip-ios', icon: '/assets/icons/platforms/ios.png', href: '/#pricing', external: false },
+          { key: 'visionos', label: 'visionOS', chipCls: 'platform-chip-vision', icon: '/assets/icons/platforms/visionos.png', href: '/#pricing', external: false },
+          { key: 'tvos', label: 'Apple TV', chipCls: 'platform-chip-tv', icon: '/assets/icons/platforms/tvos.png', href: '/#pricing', external: false }
+        ]
+      }
+    };
+
+    const state = {
+      product: 'player',
+      key: '',
+      email: '',
+      token: '',
+      primaryUri: '',
+      universalUri: ''
+    };
+
+    function showOpenToast(msg) {
+      const el = document.getElementById('openToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('visible'), 2600);
+    }
+
+    function detectProductFromPathAndQuery(params) {
+      const p = window.location.pathname.toLowerCase();
+      if (p.includes('/open/remote')) return 'remote';
+      if (p.includes('/open/dm')) return 'dm';
+      if (p.includes('/open/player')) return 'player';
+      const qProd = (params.get('product') || '').trim().toLowerCase();
+      if (qProd === 'remote' || qProd === 'remote-play') return 'remote';
+      if (qProd === 'dm' || qProd === 'download-manager') return 'dm';
+      if (qProd === 'suite') return 'suite';
+      if (qProd === 'player') return 'player';
+
+      const k = (params.get('key') || params.get('licenseKey') || '').toUpperCase();
+      if (k.startsWith('RAVN-REM')) return 'remote';
+      if (k.startsWith('RAVN-DM')) return 'dm';
+      if (k.startsWith('RAVN-PLAY')) return 'player';
+      return 'player';
+    }
+
+    function buildSchemeUri(scheme, product, key, email, token) {
+      const parts = [];
+      if (token) parts.push(`token=${encodeURIComponent(token)}`);
+      if (key) parts.push(`key=${encodeURIComponent(key)}`);
+      if (email) parts.push(`email=${encodeURIComponent(email)}`);
+      if (product) parts.push(`product=${encodeURIComponent(product)}`);
+      return `${scheme}://activate?${parts.join('&')}`;
+    }
+
+    function triggerNativeLaunch(uri) {
+      if (!uri) return;
+      try {
+        const iframe = document.createElement('iframe');
+        iframe.title = 'Open native RAVN app';
+        iframe.style.display = 'none';
+        iframe.src = uri;
+        document.body.appendChild(iframe);
+        setTimeout(() => {
+          try { document.body.removeChild(iframe); } catch (_) {}
+        }, 2200);
+      } catch (_) {}
+    }
+
+    function renderDeepLinkView() {
+      const cfg = PRODUCT_CATALOG[state.product] || PRODUCT_CATALOG.player;
+      document.getElementById('openAppIcon').src = cfg.icon;
+      document.getElementById('openHeadline').textContent = state.key
+        ? `Activate ${cfg.name}`
+        : `Open ${cfg.name}`;
+
+      const chipsEl = document.getElementById('openPlatformChips');
+      chipsEl.innerHTML = cfg.platforms
+        .map(p => `<span class="platform-chip ${p.chipCls}"><img src="${p.icon}" alt="" class="platform-icon-sm">${p.label}</span>`)
+        .join('');
+
+      const dlEl = document.getElementById('openDownloadLinks');
+      dlEl.innerHTML = cfg.platforms
+        .map(p => `<a href="${p.href}"${p.external ? ' target="_blank" rel="noopener"' : ''} class="platform-dl-mini"><img src="${p.icon}" alt="" class="platform-icon-sm">${p.label}</a>`)
+        .join('');
+
+      const keyDisp = document.getElementById('openKeyDisplay');
+      const emailDisp = document.getElementById('openEmailDisplay');
+      const uriEl = document.getElementById('openUriPreview');
+      const primaryBtn = document.getElementById('openPrimaryBtn');
+      const altBtn = document.getElementById('openAltSchemeBtn');
+      const suiteGrid = document.getElementById('openSuiteGrid');
+      const webLink = document.getElementById('openWebActivatorLink');
+
+      if (!state.key) {
+        keyDisp.textContent = 'No license key supplied in link';
+        uriEl.textContent = `${cfg.primaryScheme}://activate?key=RAVN-XXXX-XXXX-XXXX-XXXX`;
+        primaryBtn.href = `/activate?product=${encodeURIComponent(state.product)}`;
+        primaryBtn.textContent = 'Enter Key in Activation Terminal ➔';
+        document.getElementById('openStatusText').textContent = 'KEY REQUIRED';
+        document.getElementById('btnCopyKey').style.display = 'none';
+        return;
+      }
+
+      keyDisp.textContent = state.key;
+      if (state.email) {
+        emailDisp.style.display = 'block';
+        emailDisp.textContent = `Registered Email: ${state.email}`;
+      }
+
+      state.primaryUri = buildSchemeUri(cfg.primaryScheme, state.product, state.key, state.email, state.token);
+      const baseOrigin = window.location.origin;
+      const uPath = state.product === 'suite' ? '/open/activate' : `/open/${state.product}/activate`;
+      const uParams = new URLSearchParams();
+      if (state.product === 'suite') uParams.set('product', 'suite');
+      uParams.set('key', state.key);
+      if (state.email) uParams.set('email', state.email);
+      if (state.token) uParams.set('token', state.token);
+      state.universalUri = `${baseOrigin}${uPath}?${uParams.toString()}`;
+
+      uriEl.textContent = state.primaryUri;
+      primaryBtn.href = state.primaryUri;
+      primaryBtn.textContent = `Open in ${cfg.name} Now ➔`;
+      webLink.href = `/activate?product=${encodeURIComponent(state.product)}&key=${encodeURIComponent(state.key)}&email=${encodeURIComponent(state.email)}`;
+
+      if (cfg.altScheme) {
+        altBtn.style.display = 'inline-flex';
+        altBtn.href = buildSchemeUri(cfg.altScheme, state.product, state.key, state.email, state.token);
+        altBtn.textContent = cfg.altLabel;
+      } else {
+        altBtn.style.display = 'none';
+      }
+
+      if (state.product === 'suite') {
+        suiteGrid.style.display = 'grid';
+        const pUri = buildSchemeUri('ravn-player', 'player', state.key, state.email, state.token);
+        const dUri = buildSchemeUri('ravn', 'dm', state.key, state.email, state.token);
+        const rUri = buildSchemeUri('ravnremote', 'remote', state.key, state.email, state.token);
+        suiteGrid.innerHTML = `
+          <a href="${pUri}" class="open-suite-btn"><img src="/assets/icons/ravn-player-icon.png" alt=""><span>Open Player Pro</span></a>
+          <a href="${dUri}" class="open-suite-btn"><img src="/assets/icons/ravn-dm-icon.png" alt=""><span>Open DM Turbo</span></a>
+          <a href="${rUri}" class="open-suite-btn"><img src="/assets/icons/ravn-remote-play-icon.png" alt=""><span>Open Remote Play</span></a>
+        `;
+      } else {
+        suiteGrid.style.display = 'none';
+      }
+    }
+
+    function copyActivationKey() {
+      if (!state.key || !navigator.clipboard) return;
+      navigator.clipboard.writeText(state.key).then(() => showOpenToast('License key copied to clipboard.')).catch(() => {});
+    }
+
+    function copyUniversalDeepLink() {
+      const target = state.universalUri || window.location.href;
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(target).then(() => showOpenToast('Universal Activation Link copied — tap on any Apple device.')).catch(() => {});
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        btn.textContent = open ? '✕' : '☰';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      state.product = detectProductFromPathAndQuery(params);
+      state.key = (params.get('key') || params.get('licenseKey') || '').trim().toUpperCase();
+      state.email = (params.get('email') || '').trim();
+      state.token = (params.get('token') || '').trim();
+
+      const sessionId = params.get('session_id');
+      if (!state.key && sessionId) {
+        try {
+          const res = await fetch(`/api/v1/checkout/session-status?session_id=${encodeURIComponent(sessionId)}`);
+          const data = await res.json();
+          if (data.success && data.licenseKey) {
+            state.key = String(data.licenseKey).trim().toUpperCase();
+            state.email = data.customerEmail || state.email;
+            if (data.productType && PRODUCT_CATALOG[data.productType]) {
+              state.product = data.productType;
+            }
+          }
+        } catch (_) {}
+      }
+
+      renderDeepLinkView();
+
+      if (state.key && params.get('autolaunch') !== '0') {
+        setTimeout(() => {
+          triggerNativeLaunch(state.primaryUri);
+        }, 420);
+      }
+    });
+  </script>
+  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
+</body>
+
+</html>

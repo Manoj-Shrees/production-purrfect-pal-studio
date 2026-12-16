@@ -82,6 +82,10 @@ services:
       # ── Runtime ───────────────────────────────
       - NODE_ENV=${NODE_ENV}
       - NODE_PORT=${NODE_PORT}
+      - REDIS_HOST=ravn-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - K8S_NAMESPACE=${K8S_NAMESPACE:-ravn-system}
     volumes:
       - ./certs:/app/certs:ro
       - uploads_data:/app/uploadedfiles
@@ -149,6 +153,10 @@ services:
       # ── Runtime ───────────────────────────────
       - NODE_ENV=${NODE_ENV}
       - NODE_PORT=${NODE_PORT}
+      - REDIS_HOST=ravn-redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - K8S_NAMESPACE=${K8S_NAMESPACE:-ravn-system}
     volumes:
       - ./certs:/app/certs:ro
       - uploads_data:/app/uploadedfiles
@@ -191,7 +199,28 @@ services:
       - LICENSE_PRIVATE_KEY=${LICENSE_PRIVATE_KEY:-}
       - LICENSE_PUBLIC_KEY=${LICENSE_PUBLIC_KEY:-CRS/Z3ZDljNJDqAMvz1Yg1vKxR4VuRhr5Su6lfJ7rVs=}
       - ADMIN_API_KEY=${ADMIN_API_KEY:-h97DNp9U5nG3mGP2TnqVwL/cMUG+3Z+bFi5x2SVZaHSi+lhluAbfQaz57UpkfKRK}
+      - ADMIN_KEY=${ADMIN_KEY:-}
+      - PPS_KEY=${PPS_KEY:-}
+      - REDIS_HOST=ravn-redis
+      - REDIS_PORT=6379
       - APP_BASE_URL=https://ravn.purrfectpal.studio
+      # ── Pro+ 5G Global Relay & StoreKit ───────
+      - RELAY_EDGE_ENABLED=${RELAY_EDGE_ENABLED:-true}
+      - RELAY_DEFAULT_PORT=${RELAY_DEFAULT_PORT:-443}
+      - RELAY_TOKEN_TTL_SECONDS=${RELAY_TOKEN_TTL_SECONDS:-3600}
+      - APPLE_REMOTE_PLAY_BUNDLE_ID=${APPLE_REMOTE_PLAY_BUNDLE_ID:-com.purrfectpal.ravnremoteplay}
+      - ALLOW_SANDBOX_STOREKIT=${ALLOW_SANDBOX_STOREKIT:-true}
+      # ── Apple App Store Review Restricted ID ──
+      - APPLE_REVIEW_ENABLED=${APPLE_REVIEW_ENABLED:-true}
+      - APPLE_REVIEW_STRICT_IP=${APPLE_REVIEW_STRICT_IP:-true}
+      - APPLE_REVIEW_ALLOW_LOCALHOST=${APPLE_REVIEW_ALLOW_LOCALHOST:-false}
+      - APPLE_REVIEW_LICENSE_KEY=${APPLE_REVIEW_LICENSE_KEY:-}
+      - APPLE_REVIEW_EMAIL=${APPLE_REVIEW_EMAIL:-}
+      - APPLE_REVIEW_SECRET=${APPLE_REVIEW_SECRET:-}
+      - APPLE_REVIEW_ALLOWED_IPS=${APPLE_REVIEW_ALLOWED_IPS:-}
+      - APPLE_REVIEW_TOKEN_TTL_HOURS=${APPLE_REVIEW_TOKEN_TTL_HOURS:-48}
+      - APPLE_REVIEW_MAX_DEVICES=${APPLE_REVIEW_MAX_DEVICES:-3}
+      - APPLE_REVIEW_EXPIRES_AT=${APPLE_REVIEW_EXPIRES_AT:-2027-03-31T23:59:59.000Z}
       # ── Email / SMTP ──────────────────────────
       - EMAIL_USER=${EMAIL_USER:-noreply@purrfectpal.studio}
       - EMAIL_PASS=${EMAIL_PASS:-Toor@77@MTS@77*}
@@ -200,9 +229,127 @@ services:
       - EMAIL_FROM=${EMAIL_FROM:-"Ravn by Purrfect Pal Studio" <noreply@purrfectpal.studio>}
     volumes:
       - ./ravn-app/public/assets/macos:/app/public/assets/macos:ro
+      - ./ravn-app/public/downloads/macos:/app/public/downloads/macos:ro
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - pps-network
+
+  # ── Ravn Redis In-Memory Cache & Pub/Sub ─────────────
+
+  ravn-redis:
+    image: redis:7-alpine
+    container_name: ravn-redis-c
+    restart: always
+    command: redis-server --appendonly yes
+    expose:
+      - "6379"
+    volumes:
+      - ravn_redis_data:/data
+    networks:
+      - pps-network
+
+  # ── Ravn Kine AI Studio Backend ──────────────────────
+
+  ravn-kine:
+    build:
+      context: ./ravn-kine
+      dockerfile: Dockerfile
+    container_name: ravn-kine
+    restart: always
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - DB_HOST=db
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - REDIS_HOST=ravn-redis
+      - REDIS_PORT=6379
+      - STORAGE_DIR=/kine-storage
+      - PUBLIC_BASE_URL=https://ravn.purrfectpal.studio/kine-api
+      - ADMIN_API_KEY=${ADMIN_API_KEY:-h97DNp9U5nG3mGP2TnqVwL/cMUG+3Z+bFi5x2SVZaHSi+lhluAbfQaz57UpkfKRK}
+      - PPS_KEY=${PPS_KEY:-}
+      - ADMIN_KEY=${ADMIN_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY:-}
+      - COMFYUI_URL=${COMFYUI_URL:-http://127.0.0.1:8188}
+      - COMFYUI_WS_URL=${COMFYUI_WS_URL:-ws://127.0.0.1:8188/ws}
+    volumes:
+      - ravn_kine_storage:/kine-storage
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+      ravn-redis:
+        condition: service_started
+    networks:
+      - pps-network
+
+  ravn-player-server:
+    build:
+      context: ./ravn-player-server
+      dockerfile: Dockerfile
+    container_name: ravn-player-server-c
+    restart: always
+    expose:
+      - "4000"
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    environment:
+      - PORT=4000
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+      - PUBLIC_BASE_URL=https://ravn.purrfectpal.studio
+      - PLAYER_API_PREFIX=/player-api
+      - DB_HOST=db
+      - DB_USER=${DB_USER:-${MYSQL_USER}}
+      - DB_PASSWORD=${DB_PASSWORD:-${MYSQL_PASSWORD}}
+      - DB_NAME=${DB_NAME:-${MYSQL_DATABASE:-ravn_db}}
+      - REDIS_HOST=ravn-redis
+      - REDIS_PORT=6379
+      - MEDIA_ROOT=/media
+      - UPLOAD_DIR=/media/uploads
+      - CHUNKS_DIR=/media/uploads/.chunks
+      - SUBTITLES_DIR=/media/subtitles
+      - ARTWORK_DIR=/media/artwork
+      - TRANSCODE_CACHE_DIR=/tmp/ravn_hls
+      - THUMBNAIL_DIR=/tmp/ravn_thumbs
+      - MAX_UPLOAD_BYTES=10737418240
+      - ADMIN_API_KEY=${ADMIN_API_KEY:-h97DNp9U5nG3mGP2TnqVwL/cMUG+3Z+bFi5x2SVZaHSi+lhluAbfQaz57UpkfKRK}
+      - ADMIN_KEY=${ADMIN_KEY:-}
+      - PPS_KEY=${PPS_KEY:-}
+      - JWT_SECRET=${JWT_SECRET:-ravn_super_secret_jwt_key_2026}
+      - ENABLE_HW_ACCEL=true
+      - DRM_ENABLED=true
+      - REQUIRE_STREAM_TOKEN=${REQUIRE_STREAM_TOKEN:-true}
+      - STREAM_API_TOKEN=${STREAM_API_TOKEN:-}
+      # ── Apple App Store Review Restricted ID ──
+      - APPLE_REVIEW_ENABLED=${APPLE_REVIEW_ENABLED:-true}
+      - APPLE_REVIEW_STRICT_IP=${APPLE_REVIEW_STRICT_IP:-true}
+      - APPLE_REVIEW_ALLOW_LOCALHOST=${APPLE_REVIEW_ALLOW_LOCALHOST:-false}
+      - APPLE_REVIEW_LICENSE_KEY=${APPLE_REVIEW_LICENSE_KEY:-}
+      - APPLE_REVIEW_EMAIL=${APPLE_REVIEW_EMAIL:-}
+      - APPLE_REVIEW_SECRET=${APPLE_REVIEW_SECRET:-}
+      - APPLE_REVIEW_ALLOWED_IPS=${APPLE_REVIEW_ALLOWED_IPS:-}
+      - APPLE_REVIEW_TOKEN_TTL_HOURS=${APPLE_REVIEW_TOKEN_TTL_HOURS:-48}
+    volumes:
+      - ravn_player_media:/media
+      - ravn_player_transcode:/tmp/ravn_hls
+      - ravn_player_thumbs:/tmp/ravn_thumbs
+    depends_on:
+      db:
+        condition: service_healthy
+      ravn-redis:
+        condition: service_started
     networks:
       - pps-network
 
@@ -241,6 +388,8 @@ services:
       - backend-1
       - backend-2
       - ravn-api
+      - ravn-kine
+      - ravn-player-server
       - db
     networks:
       - pps-network
@@ -313,9 +462,14 @@ services:
       - pps-network
 
 volumes:
+  ravn_kine_storage:
   mysql_data:
   uploads_data:
   private_contracts_data:
+  ravn_redis_data:
+  ravn_player_media:
+  ravn_player_transcode:
+  ravn_player_thumbs:
 
 networks:
   pps-network:

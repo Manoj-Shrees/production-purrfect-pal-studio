@@ -2,21 +2,67 @@ import { Request, Response } from 'express';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
 import { dbPool } from '../db/connection.js';
 import { LicenseService } from '../services/licenseService.js';
+import { CryptoService, RavnPlanType, RavnProductType } from '../services/cryptoService.js';
+import { AppleReviewSecurity } from '../services/appleReviewSecurity.js';
 import { config } from '../config.js';
 
 export class AdminController {
   /**
-   * Middleware to check ADMIN_API_KEY
+   * Constant-time verification helper shared with rate limiters
+   */
+  static isAuthorizedAdminRequest(req: Request): boolean {
+    const configuredKeys = [
+      config.admin.apiKey,
+      (config.admin as any).adminKey,
+      (config.admin as any).proxyKey,
+    ].filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
+
+    if (configuredKeys.length === 0) {
+      return config.nodeEnv !== 'production';
+    }
+
+    const rawAuth = typeof req.headers.authorization === 'string' ? req.headers.authorization : '';
+    const bearer = rawAuth.startsWith('Bearer ') ? rawAuth.slice(7).trim() : rawAuth.trim();
+
+    const candidates = [
+      req.headers['x-api-key'],
+      req.headers['x-proxy-key'],
+      req.headers['x-admin-token'],
+      bearer,
+    ]
+      .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+      .map(v => v.trim());
+
+    return candidates.some(token =>
+      configuredKeys.some(expected => CryptoService.verifyConstantTime(token, expected))
+    );
+  }
+
+  /**
+   * Middleware to check ADMIN_API_KEY / ADMIN_KEY / PPS_KEY
    */
   static authMiddleware(req: Request, res: Response, next: () => void): void {
-    const authHeader = req.headers['x-api-key'] || req.headers['authorization'];
-    const expectedKey = config.admin.apiKey;
+    const configuredKeys = [
+      config.admin.apiKey,
+      (config.admin as any).adminKey,
+      (config.admin as any).proxyKey,
+    ].filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
 
-    if (!authHeader || (authHeader !== expectedKey && authHeader !== `Bearer ${expectedKey}`)) {
-      res.status(401).json({ error: 'Unauthorized: Invalid administrative API key.' });
+    if (configuredKeys.length === 0) {
+      if (config.nodeEnv === 'production') {
+        res.status(401).json({ error: 'Server admin keys are not configured.' });
+        return;
+      }
+      next();
       return;
     }
-    next();
+
+    if (AdminController.isAuthorizedAdminRequest(req)) {
+      next();
+      return;
+    }
+
+    res.status(401).json({ error: 'Unauthorized: Invalid administrative API key.' });
   }
 
   /**
@@ -35,12 +81,15 @@ export class AdminController {
       const [customers] = await dbPool.execute<RowDataPacket[]>('SELECT COUNT(*) as count FROM customers');
       const [activeSubs] = await dbPool.execute<RowDataPacket[]>('SELECT COUNT(*) as count FROM subscriptions WHERE status = "active"');
 
-      // Plan breakdown
+      // Plan & Product breakdown
       const [planBreakdown] = await dbPool.execute<RowDataPacket[]>(
         'SELECT plan_type, COUNT(*) as count FROM licenses GROUP BY plan_type'
       );
+      const [productBreakdown] = await dbPool.execute<RowDataPacket[]>(
+        'SELECT COALESCE(product_type, "suite") as product_type, COUNT(*) as count FROM licenses GROUP BY product_type'
+      );
 
-      // Estimated MRR calculation: monthly ($4.99) + annual ($39.99 / 12 = $3.33)
+      // Estimated MRR calculation: monthly + annual amortized
       const [monthlyActive] = await dbPool.execute<RowDataPacket[]>(
         'SELECT COUNT(*) as count FROM licenses WHERE status = "active" AND plan_type = "monthly"'
       );
@@ -59,8 +108,11 @@ export class AdminController {
 
       // Recent 10 activations
       const [recentActivations] = await dbPool.execute<RowDataPacket[]>(
-        `SELECT a.id, a.device_name, a.os_version, a.app_version, a.ip_address, a.activated_at, a.last_ping_at,
-                l.license_key, l.plan_type, c.email as customer_email
+        `SELECT a.id, a.device_id, a.device_name, a.os_version, a.app_version, a.ip_address,
+                a.activated_at, a.last_ping_at, a.is_active,
+                l.license_key, l.plan_type, COALESCE(l.product_type, 'suite') as product_type,
+                l.status as license_status,
+                c.email as customer_email, c.name as customer_name
          FROM license_activations a
          JOIN licenses l ON a.license_id = l.id
          JOIN customers c ON l.customer_id = c.id
@@ -88,6 +140,10 @@ export class AdminController {
             acc[row.plan_type] = row.count;
             return acc;
           }, {} as Record<string, number>),
+          productBreakdown: productBreakdown.reduce((acc, row) => {
+            acc[row.product_type] = row.count;
+            return acc;
+          }, {} as Record<string, number>),
           recentActivations
         }
       });
@@ -109,6 +165,7 @@ export class AdminController {
       const search = (req.query.search as string || '').trim();
       const statusFilter = (req.query.status as string || '').trim();
       const planFilter = (req.query.planType as string || '').trim();
+      const productFilter = (req.query.productType as string || '').trim();
 
       let whereClauses: string[] = ['1=1'];
       let params: any[] = [];
@@ -129,6 +186,11 @@ export class AdminController {
         params.push(planFilter);
       }
 
+      if (productFilter && productFilter !== 'all') {
+        whereClauses.push("COALESCE(l.product_type, 'suite') = ?");
+        params.push(productFilter);
+      }
+
       const whereSql = whereClauses.join(' AND ');
 
       const [countResult] = await dbPool.execute<RowDataPacket[]>(
@@ -138,15 +200,15 @@ export class AdminController {
       const total = countResult[0].total;
 
       const [rows] = await dbPool.execute<RowDataPacket[]>(
-        `SELECT l.id, l.license_key, l.plan_type, l.status, l.max_activations, l.activations_count,
+        `SELECT l.id, l.license_key, COALESCE(l.product_type, 'suite') as product_type, l.plan_type, l.status, l.max_activations, l.activations_count,
                 l.issued_at, l.expires_at, l.revoked_at, l.revocation_reason,
                 c.id as customer_id, c.email as customer_email, c.name as customer_name
          FROM licenses l
          JOIN customers c ON l.customer_id = c.id
          WHERE ${whereSql}
          ORDER BY l.issued_at DESC
-         LIMIT ? OFFSET ?`,
-        [...params, limit.toString(), offset.toString()]
+         LIMIT ${limit} OFFSET ${offset}`,
+        params
       );
 
       res.status(200).json({
@@ -177,6 +239,7 @@ export class AdminController {
       const limit = Math.min(100, Math.max(1, parseInt(req.query.limit as string, 10) || 30));
       const offset = (page - 1) * limit;
       const search = (req.query.search as string || '').trim();
+      const productFilter = (req.query.productType as string || '').trim();
 
       let whereSql = '1=1';
       let params: any[] = [];
@@ -185,6 +248,11 @@ export class AdminController {
         whereSql += ' AND (a.device_name LIKE ? OR a.device_id LIKE ? OR a.ip_address LIKE ? OR c.email LIKE ? OR l.license_key LIKE ?)';
         const sw = `%${search}%`;
         params.push(sw, sw, sw, sw, sw);
+      }
+
+      if (productFilter && productFilter !== 'all') {
+        whereSql += " AND COALESCE(l.product_type, 'suite') = ?";
+        params.push(productFilter);
       }
 
       const [countResult] = await dbPool.execute<RowDataPacket[]>(
@@ -200,15 +268,15 @@ export class AdminController {
       const [rows] = await dbPool.execute<RowDataPacket[]>(
         `SELECT a.id, a.device_id, a.device_name, a.os_version, a.app_version, a.ip_address,
                 a.activated_at, a.last_ping_at, a.is_active,
-                l.license_key, l.plan_type, l.status as license_status,
+                l.license_key, COALESCE(l.product_type, 'suite') as product_type, l.plan_type, l.status as license_status,
                 c.email as customer_email, c.name as customer_name
          FROM license_activations a
          JOIN licenses l ON a.license_id = l.id
          JOIN customers c ON l.customer_id = c.id
          WHERE ${whereSql}
          ORDER BY a.last_ping_at DESC
-         LIMIT ? OFFSET ?`,
-        [...params, limit.toString(), offset.toString()]
+         LIMIT ${limit} OFFSET ${offset}`,
+        params
       );
 
       res.status(200).json({
@@ -246,8 +314,7 @@ export class AdminController {
         `SELECT id, event_type, license_key, device_id, ip_address, details, created_at
          FROM audit_logs
          ORDER BY created_at DESC
-         LIMIT ? OFFSET ?`,
-        [limit.toString(), offset.toString()]
+         LIMIT ${limit} OFFSET ${offset}`
       );
 
       res.status(200).json({
@@ -418,35 +485,239 @@ export class AdminController {
    */
   static async generateManualLicense(req: Request, res: Response): Promise<void> {
     try {
-      const { email, name, planType, maxDevices, expiresDays } = req.body;
+      const { email, name, productType, planType: rawPlanType, maxDevices, expiresDays } = req.body;
+
+      const planType = rawPlanType === 'yearly' ? 'annual' : rawPlanType;
 
       if (!email || !planType) {
-        res.status(400).json({ error: 'email and planType (monthly, annual, lifetime, trial) are required.' });
+        res.status(400).json({ error: 'email and planType (monthly, annual, lifetime, family, trial, proplus_monthly, proplus_annual) are required.' });
         return;
       }
 
-      let expiresAt: Date | null = null;
-      if (expiresDays && expiresDays > 0) {
-        expiresAt = new Date();
-        expiresAt.setDate(expiresAt.getDate() + expiresDays);
+      const validPlans: RavnPlanType[] = ['monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual'];
+      if (!validPlans.includes(String(planType) as RavnPlanType)) {
+        res.status(400).json({ error: `Invalid planType '${planType}'. Must be one of: ${validPlans.join(', ')}.` });
+        return;
       }
+
+      const validProducts: RavnProductType[] = ['suite', 'player', 'dm', 'remote', 'kine', 'editor'];
+      const resolvedProduct: RavnProductType = validProducts.includes(String(productType || 'suite') as RavnProductType)
+        ? (productType as RavnProductType)
+        : 'suite';
+
+      let expiresAt: Date | null = null;
+      if (expiresDays && Number(expiresDays) > 0) {
+        expiresAt = new Date();
+        expiresAt.setDate(expiresAt.getDate() + Number(expiresDays));
+      }
+
+      const parsedMaxDevices = maxDevices !== undefined && maxDevices !== null && Number(maxDevices) > 0
+        ? parseInt(String(maxDevices), 10)
+        : undefined;
 
       const license = await LicenseService.createLicense({
         email,
         name: name || 'Direct License Customer',
+        productType: resolvedProduct,
         planType,
-        maxDevices: maxDevices ? parseInt(maxDevices, 10) : undefined,
+        maxDevices: parsedMaxDevices,
         expiresAt,
       });
+
+      await dbPool.execute(
+        'INSERT INTO audit_logs (event_type, license_key, ip_address, details) VALUES (?, ?, ?, ?)',
+        [
+          'LICENSE_GENERATED_BY_ADMIN',
+          license.licenseKey,
+          req.ip || null,
+          JSON.stringify({ email, productType: resolvedProduct, planType, maxDevices: parsedMaxDevices })
+        ]
+      ).catch(() => null);
+
+      let fullLicenseRow: any = null;
+      try {
+        const [rows] = await dbPool.execute<RowDataPacket[]>(
+          `SELECT l.id, l.license_key, COALESCE(l.product_type, 'suite') as product_type, l.plan_type, l.status,
+                  l.max_activations, l.activations_count, l.issued_at, l.expires_at, l.revoked_at, l.revocation_reason,
+                  c.id as customer_id, c.email as customer_email, c.name as customer_name
+           FROM licenses l
+           JOIN customers c ON l.customer_id = c.id
+           WHERE l.license_key = ?
+           LIMIT 1`,
+          [license.licenseKey]
+        );
+        if (rows.length > 0) fullLicenseRow = rows[0];
+      } catch {
+        // Ignore if running in memory fallback mode
+      }
 
       res.status(201).json({
         success: true,
         message: 'License key generated successfully.',
-        license,
+        license: {
+          id: fullLicenseRow?.id || `lic_${Date.now()}`,
+          license_key: license.licenseKey,
+          product_type: fullLicenseRow?.product_type || resolvedProduct,
+          plan_type: fullLicenseRow?.plan_type || planType,
+          status: fullLicenseRow?.status || 'active',
+          max_activations: fullLicenseRow?.max_activations ?? parsedMaxDevices ?? (planType === 'lifetime' ? 2 : planType === 'family' ? 5 : 1),
+          activations_count: fullLicenseRow?.activations_count ?? 0,
+          issued_at: fullLicenseRow?.issued_at || new Date().toISOString(),
+          expires_at: fullLicenseRow?.expires_at ?? (license.expiresAt ? license.expiresAt.toISOString() : null),
+          revoked_at: fullLicenseRow?.revoked_at ?? null,
+          revocation_reason: fullLicenseRow?.revocation_reason ?? null,
+          customer_id: fullLicenseRow?.customer_id || 'cust_direct',
+          customer_email: fullLicenseRow?.customer_email || email.toLowerCase().trim(),
+          customer_name: fullLicenseRow?.customer_name || name || 'Direct License Customer',
+          ...license,
+          productType: resolvedProduct,
+          planType,
+        },
       });
     } catch (err: any) {
       console.error('[AdminController.generateManualLicense] Error:', err);
       res.status(500).json({ error: err.message });
+    }
+  }
+
+  /**
+   * PATCH /api/v1/admin/licenses/:id
+   */
+  static async updateLicense(req: Request, res: Response): Promise<void> {
+    try {
+      const rawParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const idOrKey = String(rawParam || req.body?.licenseKey || '').trim();
+      if (!idOrKey) {
+        res.status(400).json({ success: false, error: 'License ID or key is required.' });
+        return;
+      }
+
+      const { productType, planType, maxDevices, status, expiresDays, clearExpiry, revocationReason } = req.body;
+      let expiresAt: Date | null | undefined = undefined;
+      if (clearExpiry === true) {
+        expiresAt = null;
+      } else if (expiresDays !== undefined && expiresDays !== null) {
+        const d = new Date();
+        d.setDate(d.getDate() + Number(expiresDays));
+        expiresAt = d;
+      }
+
+      const result = await LicenseService.updateLicense(idOrKey, {
+        productType,
+        planType,
+        maxDevices: maxDevices !== undefined ? parseInt(String(maxDevices), 10) : undefined,
+        status,
+        expiresAt,
+        revocationReason,
+      });
+
+      if (!result.success) {
+        res.status(404).json(result);
+        return;
+      }
+
+      await dbPool.execute(
+        'INSERT INTO audit_logs (event_type, license_key, ip_address, details) VALUES (?, ?, ?, ?)',
+        [
+          'LICENSE_UPDATED_BY_ADMIN',
+          result.license?.license_key || idOrKey,
+          req.ip || null,
+          JSON.stringify({ productType, planType, maxDevices, status, expiresDays, clearExpiry })
+        ]
+      ).catch(() => null);
+
+      res.status(200).json(result);
+    } catch (err: any) {
+      console.error('[AdminController.updateLicense] Error:', err);
+      res.status(500).json({ success: false, error: err.message });
+    }
+  }
+
+  /**
+   * POST /api/v1/admin/licenses/:id/extend
+   */
+  static async extendLicense(req: Request, res: Response): Promise<void> {
+    try {
+      const rawParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const idOrKey = String(rawParam || req.body?.licenseKey || '').trim();
+      const days = parseInt(String(req.body.days ?? 30), 10);
+      if (!idOrKey || !Number.isFinite(days) || days <= 0) {
+        res.status(400).json({ success: false, error: 'Valid license ID/key and positive days count are required.' });
+        return;
+      }
+
+      const result = await LicenseService.extendLicense(idOrKey, days);
+      if (!result.success) {
+        res.status(404).json(result);
+        return;
+      }
+
+      await dbPool.execute(
+        'INSERT INTO audit_logs (event_type, license_key, ip_address, details) VALUES (?, ?, ?, ?)',
+        ['LICENSE_EXTENDED_BY_ADMIN', idOrKey, req.ip || null, JSON.stringify({ days, expiresAt: result.expiresAt })]
+      ).catch(() => null);
+
+      res.status(200).json(result);
+    } catch (err: any) {
+      console.error('[AdminController.extendLicense] Error:', err);
+      res.status(500).json({ success: false, error: err.message });
+    }
+  }
+
+  /**
+   * POST /api/v1/admin/licenses/:id/reactivate
+   */
+  static async reactivateLicense(req: Request, res: Response): Promise<void> {
+    try {
+      const rawParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const idOrKey = String(rawParam || req.body?.licenseKey || '').trim();
+      if (!idOrKey) {
+        res.status(400).json({ success: false, error: 'License ID or key is required.' });
+        return;
+      }
+
+      const result = await LicenseService.updateLicense(idOrKey, { status: 'active', revocationReason: null });
+      if (!result.success) {
+        res.status(404).json(result);
+        return;
+      }
+
+      await dbPool.execute(
+        'INSERT INTO audit_logs (event_type, license_key, ip_address, details) VALUES (?, ?, ?, ?)',
+        ['LICENSE_REACTIVATED_BY_ADMIN', result.license?.license_key || idOrKey, req.ip || null, JSON.stringify({})]
+      ).catch(() => null);
+
+      res.status(200).json({ success: true, message: 'License reactivated successfully.', license: result.license });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  }
+
+  /**
+   * DELETE /api/v1/admin/licenses/:id
+   */
+  static async deleteLicense(req: Request, res: Response): Promise<void> {
+    try {
+      const rawParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const idOrKey = String(rawParam || '').trim();
+      if (!idOrKey) {
+        res.status(400).json({ success: false, error: 'License ID or key is required.' });
+        return;
+      }
+      const result = await LicenseService.deleteLicense(idOrKey);
+      if (!result.success) {
+        res.status(404).json(result);
+        return;
+      }
+
+      await dbPool.execute(
+        'INSERT INTO audit_logs (event_type, license_key, ip_address, details) VALUES (?, ?, ?, ?)',
+        ['LICENSE_DELETED_BY_ADMIN', result.licenseKey || idOrKey, req.ip || null, JSON.stringify({})]
+      ).catch(() => null);
+
+      res.status(200).json(result);
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
     }
   }
 
@@ -487,6 +758,174 @@ export class AdminController {
       });
     } catch (err: any) {
       res.status(500).json({ error: err.message });
+    }
+  }
+
+  /**
+   * GET /api/v1/admin/config
+   * Live licensing backend configuration & capabilities for Purrfect Pal Studio Admin App.
+   */
+  static async getAdminConfig(_req: Request, res: Response): Promise<void> {
+    try {
+      let dbConnected = false;
+      try {
+        await dbPool.execute('SELECT 1');
+        dbConnected = true;
+      } catch {
+        dbConnected = false;
+      }
+
+      res.status(200).json({
+        success: true,
+        config: {
+          appBaseUrl: config.appBaseUrl,
+          nodeEnv: config.nodeEnv,
+          dbConnected,
+          stripeConfigured: Boolean(config.stripe.secretKey && config.stripe.secretKey.length > 10),
+          smtpConfigured: Boolean(config.email.host && config.email.user),
+          ed25519KeyConfigured: Boolean(config.crypto.publicKey && config.crypto.publicKey.length > 10),
+          relayEdgeEnabled: config.relay.edgeEnabled,
+          appleReviewEnabled: AppleReviewSecurity.isEnabled(),
+          appleReviewStrictIp: config.appleReview.strictIp,
+          supportedProducts: ['suite', 'player', 'dm', 'remote', 'kine', 'editor'],
+          supportedPlans: ['monthly', 'annual', 'lifetime', 'family', 'trial', 'proplus_monthly', 'proplus_annual'],
+          playerPricing: {
+            currency: 'AUD',
+            monthly: 'A$7.00',
+            annual: 'A$35.00',
+            defaultDevices: 3,
+          },
+          serverVersion: '2.5.0',
+        },
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  }
+
+  /**
+   * GET /api/v1/admin/apple-review/status
+   * Returns live Apple App Store Review license security configuration, active seats, and audit events.
+   */
+  static async getAppleReviewStatus(_req: Request, res: Response): Promise<void> {
+    try {
+      const snapshot = AppleReviewSecurity.getStatusSnapshot();
+      const reviewKey = AppleReviewSecurity.getReviewLicenseKey();
+      let activeDevices: any[] = [];
+      try {
+        const details = await LicenseService.getLicenseDetails(reviewKey, AppleReviewSecurity.getReviewEmail());
+        if (details?.found && Array.isArray(details.activeDevices)) {
+          activeDevices = details.activeDevices;
+        }
+      } catch {
+        // Non-blocking when DB is offline
+      }
+
+      res.status(200).json({
+        success: true,
+        appleReview: {
+          ...snapshot,
+          activeDevicesCount: activeDevices.length,
+          activeDevices,
+        },
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  }
+
+  /**
+   * POST /api/v1/admin/apple-review/toggle
+   * Live master kill-switch for the Apple App Store Review license (also updates DB status).
+   */
+  static async toggleAppleReviewAccess(req: Request, res: Response): Promise<void> {
+    try {
+      const { enabled, reason } = req.body || {};
+      if (typeof enabled !== 'boolean') {
+        res.status(400).json({ success: false, error: 'Boolean field "enabled" is required.' });
+        return;
+      }
+
+      AppleReviewSecurity.setEnabled(enabled);
+      const reviewKey = AppleReviewSecurity.getReviewLicenseKey();
+
+      try {
+        if (enabled) {
+          await dbPool.execute(
+            `UPDATE licenses SET status = 'active', revoked_at = NULL, revocation_reason = NULL WHERE license_key = ?`,
+            [reviewKey]
+          );
+        } else {
+          await dbPool.execute(
+            `UPDATE licenses SET status = 'revoked', revoked_at = CURRENT_TIMESTAMP, revocation_reason = ? WHERE license_key = ?`,
+            [reason || 'Apple App Store Review window closed by administrator', reviewKey]
+          );
+        }
+        await dbPool.execute(
+          `INSERT INTO audit_logs (event_type, license_key, details) VALUES (?, ?, ?)`,
+          [
+            enabled ? 'APPLE_REVIEW_ENABLED' : 'APPLE_REVIEW_DISABLED',
+            reviewKey,
+            JSON.stringify({ enabled, reason: reason || null }),
+          ]
+        );
+      } catch {
+        // Runtime kill-switch still enforced even if DB is temporarily offline
+      }
+
+      res.status(200).json({
+        success: true,
+        enabled,
+        message: enabled
+          ? 'Apple App Store Review test license ENABLED (restricted to official Apple App Review systems).'
+          : 'Apple App Store Review test license DISABLED immediately across all endpoints.',
+        appleReview: AppleReviewSecurity.getStatusSnapshot(),
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  }
+
+  /**
+   * POST /api/v1/admin/apple-review/reset-devices
+   * Clears all device activations bound to the Apple App Store Review license for fresh review rounds.
+   */
+  static async resetAppleReviewDevices(_req: Request, res: Response): Promise<void> {
+    try {
+      const reviewKey = AppleReviewSecurity.getReviewLicenseKey();
+      let cleared = 0;
+
+      try {
+        const [rows] = await dbPool.execute<RowDataPacket[]>(
+          `SELECT id FROM licenses WHERE license_key = ? LIMIT 1`,
+          [reviewKey]
+        );
+        if (rows.length > 0) {
+          const [upd] = await dbPool.execute<ResultSetHeader>(
+            `UPDATE license_activations SET is_active = FALSE WHERE license_id = ? AND is_active = TRUE`,
+            [rows[0].id]
+          );
+          cleared = upd.affectedRows || 0;
+          await dbPool.execute(`UPDATE licenses SET activations_count = 0 WHERE id = ?`, [rows[0].id]);
+        }
+      } catch {
+        // Fallback: clear via LicenseService if in memory mode
+        const details = await LicenseService.getLicenseDetails(reviewKey, AppleReviewSecurity.getReviewEmail()).catch(() => null);
+        if (details?.found && Array.isArray(details.activeDevices)) {
+          for (const d of details.activeDevices) {
+            await LicenseService.deactivateLicense(reviewKey, d.device_id).catch(() => null);
+            cleared++;
+          }
+        }
+      }
+
+      res.status(200).json({
+        success: true,
+        clearedDevices: cleared,
+        message: `Cleared ${cleared} device activation(s) from the Apple App Store Review license.`,
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
     }
   }
 }

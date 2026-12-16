@@ -243,20 +243,29 @@ ${dockerLogin}
 docker compose pull
 
 echo "[deploy] ── Step 5: Rolling zero-downtime restart (DB preserved) ───────"
-# First: ensure db is running, never recreate it (preserves mysql_data volume)
-docker compose up -d --no-recreate db
+# First: ensure db and ravn-redis are running, never recreate db (preserves mysql_data volume)
+docker compose up -d --no-recreate db ravn-redis
 
 # Rolling update: recreate backend-1 first so backend-2 keeps processing active requests & stream logs
 docker compose up -d --force-recreate --no-deps backend-1
 sleep 5
 
-# Recreate backend-2 and nginx once backend-1 is online
-docker compose up -d --force-recreate --no-deps backend-2 nginx
-sleep 6
-
-# Recreate and rebuild ravn-api with latest code
-docker compose up -d --build --force-recreate --no-deps ravn-api
+# Recreate backend-2 once backend-1 is online
+docker compose up -d --force-recreate --no-deps backend-2
 sleep 3
+
+# Rebuild and recreate Ravn suite microservices before nginx reloads upstream DNS
+docker compose up -d --build --force-recreate --no-deps ravn-api
+docker compose up -d --build --force-recreate --no-deps ravn-player-server
+docker compose up -d --build --force-recreate --no-deps ravn-kine
+sleep 4
+
+# Recreate nginx after all upstream containers (including ravn-player-server & ravn-kine) are registered
+docker compose up -d --force-recreate --no-deps nginx
+sleep 3
+
+# Ensure certbot container is up-to-date and immediately verifies/renews expired or <7d origin TLS certs
+docker compose up -d --build --force-recreate --no-deps certbot || true
 
 echo "[deploy] ── Step 6: Run SMTP diagnostics inside container ─────────"
 ACTIVE_CONTAINER=$(docker ps --format '{{.Names}}' | grep backend-c | head -n 1 || echo "backend-c-1")

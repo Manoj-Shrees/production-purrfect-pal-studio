@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pps-backend
+  namespace: ravn-system
+  labels:
+    app: pps-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pps-backend
+  template:
+    metadata:
+      labels:
+        app: pps-backend
+    spec:
+      serviceAccountName: pps-admin-controller
+      containers:
+        - name: pps-backend
+          image: purrfectpalstudio-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "5000"
+            - name: REDIS_HOST
+              value: "ravn-redis-service"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: K8S_NAMESPACE
+              value: "ravn-system"
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pps-backend-service
+  namespace: ravn-system
+spec:
+  selector:
+    app: pps-backend
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+  type: ClusterIP

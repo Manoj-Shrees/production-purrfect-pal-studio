@@ -1,5 +1,17 @@
 import { Request, Response } from 'express';
-import { StripeService } from '../services/stripeService.js';
+import { config } from '../config.js';
+import { CheckoutPlanTier, StripeService } from '../services/stripeService.js';
+import { RavnProductType } from '../services/cryptoService.js';
+
+const VALID_PLAN_TIERS: CheckoutPlanTier[] = [
+  'monthly',
+  'annual',
+  'lifetime',
+  'family',
+  'seat_addon',
+  'proplus_monthly',
+  'proplus_annual',
+];
 
 export class StripeController {
   /**
@@ -7,18 +19,53 @@ export class StripeController {
    */
   static async createCheckoutSession(req: Request, res: Response): Promise<void> {
     try {
-      const { planTier, email, currency, successUrl, cancelUrl } = req.body;
+      const { planTier, email, currency, successUrl, cancelUrl, productType } = req.body;
 
-      if (!planTier || !['monthly', 'annual', 'lifetime', 'family', 'seat_addon'].includes(planTier)) {
+      if (!planTier || !VALID_PLAN_TIERS.includes(planTier)) {
         res.status(400).json({
           success: false,
-          error: 'Valid planTier (monthly, annual, lifetime, family, seat_addon) is required.',
+          error: 'Valid planTier (monthly, annual, lifetime, family, seat_addon, proplus_monthly, proplus_annual) is required.',
+        });
+        return;
+      }
+
+      const prod = (productType || 'player') as RavnProductType;
+      if (prod === 'kine' || prod === 'editor') {
+        const label = prod === 'kine' ? 'RAVN Kine AI Studio' : 'RAVN Video Editor FX';
+        res.status(400).json({
+          success: false,
+          error: `${label} is still in production. Please join the early access waitlist — live licenses are available for RAVN Player Pro, RAVN DM Turbo, and RAVN Remote Play.`,
+        });
+        return;
+      }
+
+      if (prod === 'suite') {
+        res.status(400).json({
+          success: false,
+          error: 'RAVN products are licensed individually. Please select RAVN Player Pro, RAVN DM Turbo, or RAVN Remote Play.',
+        });
+        return;
+      }
+
+      if (prod === 'player' && planTier === 'lifetime') {
+        res.status(400).json({
+          success: false,
+          error: 'RAVN Player Pro does not offer a standalone Lifetime plan. Please choose Pro Annual (Save 44% with 7-Day Free Trial), Pro Monthly, or Studio Team.',
+        });
+        return;
+      }
+
+      if ((planTier === 'proplus_monthly' || planTier === 'proplus_annual') && prod !== 'remote') {
+        res.status(400).json({
+          success: false,
+          error: 'Pro+ 5G Relay plans are exclusive to RAVN Remote Play.',
         });
         return;
       }
 
       const session = await StripeService.createCheckoutSession({
         planTier,
+        productType: prod,
         customerEmail: email,
         currency,
         successUrl,
@@ -43,7 +90,27 @@ export class StripeController {
   static async getConfig(_req: Request, res: Response): Promise<void> {
     res.status(200).json({
       success: true,
-      publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || 'pk_test_mock',
+      publishableKey: config.stripe.publishableKey,
+    });
+  }
+
+  /**
+   * GET /api/v1/checkout/pricing?currency=usd
+   * Returns authoritative product pricing in smallest currency units for frontend/client parity
+   */
+  static async getPricing(req: Request, res: Response): Promise<void> {
+    const rawCurr = typeof req.query.currency === 'string' ? req.query.currency.toLowerCase().trim() : 'usd';
+    const curr = StripeService.SUPPORTED_CURRENCIES[rawCurr] || StripeService.SUPPORTED_CURRENCIES.usd;
+    res.status(200).json({
+      success: true,
+      currency: curr.code,
+      symbol: curr.symbol,
+      isZeroDecimal: Boolean(curr.isZeroDecimal),
+      products: {
+        player: StripeService.getProductPricing('player', curr.code),
+        dm: StripeService.getProductPricing('dm', curr.code),
+        remote: StripeService.getProductPricing('remote', curr.code),
+      },
     });
   }
 
@@ -53,12 +120,12 @@ export class StripeController {
    */
   static async createPaymentIntent(req: Request, res: Response): Promise<void> {
     try {
-      const { planTier, email, currency } = req.body;
+      const { planTier, email, currency, productType } = req.body;
 
-      if (!planTier || !['monthly', 'annual', 'lifetime', 'family', 'seat_addon'].includes(planTier)) {
+      if (!planTier || !VALID_PLAN_TIERS.includes(planTier)) {
         res.status(400).json({
           success: false,
-          error: 'Valid planTier (monthly, annual, lifetime, family, seat_addon) is required.',
+          error: 'Valid planTier (monthly, annual, lifetime, family, seat_addon, proplus_monthly, proplus_annual) is required.',
         });
         return;
       }
@@ -71,10 +138,45 @@ export class StripeController {
         return;
       }
 
+      const prod = (productType || 'player') as RavnProductType;
+      if (prod === 'kine' || prod === 'editor') {
+        const label = prod === 'kine' ? 'RAVN Kine AI Studio' : 'RAVN Video Editor FX';
+        res.status(400).json({
+          success: false,
+          error: `${label} is still in production. Please join the early access waitlist — live licenses are available for RAVN Player Pro, RAVN DM Turbo, and RAVN Remote Play.`,
+        });
+        return;
+      }
+
+      if (prod === 'suite') {
+        res.status(400).json({
+          success: false,
+          error: 'RAVN products are licensed individually. Please select RAVN Player Pro, RAVN DM Turbo, or RAVN Remote Play.',
+        });
+        return;
+      }
+
+      if (prod === 'player' && planTier === 'lifetime') {
+        res.status(400).json({
+          success: false,
+          error: 'RAVN Player Pro does not offer a standalone Lifetime plan. Please choose Pro Annual (Save 44% with 7-Day Free Trial), Pro Monthly, or Studio Team.',
+        });
+        return;
+      }
+
+      if ((planTier === 'proplus_monthly' || planTier === 'proplus_annual') && prod !== 'remote') {
+        res.status(400).json({
+          success: false,
+          error: 'Pro+ 5G Relay plans are exclusive to RAVN Remote Play.',
+        });
+        return;
+      }
+
       const intent = await StripeService.createPaymentIntent({
         planTier,
         email,
         currency,
+        productType: prod,
       });
 
       res.status(200).json({
@@ -89,16 +191,16 @@ export class StripeController {
 
   /**
    * POST /api/v1/checkout/confirm-intent
-   * Confirms payment and mints Ed25519 license key directly for in-page checkout
+   * Confirms a verified Stripe PaymentIntent/SetupIntent and mints an Ed25519 license key (idempotent)
    */
   static async confirmIntent(req: Request, res: Response): Promise<void> {
     try {
-      const { paymentIntentId, setupIntentId, email, planTier } = req.body;
+      const { paymentIntentId, setupIntentId, email, planTier, productType } = req.body;
 
-      if (!email || !planTier) {
+      if (!paymentIntentId && !setupIntentId) {
         res.status(400).json({
           success: false,
-          error: 'email and planTier are required.',
+          error: 'A verified Stripe paymentIntentId or setupIntentId is required.',
         });
         return;
       }
@@ -108,12 +210,13 @@ export class StripeController {
         setupIntentId,
         email,
         planTier,
+        productType,
       });
 
       res.status(200).json(license);
     } catch (err: any) {
       console.error('[StripeController.confirmIntent] Error:', err);
-      res.status(500).json({ success: false, error: err.message });
+      res.status(400).json({ success: false, error: err.message });
     }
   }
 
@@ -141,12 +244,24 @@ export class StripeController {
 
   /**
    * POST /api/v1/billing/portal
+   * Requires verified licenseKey + email ownership before opening Stripe Billing Portal
    */
   static async createPortalSession(req: Request, res: Response): Promise<void> {
     try {
-      const { customerId, returnUrl } = req.body;
+      const { licenseKey, email, returnUrl } = req.body;
+      if (!licenseKey || !email) {
+        res.status(400).json({
+          success: false,
+          error: 'licenseKey and registered email are required to access the billing portal.',
+        });
+        return;
+      }
+      const customerId = await StripeService.resolveStripeCustomerIdForLicense(String(licenseKey), String(email));
       if (!customerId) {
-        res.status(400).json({ success: false, error: 'customerId is required' });
+        res.status(404).json({
+          success: false,
+          error: 'No Stripe billing profile found matching this license key and email address.',
+        });
         return;
       }
       const portal = await StripeService.createCustomerPortalSession(customerId, returnUrl);

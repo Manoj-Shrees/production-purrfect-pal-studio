@@ -10,13 +10,18 @@ export declare class StripeController {
      */
     static getConfig(_req: Request, res: Response): Promise<void>;
     /**
+     * GET /api/v1/checkout/pricing?currency=usd
+     * Returns authoritative product pricing in smallest currency units for frontend/client parity
+     */
+    static getPricing(req: Request, res: Response): Promise<void>;
+    /**
      * POST /api/v1/checkout/create-intent
      * Creates a PaymentIntent or SetupIntent for in-page Stripe Payment Element
      */
     static createPaymentIntent(req: Request, res: Response): Promise<void>;
     /**
      * POST /api/v1/checkout/confirm-intent
-     * Confirms payment and mints Ed25519 license key directly for in-page checkout
+     * Confirms a verified Stripe PaymentIntent/SetupIntent and mints an Ed25519 license key (idempotent)
      */
     static confirmIntent(req: Request, res: Response): Promise<void>;
     /**
@@ -26,6 +31,7 @@ export declare class StripeController {
     static handleWebhook(req: Request, res: Response): Promise<void>;
     /**
      * POST /api/v1/billing/portal
+     * Requires verified licenseKey + email ownership before opening Stripe Billing Portal
      */
     static createPortalSession(req: Request, res: Response): Promise<void>;
     /**

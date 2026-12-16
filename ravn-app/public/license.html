@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04060c">
+  <title>Commercial License Hub &amp; Seat Manager — RAVN by Purrfect Pal Studio</title>
+  <meta name="description"
+    content="Purchase standalone licenses for RAVN Player Pro, RAVN Download Manager Turbo, and RAVN Remote Play (including Pro+ 5G Global Relay), start 7-day trials, activate hardware seats, and manage Ed25519 keys.">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+
+  <style>
+    :root {
+      --bg-card: linear-gradient(155deg, rgba(226, 240, 255, 0.145) 0%, rgba(110, 172, 255, 0.085) 34%, rgba(14, 22, 44, 0.5) 72%, rgba(7, 11, 22, 0.64) 100%);
+      --bg-elevated: rgba(20, 32, 60, 0.52);
+      --border-card: rgba(186, 222, 255, 0.24);
+      --border-focus: rgba(56, 160, 255, 0.72);
+      --text-main: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #84848e;
+      --accent-blue: #0071e3;
+      --accent-blue-light: #38a0ff;
+      --accent-purple: #bf5af2;
+      --accent-green: #30d158;
+      --accent-cyan: #64d2ff;
+      --accent-amber: #ff9f0a;
+      --accent-red: #ff453a;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    main.apple-container {
+      flex: 1;
+      padding-top: 38px;
+      padding-bottom: 64px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 980px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #1b88ff 0%, #006be0 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 113, 227, 0.34);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #3294ff 0%, #0077f0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 28px rgba(10, 132, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #3de068 0%, #24b84b 100%);
+      color: #021a09;
+      font-weight: 700;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 6px 20px rgba(48, 209, 88, 0.28);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(180deg, #4ae874 0%, #29c752 100%);
+      box-shadow: 0 8px 26px rgba(48, 209, 88, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-danger {
+      background: rgba(255, 69, 58, 0.14);
+      color: #ff8078;
+      border-color: rgba(255, 69, 58, 0.4);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(255, 69, 58, 0.26);
+      color: #ffffff;
+    }
+
+    /* Page Hero */
+    .page-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 8px auto 28px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 980px;
+      background: rgba(41, 151, 255, 0.13);
+      border: 1px solid rgba(41, 151, 255, 0.34);
+      color: #64b5ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .badge-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #64b5ff;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.6vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      margin: 0 0 10px 0;
+      line-height: 1.08;
+    }
+
+    .page-subtitle {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* Hub Mode Tabs */
+    .hub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 24px 0 26px 0;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 18px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--apple-specular);
+    }
+
+    .hub-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .hub-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hub-tab-btn.active {
+      color: #ffffff;
+      background: rgba(0, 113, 227, 0.22);
+      border-color: rgba(41, 151, 255, 0.48);
+      box-shadow: 0 4px 18px rgba(0, 113, 227, 0.2);
+    }
+
+    /* Cards */
+    .portal-card {
+      background: var(--bg-card);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      box-shadow: var(--apple-specular), 0 28px 72px rgba(2, 4, 12, 0.56);
+      margin-bottom: 28px;
+    }
+
+    /* Product Selector Grids */
+    .product-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 14px 0;
+    }
+
+    .product-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 28px 0;
+    }
+
+    .product-chip {
+      background: var(--bg-elevated);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1.5px solid rgba(186, 222, 255, 0.2);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.24), 0 10px 28px rgba(2, 4, 12, 0.4);
+      border-radius: 18px;
+      padding: 20px 16px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: var(--transition);
+      position: relative;
+      color: inherit;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .product-roadmap-grid .product-chip {
+      flex-direction: row;
+      text-align: left;
+      padding: 14px 16px;
+      align-items: center;
+    }
+
+    .product-chip:hover {
+      background: rgba(34, 54, 96, 0.62);
+      border-color: rgba(110, 210, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .product-chip.active {
+      border-color: var(--accent-blue-light);
+      background: linear-gradient(155deg, rgba(56, 160, 255, 0.24) 0%, rgba(18, 30, 58, 0.64) 100%);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.34), 0 12px 32px rgba(0, 113, 227, 0.28);
+    }
+
+    .product-chip.active::after {
+      content: 'SELECTED';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #64b5ff;
+      background: rgba(0, 113, 227, 0.22);
+      border: 1px solid rgba(41, 151, 255, 0.4);
+      padding: 2px 8px;
+      border-radius: 980px;
+    }
+
+    .product-chip.disabled-chip {
+      opacity: 0.76;
+      border-style: dashed;
+    }
+
+    .product-chip.disabled-chip:hover {
+      opacity: 0.96;
+    }
+
+    .product-chip.disabled-chip .chip-status-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffd60a;
+      background: rgba(255, 214, 10, 0.14);
+      border: 1px solid rgba(255, 214, 10, 0.36);
+      padding: 2px 7px;
+      border-radius: 980px;
+    }
+
+    .product-chip > img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      margin-top: 8px;
+      object-fit: cover;
+    }
+
+    .product-roadmap-grid .product-chip > img {
+      width: 36px;
+      height: 36px;
+      margin-top: 0;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .product-chip-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .product-chip-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Plan Tier Grid */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0 22px 0;
+    }
+
+    .plan-card {
+      background: var(--bg-elevated);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1.5px solid rgba(186, 222, 255, 0.2);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.24), 0 10px 28px rgba(2, 4, 12, 0.42);
+      border-radius: 20px;
+      padding: 24px 24px 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+      text-align: left;
+    }
+
+    .plan-card:hover {
+      border-color: rgba(110, 210, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .plan-card.active {
+      border-color: var(--accent-blue-light);
+      background: linear-gradient(155deg, rgba(56, 160, 255, 0.22) 0%, rgba(16, 28, 56, 0.64) 68%);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.34), 0 14px 36px rgba(0, 113, 227, 0.28);
+    }
+
+    .plan-card.popular {
+      border-color: rgba(48, 209, 88, 0.42);
+    }
+
+    .plan-card.popular.active {
+      border-color: var(--accent-green);
+      background: linear-gradient(155deg, rgba(48, 209, 88, 0.2) 0%, rgba(16, 28, 52, 0.64) 68%);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.34), 0 14px 36px rgba(48, 209, 88, 0.24);
+    }
+
+    .plan-card.proplus {
+      border-color: rgba(100, 210, 255, 0.4);
+      background: linear-gradient(155deg, rgba(100, 210, 255, 0.14) 0%, rgba(18, 28, 54, 0.58) 65%);
+    }
+
+    .plan-card.proplus.active {
+      border-color: var(--accent-cyan);
+      background: linear-gradient(155deg, rgba(100, 210, 255, 0.24) 0%, rgba(18, 32, 62, 0.66) 68%);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), 0 14px 36px rgba(100, 210, 255, 0.26);
+    }
+
+    .plan-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 980px;
+      background: rgba(48, 209, 88, 0.16);
+      border: 1px solid rgba(48, 209, 88, 0.4);
+      color: #30d158;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .plan-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .plan-price-amount {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .plan-price-period {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.4;
+    }
+
+    .plan-features strong {
+      color: var(--text-main);
+    }
+
+    .check-icon {
+      color: var(--accent-green);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Pro+ 5G Relay Dedicated Add-on Block */
+    .proplus-section {
+      display: none;
+      margin: 8px 0 26px 0;
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(100, 210, 255, 0.06) 0%, rgba(191, 90, 242, 0.06) 100%);
+      border: 1px solid rgba(100, 210, 255, 0.28);
+    }
+
+    /* Currency Picker */
+    .currency-select {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 980px;
+      padding: 8px 16px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .currency-select option {
+      background: #161617;
+      color: #f5f5f7;
+    }
+
+    /* Form Controls */
+    .input-box {
+      width: 100%;
+      box-sizing: border-box;
+      background: #0a0a0c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .input-box:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.22);
+      background: #000000;
+    }
+
+    .input-mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 7px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Lookup Dashboard */
+    .result-dashboard {
+      display: none;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .status-banner.active {
+      background: rgba(48, 209, 88, 0.1);
+      border: 1px solid rgba(48, 209, 88, 0.36);
+      color: #d8ffe1;
+    }
+
+    .status-banner.inactive {
+      background: rgba(255, 69, 58, 0.12);
+      border: 1px solid rgba(255, 69, 58, 0.42);
+      color: #ffb3ae;
+    }
+
+    .info-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-card);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Devices Table */
+    .devices-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .devices-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .devices-table td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+    }
+
+    .devices-table tr:hover td {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    /* Product Activation Matrix */
+    .product-status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .product-status-card {
+      background: var(--bg-elevated);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-card);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .product-status-card.active-unlocked {
+      background: linear-gradient(155deg, rgba(48, 209, 88, 0.18) 0%, rgba(16, 28, 48, 0.62) 75%);
+      border-color: rgba(48, 209, 88, 0.5);
+    }
+
+    .product-status-card.locked-standalone {
+      background: rgba(255, 255, 255, 0.02);
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.12);
+      opacity: 0.74;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 980px;
+      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .badge-active {
+      background: rgba(48, 209, 88, 0.18);
+      color: #30d158;
+      border: 1px solid rgba(48, 209, 88, 0.42);
+    }
+
+    .badge-locked {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .badge-vip-day1 {
+      background: rgba(191, 90, 242, 0.18);
+      color: #d896ff;
+      border: 1px solid rgba(191, 90, 242, 0.4);
+    }
+
+    .badge-relay {
+      background: rgba(100, 210, 255, 0.16);
+      color: #7ee2ff;
+      border: 1px solid rgba(100, 210, 255, 0.42);
+    }
+
+    @media (max-width: 900px) {
+      .product-selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hub-tabs { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .plan-grid,
+      .product-status-grid,
+      .product-roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .portal-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .product-selector-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body class="apple-theme">
+
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
+
+  <!-- Unified Apple Global Navigation (44px) -->
+  <header class="apple-global-nav">
+    <div class="apple-global-nav-inner">
+      <a href="/" class="apple-nav-logo">
+        <span class="brand-logo-glass">
+          <img src="/assets/logo.png" alt="" class="apple-nav-logo-icon">
+        </span>
+        <span class="apple-nav-brand-name">RAVN</span>
+      </a>
+
+      <nav class="apple-nav-menu" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/#player-pro">Player Pro</a>
+        <a href="/#dm-turbo">DM Turbo</a>
+        <a href="/#remote-play">Remote Play</a>
+        <a href="/license" aria-current="page">License Hub</a>
+        <a href="/activate">Activate</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+
+      <div class="apple-nav-actions">
+        <a href="/activate" class="apple-btn-secondary"
+          style="color: #30d158 !important; border-color: rgba(48, 209, 88, 0.35);">Hardware Activation</a>
+        <button type="button" class="apple-mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()"
+          aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="apple-mobile-drawer" id="mobileDrawer" aria-label="Mobile">
+    <a href="/" onclick="toggleMobileMenu()">Ecosystem Overview</a>
+    <a href="/#player-pro" onclick="toggleMobileMenu()">RAVN Player Pro</a>
+    <a href="/#dm-turbo" onclick="toggleMobileMenu()">RAVN DM Turbo</a>
+    <a href="/#remote-play" onclick="toggleMobileMenu()">RAVN Remote Play &amp; Pro+</a>
+    <a href="/license" onclick="toggleMobileMenu()" aria-current="page">Commercial License Hub</a>
+    <a href="/activate" onclick="toggleMobileMenu()">Hardware Activation Terminal</a>
+    <a href="/privacy" onclick="toggleMobileMenu()">Privacy Policy &amp; Terms</a>
+    <div class="mobile-drawer-cta-row">
+      <a href="/license" class="apple-btn-primary" onclick="toggleMobileMenu()">Buy License</a>
+      <a href="/activate" class="apple-btn-secondary" onclick="toggleMobileMenu()">Activate Seat</a>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main id="main-content" class="apple-container">
+
+    <div class="page-header" data-parallax="0.12" data-parallax-range="120">
+      <div class="badge-pill">
+        <span class="dot" aria-hidden="true"></span>
+        OFFICIAL COMMERCIAL LICENSING &amp; ED25519 ACTIVATION
+      </div>
+      <h1 class="apple-headline-metallic" tabindex="-1">RAVN Product License Hub</h1>
+      <p class="page-subtitle">
+        Purchase official standalone product licenses, claim instant 7-day trials, bind native Apple hardware seats,
+        and manage your cryptographic Ed25519 keys.
+      </p>
+    </div>
+
+    <!-- Hub Mode Switcher Tabs -->
+    <div class="hub-tabs" role="tablist" aria-label="License Hub sections">
+      <button type="button" role="tab" aria-selected="true" class="hub-tab-btn active" id="tabBtnBuy" onclick="switchHubTab('buy')">
+        <span>1. Buy License by Product</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="hub-tab-btn" id="tabBtnActivate" onclick="switchHubTab('activate')">
+        <span>2. Hardware Device Activation</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="hub-tab-btn" id="tabBtnManage" onclick="switchHubTab('manage')">
+        <span>3. Seat Manager &amp; Lookup</span>
+      </button>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- TAB 1: BUY LICENSE & CREATE PAYMENT BY PRODUCT TYPE -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <section id="tabContentBuy" class="portal-card" aria-label="Buy License">
+
+      <div
+        style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 10px;">
+        <div>
+          <h2 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 0;">Step 1: Choose Your Product</h2>
+          <p style="font-size: 13.5px; color: var(--text-secondary); margin: 4px 0 0 0;">
+            Standalone commercial licenses are live for <strong style="color: #fff;">RAVN Player Pro</strong>,
+            <strong style="color: #fff;">Download Manager Turbo</strong>, and <strong style="color: #fff;">RAVN Remote Play</strong>.
+          </p>
+        </div>
+
+        <!-- Currency Picker -->
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label for="currencySelect" style="margin: 0; font-size: 12px; color: var(--text-secondary);">Currency:</label>
+          <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)">
+            <option value="usd">USD ($)</option>
+            <option value="eur">EUR (€)</option>
+            <option value="gbp">GBP (£)</option>
+            <option value="aud">AUD (A$)</option>
+            <option value="cad">CAD (CA$)</option>
+            <option value="jpy">JPY (¥)</option>
+            <option value="inr">INR (₹)</option>
+            <option value="npr">NPR (Rs)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3 Live Standalone Commercial Products (Suite Removed) -->
+      <div class="product-selector-grid">
+
+        <!-- Hidden Suite Chip for legacy DOM compatibility -->
+        <div class="product-chip" id="prodChip_suite" onclick="selectProduct('suite')" style="display: none;"></div>
+
+        <!-- 1. Player Pro (Default Active) -->
+        <button type="button" class="product-chip active" id="prodChip_player" onclick="selectProduct('player')">
+          <img src="/assets/icons/ravn-player-icon.png" alt="">
+          <div class="product-chip-name">RAVN Player Pro</div>
+          <div class="product-chip-desc">8K HDR10+, Apple Spatial VR 3D SBS Cinema, Rec.2020 &amp; Dolby Atmos 7.1.</div>
+          <div class="platform-badge-row" style="justify-content: center;">
+            <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
+            <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
+            <span class="platform-chip platform-chip-vision"><img src="/assets/icons/platforms/visionos.png" alt="" class="platform-icon-sm">visionOS</span>
+            <span class="platform-chip platform-chip-tv"><img src="/assets/icons/platforms/tvos.png" alt="" class="platform-icon-sm">Apple TV</span>
+          </div>
+        </button>
+
+        <!-- 2. Download Manager Turbo -->
+        <button type="button" class="product-chip" id="prodChip_dm" onclick="selectProduct('dm')">
+          <img src="/assets/icons/ravn-dm-icon.png" alt="">
+          <div class="product-chip-name">Download Manager Turbo</div>
+          <div class="product-chip-desc">48 Parallel Streams, Multi-NIC Channel Bonding (Wi-Fi + 5G) &amp; Whisper AI.</div>
+          <div class="platform-badge-row" style="justify-content: center;">
+            <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
+            <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
+            <span class="platform-chip platform-chip-dm"><span style="width: 6px; height: 6px; border-radius: 50%; background: #30d158; display: inline-block;" aria-hidden="true"></span>macOS &amp; iOS Only</span>
+          </div>
+        </button>
+
+        <!-- 3. RAVN Remote Play (Live Universal Product + Pro+ 5G Relay) -->
+        <button type="button" class="product-chip" id="prodChip_remote" onclick="selectProduct('remote')">
+          <img src="/assets/icons/ravn-remote-play-icon.png" alt="">
+          <div class="product-chip-name">RAVN Remote Play</div>
+          <div class="product-chip-desc">4K HDR MetalFX for PS5, Xbox, PC &amp; Cloud • 143 Skins • Pro+ 5G Relay.</div>
+          <div class="platform-badge-row" style="justify-content: center;">
+            <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
+            <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
+            <span class="platform-chip platform-chip-vision"><img src="/assets/icons/platforms/visionos.png" alt="" class="platform-icon-sm">visionOS</span>
+            <span class="platform-chip platform-chip-tv"><img src="/assets/icons/platforms/tvos.png" alt="" class="platform-icon-sm">Apple TV</span>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- In Production Products (Early Access Waitlist) -->
+      <div class="product-roadmap-grid">
+        <button type="button" class="product-chip disabled-chip" id="prodChip_kine" onclick="selectProduct('kine')">
+          <span class="chip-status-tag">IN PRODUCTION</span>
+          <img src="/assets/icons/ravn-kine-icon.png" alt="">
+          <div>
+            <div class="product-chip-name">RAVN Kine AI Studio</div>
+            <div class="product-chip-desc">Neural cinema synthesis on Apple MLX &amp; Cloud. Join early access waitlist.</div>
+          </div>
+        </button>
+
+        <button type="button" class="product-chip disabled-chip" id="prodChip_editor" onclick="selectProduct('editor')">
+          <span class="chip-status-tag">IN PRODUCTION</span>
+          <img src="/assets/icons/ravn-video-editor-icon.png" alt="">
+          <div>
+            <div class="product-chip-name">RAVN Video Editor FX</div>
+            <div class="product-chip-desc">DaVinci Primary Color &amp; Fairlight Audio timeline. Join early access waitlist.</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- In Production Waitlist Banner -->
+      <div id="laterBanner"
+        style="display: none; background: rgba(255, 159, 10, 0.1); border: 1.5px solid rgba(255, 159, 10, 0.38); border-radius: 18px; padding: 22px 24px; margin: 18px 0 26px 0;">
+        <div style="font-size: 16px; font-weight: 700; color: #ffd60a; margin-bottom: 6px;" id="laterBannerTitle">
+          Still in Production — Early Access Waitlist
+        </div>
+        <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; margin: 0;" id="laterBannerDesc">
+          Commercial standalone licenses for this studio tool will open upon its official launch. Register below to receive developer beta invites.
+        </p>
+      </div>
+
+      <!-- Step 2: Plan Tier Selection for Active Product -->
+      <div id="plansSectionContainer">
+        <div style="margin-top: 8px;">
+          <h2 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 0;" id="step2Title">Step 2: Select License Tier</h2>
+          <p style="font-size: 13.5px; color: var(--text-secondary); margin: 4px 0 0 0;" id="step2Desc">
+            Pricing tailored for RAVN Player Pro (8K HDR &amp; Spatial VR Cinema). Includes 7-day instant free trial.
+          </p>
+        </div>
+
+        <!-- Source-Verified Free Forever ($0) vs Pro Comparison Banner -->
+        <div class="free-hub-card" id="freeTierBreakdownCard" aria-live="polite">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span class="tier-pill tier-pill-free" id="freeHubBadge">FREE FOREVER • $0</span>
+              <h3 style="font-size: 16.5px; font-weight: 700; color: #ffffff; margin: 7px 0 2px 0;" id="freeHubTitle">
+                What’s Included Free ($0) in RAVN Player — vs. Upgrading to Pro
+              </h3>
+              <div style="font-size: 12.5px; color: var(--text-secondary);" id="freeHubSubtitle">
+                Every core feature below stays unlocked forever at $0 with no credit card required.
+              </div>
+            </div>
+            <a href="/#free-plans" class="btn btn-secondary" style="padding: 7px 14px; font-size: 12px;">
+              Full Feature Matrix ↗
+            </a>
+          </div>
+
+          <div class="free-hub-cols">
+            <div class="free-hub-col">
+              <div style="font-size: 11px; font-weight: 700; font-family: var(--font-mono); color: #4ae874; letter-spacing: 0.05em;">
+                INCLUDED FREE FOREVER ($0)
+              </div>
+              <ul class="free-hub-list" id="freeHubIncludedList"></ul>
+            </div>
+            <div class="free-hub-col" style="border-color: rgba(56, 160, 255, 0.22);">
+              <div style="font-size: 11px; font-weight: 700; font-family: var(--font-mono); color: #7cc0ff; letter-spacing: 0.05em;" id="freeHubUpgradeHeading">
+                UNLOCKED WHEN YOU UPGRADE TO PRO
+              </div>
+              <ul class="free-hub-list" id="freeHubUpgradeList"></ul>
+            </div>
+          </div>
+
+          <div class="platform-dl-mini-row" id="freeHubDownloadRow" style="margin-top: 14px; padding-top: 14px; align-items: center;"></div>
+        </div>
+
+        <div class="plan-grid" id="planCardsGrid">
+
+          <!-- Monthly -->
+          <div class="plan-card" id="planCard_monthly" role="button" tabindex="0" onclick="selectPlan('monthly')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('monthly');}">
+            <div>
+              <div class="plan-title" id="title_monthly">Pro Monthly</div>
+              <div class="plan-sub">Month-to-month flexibility</div>
+              <div class="plan-price-row">
+                <span class="plan-price-amount" id="dispPrice_monthly">$2.99</span>
+                <span class="plan-price-period">/ month</span>
+              </div>
+              <ul class="plan-features" id="features_monthly">
+                <li><span class="check-icon">✓</span> 1 Mac Seat Included</li>
+                <li><span class="check-icon">✓</span> 8K 60FPS Metal Zero-Copy Playback</li>
+                <li><span class="check-icon">✓</span> Rec.2020 HDR10+ &amp; Dolby Atmos 7.1</li>
+                <li><span class="check-icon">✓</span> Cancel or Transfer Anytime</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Annual (Featured) -->
+          <div class="plan-card popular active" id="planCard_annual" role="button" tabindex="0" onclick="selectPlan('annual')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('annual');}">
+            <div class="plan-tag" id="dispAnnualPlanTag">BEST VALUE • 7-DAY FREE TRIAL • SAVE 44%</div>
+            <div>
+              <div class="plan-title" id="title_annual">Pro Annual</div>
+              <div class="plan-sub" id="dispAnnualSub">Save $15.89/yr with instant 7-day trial</div>
+              <div class="plan-price-row">
+                <span class="plan-price-amount" id="dispPrice_annual">$19.99</span>
+                <span class="plan-price-period">/ year (<span id="dispPrice_annualMo">$1.67/mo</span>)</span>
+              </div>
+              <div id="dispAnnualSavingsBadge"
+                style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; background: rgba(48, 209, 88, 0.14); border: 1px solid rgba(48, 209, 88, 0.35); border-radius: 980px; font-size: 11.5px; font-weight: 700; color: #30d158; margin-bottom: 14px;">
+                Save $15.89 / yr (44% OFF vs Monthly)
+              </div>
+              <ul class="plan-features" id="features_annual">
+                <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial Included</strong></li>
+                <li><span class="check-icon">✓</span> 1 Mac Seat (Transferable anytime)</li>
+                <li><span class="check-icon">✓</span> Priority Feature &amp; Bugfix Delivery</li>
+                <li><span class="check-icon">✓</span> Apple VideoToolbox Metal Hardware Acceleration</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Lifetime -->
+          <div class="plan-card" id="planCard_lifetime" role="button" tabindex="0" onclick="handleLifetimeCardClick()"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleLifetimeCardClick();}">
+            <div class="plan-tag" id="dispLifetimePlanTag"
+              style="display: inline-flex; background: rgba(255, 69, 58, 0.14); color: #ff8078; border: 1px solid rgba(255, 69, 58, 0.38);">
+              NOT OFFERED FOR PLAYER PRO</div>
+            <div>
+              <div class="plan-title" id="title_lifetime">Ultra Lifetime VIP</div>
+              <div class="plan-sub" id="sub_lifetime">Annual &amp; Monthly Plans Available</div>
+              <div class="plan-price-row" id="priceRow_lifetime">
+                <span class="plan-price-amount" id="dispPrice_lifetime" style="font-size: 18px; color: #a1a1a6;">Not Offered</span>
+                <span class="plan-price-period" id="dispPeriod_lifetime">Annual &amp; Monthly Only</span>
+              </div>
+              <div id="dispLifetimeActionArea">
+                <div
+                  style="background: rgba(255, 69, 58, 0.08); border: 1px solid rgba(255, 69, 58, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #ff9a94; line-height: 1.45;">
+                  <strong>Lifetime not offered for Player Pro</strong><br>
+                  Please select the <strong>Pro Annual</strong> plan (includes 7-day free trial and saves 44%).
+                </div>
+              </div>
+              <ul class="plan-features" id="features_lifetime">
+                <li><span class="check-icon" style="color: #ff453a;">—</span> Lifetime tier not available for Player Pro</li>
+                <li><span class="check-icon">✓</span> Annual plan includes 7-day free trial</li>
+                <li><span class="check-icon">✓</span> Transferable Mac seat included</li>
+                <li><span class="check-icon">✓</span> Priority feature updates and support</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Family / Team Studio -->
+          <div class="plan-card" id="planCard_family" role="button" tabindex="0" onclick="selectPlan('family')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('family');}">
+            <div>
+              <div class="plan-title" id="title_family">Studio Team Fleet</div>
+              <div class="plan-sub" id="sub_family">Production studio fleet</div>
+              <div class="plan-price-row">
+                <span class="plan-price-amount" id="dispPrice_family">$79.99</span>
+                <span class="plan-price-period">/ year</span>
+              </div>
+              <ul class="plan-features" id="features_family">
+                <li><span class="check-icon">✓</span> <strong id="teamSeatsTxt">5 Mac Seats Fleet License</strong></li>
+                <li><span class="check-icon">✓</span> Centralized Seat Management Portal</li>
+                <li><span class="check-icon">✓</span> Priority Enterprise SLA Support</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dedicated Pro+ 5G Global Relay Tiers (Shown automatically for RAVN Remote Play) -->
+        <div class="proplus-section" id="proplusSection">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <div>
+              <span class="apple-badge-sequoia" style="color: #7ee2ff; border-color: rgba(100, 210, 255, 0.42); background: rgba(100, 210, 255, 0.14); margin-bottom: 6px;">
+                RAVN PRO+ • ZERO-CONFIG 5G GLOBAL RELAY
+              </span>
+              <h3 style="font-size: 18px; font-weight: 700; color: #ffffff; margin: 0;">
+                Need Play-Anywhere 5G &amp; Hotel Wi-Fi Bypass?
+              </h3>
+            </div>
+            <span style="font-size: 11.5px; font-family: var(--font-mono); color: #7ee2ff;">IAD • PDX • FRA • SYD • NRT</span>
+          </div>
+
+          <div class="plan-grid" style="margin: 0;">
+            <!-- Pro+ Monthly -->
+            <div class="plan-card proplus" id="planCard_proplus_monthly" role="button" tabindex="0" onclick="selectPlan('proplus_monthly')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('proplus_monthly');}">
+              <div class="plan-tag" style="background: rgba(100, 210, 255, 0.15); border-color: rgba(100, 210, 255, 0.4); color: #7ee2ff;">
+                PRO+ 5G RELAY MONTHLY
+              </div>
+              <div>
+                <div class="plan-title">Ravn Pro+ 5G Relay Monthly</div>
+                <div class="plan-sub">Zero router port forwarding on cellular &amp; hotel Wi-Fi</div>
+                <div class="plan-price-row">
+                  <span class="plan-price-amount" id="dispPrice_proplus_monthly">$4.99</span>
+                  <span class="plan-price-period">/ month</span>
+                </div>
+                <ul class="plan-features">
+                  <li><span class="check-icon">✓</span> <strong>Everything in Ravn Pro</strong> (4K HDR, 143 Skins, 18 Layouts)</li>
+                  <li><span class="check-icon">✓</span> <strong>Zero-Config 5G Global Relay</strong> (CGNAT Bypass)</li>
+                  <li><span class="check-icon">✓</span> 5 Low-Latency Edge Regions (US, EU, APAC)</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Pro+ Annual -->
+            <div class="plan-card proplus" id="planCard_proplus_annual" role="button" tabindex="0" onclick="selectPlan('proplus_annual')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('proplus_annual');}">
+              <div class="plan-tag" style="background: rgba(48, 209, 88, 0.16); border-color: rgba(48, 209, 88, 0.42); color: #30d158;">
+                ULTIMATE • 7-DAY FREE TRIAL • SAVE 50%
+              </div>
+              <div>
+                <div class="plan-title">Ravn Pro+ 5G Relay Yearly</div>
+                <div class="plan-sub" id="dispProPlusAnnualSub">Save 50% vs monthly • 2 Apple Devices</div>
+                <div class="plan-price-row">
+                  <span class="plan-price-amount" id="dispPrice_proplus_annual">$29.99</span>
+                  <span class="plan-price-period">/ year (<span id="dispPrice_proplus_annualMo">$2.50/mo</span>)</span>
+                </div>
+                <ul class="plan-features">
+                  <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial Included</strong></li>
+                  <li><span class="check-icon">✓</span> <strong>2 Devices</strong> + Everything in Ravn Pro &amp; 5G Global Relay</li>
+                  <li><span class="check-icon">✓</span> Universal across iPhone, iPad, Mac, Apple TV &amp; Vision Pro</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Checkout Execution -->
+      <div
+        style="background: var(--bg-elevated); border: 1px solid var(--border-card); border-radius: 20px; padding: 24px; margin-top: 10px;">
+
+        <!-- Live Selected Order Summary Bar -->
+        <div id="selectedPlanSummaryBar"
+          style="padding: 15px 18px; background: rgba(0, 113, 227, 0.1); border: 1px solid rgba(41, 151, 255, 0.34); border-radius: 14px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div
+              style="font-size: 10.5px; font-weight: 700; color: #64b5ff; font-family: var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase;">
+              CURRENT SELECTION</div>
+            <div style="font-size: 15.5px; font-weight: 700; color: #ffffff; margin-top: 3px;">
+              <span id="summaryProductName" style="color: #ffffff;">RAVN Player Pro (8K HDR)</span>
+              <span style="color: #6e6e73;"> · </span>
+              <span id="summaryPlanName" style="color: #30d158;">Pro Annual — $19.99 (/ year)</span>
+            </div>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary); font-family: var(--font-mono);" id="summarySeatInfo">
+            1 Mac Seat · 7-Day Instant Free Trial Included
+          </div>
+        </div>
+
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; align-items: flex-end;">
+
+          <div>
+            <label for="buyerEmailInput">Customer / Billing Email Address *</label>
+            <input type="email" id="buyerEmailInput" class="input-box" placeholder="creator@studio.com" autocomplete="email" required>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">
+              Your Ed25519 cryptographic license key and receipt are delivered instantly to this email.
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="checkoutButtonsRow">
+            <button type="button" class="btn btn-primary" id="btnStripeCheckout" onclick="proceedToStripeCheckout()"
+              style="flex: 1; min-width: min(100%, 200px); padding: 14px;">
+              <span>Proceed to Stripe Checkout ➔</span>
+            </button>
+
+            <button type="button" class="btn btn-emerald" id="btnTrialInstant" onclick="startInstantTrialNoCard()"
+              style="padding: 14px 18px;">
+              <span>Claim 7-Day Free Trial</span>
+            </button>
+          </div>
+
+          <!-- Waitlist Button for In-Production Products -->
+          <div style="display: none; gap: 10px; flex-wrap: wrap;" id="waitlistButtonsRow">
+            <button type="button" class="btn btn-emerald" onclick="submitBetaWaitlistInline()" style="flex: 1; padding: 14px 20px;">
+              <span>Join Early Beta Waitlist ➔</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div id="checkoutFeedback" role="status" aria-live="polite"
+          style="display: none; margin-top: 16px; padding: 14px 18px; border-radius: 12px; font-size: 13.5px;"></div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- TAB 2: HARDWARE DEVICE ACTIVATION TERMINAL -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <section id="tabContentActivate" class="portal-card" style="display: none;" aria-label="Hardware Device Activation">
+
+      <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 0;">Hardware Device Seat Activation</h2>
+        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 4px 0 0 0;">
+          Bind your cryptographic license key to your Apple hardware UUID to mint a signed offline Ed25519 token.
+        </p>
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; margin-bottom: 22px;">
+
+        <div>
+          <label for="actKeyInput">License Key *</label>
+          <input type="text" id="actKeyInput" class="input-box input-mono" placeholder="RAVN-XXXX-XXXX-XXXX-XXXX"
+            maxlength="36">
+        </div>
+
+        <div>
+          <label for="actEmailInput">License Holder Email (Optional)</label>
+          <input type="email" id="actEmailInput" class="input-box" placeholder="creator@studio.com" autocomplete="email">
+        </div>
+
+        <div>
+          <label for="actDeviceNameInput">Friendly Device Name *</label>
+          <input type="text" id="actDeviceNameInput" class="input-box" placeholder="e.g. Studio-MacBook-Pro-M4">
+        </div>
+
+        <div style="grid-column: 1 / -1;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 10px;">
+            <label for="actMachineIdInput" style="margin-bottom: 0;">Hardware Machine UUID *</label>
+            <button type="button" onclick="autoDetectHardwareId()" class="btn btn-secondary"
+              style="padding: 4px 12px; font-size: 11.5px;">
+              Auto-Detect UUID
+            </button>
+          </div>
+          <input type="text" id="actMachineIdInput" class="input-box input-mono"
+            placeholder="Hardware UUID (IOPlatformUUID or browser fingerprint)">
+        </div>
+
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-emerald" id="btnActivateSeat" onclick="submitHardwareActivation()"
+          style="flex: 1; min-width: min(100%, 200px); padding: 14px;">
+          <span>Authorize &amp; Activate Seat</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="resetActivationForm()" style="padding: 14px 20px;">
+          Reset
+        </button>
+      </div>
+
+      <div id="activationResultBox" role="status" aria-live="polite" style="display: none; margin-top: 24px;"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- TAB 3: SEAT MANAGER & LICENSE LOOKUP -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <section id="tabContentManage" class="portal-card" style="display: none;" aria-label="Seat Manager and Lookup">
+
+      <div style="margin-bottom: 22px;">
+        <h2 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 0;">Seat Manager &amp; License Lookup</h2>
+        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 4px 0 0 0;">
+          Inspect license status, unlink old hardware seats to free slots, and download air-gapped cryptographic keys.
+        </p>
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div>
+          <label for="lookupKeyInput">License Key</label>
+          <input type="text" id="lookupKeyInput" class="input-box input-mono" placeholder="RAVN-XXXX-XXXX-XXXX-XXXX">
+        </div>
+        <div>
+          <label for="lookupEmailInput">Customer Email</label>
+          <input type="email" id="lookupEmailInput" class="input-box" placeholder="customer@studio.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
+        <button type="button" class="btn btn-primary" id="btnLookupSubmit" onclick="submitLicenseLookup()"
+          style="padding: 13px 26px;">
+          <span>Search License</span>
+        </button>
+      </div>
+
+      <div id="manageErrorBox" role="alert"
+        style="display: none; padding: 13px 16px; background: rgba(255, 69, 58, 0.14); border: 1px solid rgba(255, 69, 58, 0.38); border-radius: 12px; color: #ff8078; font-size: 13.5px; margin-bottom: 20px;">
+      </div>
+
+      <!-- Result Dashboard -->
+      <div id="manageResultDashboard" class="result-dashboard">
+
+        <div class="status-banner active" id="manageStatusBanner">
+          <div>
+            <div style="font-size: 16px; font-weight: 700;" id="manageStatusTitle">License Active &amp; Verified</div>
+            <div style="font-size: 12.5px; color: #b7f5c6;" id="manageStatusDesc">Cryptographic Ed25519 digital signature verified.</div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <span class="card-badge" style="background: rgba(41, 151, 255, 0.2); color: #64b5ff; border: 1px solid rgba(41, 151, 255, 0.38);"
+              id="manageProductBadge">PLAYER PRO</span>
+            <span class="card-badge badge-active" id="managePlanBadge">ANNUAL PRO</span>
+          </div>
+        </div>
+
+        <div class="info-stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">License Key</div>
+            <div class="stat-value" id="resKey" style="font-family: var(--font-mono); font-size: 14px;">RAVN-XXXX</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Customer Email</div>
+            <div class="stat-value" id="resEmail" style="font-size: 14px; word-break: break-all;">user@studio.com</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Hardware Seats Used</div>
+            <div class="stat-value" id="resSeats" style="color: #64b5ff;">0 / 1 Devices</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Expiration Date</div>
+            <div class="stat-value" id="resExpiry" style="font-size: 14px;">Lifetime</div>
+          </div>
+        </div>
+
+        <!-- Direct App Deep-Link Activation Bar -->
+        <div id="manageDeepLinkBar"
+          style="display: none; background: linear-gradient(155deg, rgba(56, 160, 255, 0.09) 0%, rgba(16, 18, 26, 0.94) 68%); border: 1px solid rgba(56, 160, 255, 0.34); border-radius: 16px; padding: 18px 22px; margin-bottom: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px;">
+            <div>
+              <div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Direct App Activation Deep Links</div>
+              <div style="font-size: 12.5px; color: var(--text-secondary);">Tap to wake your installed RAVN app directly, or copy the Apple Universal Link for iPhone, iPad, Mac, Vision Pro, or Apple TV.</div>
+            </div>
+            <button type="button" id="btnCopyManageUniversal" class="btn btn-secondary" onclick="copyActiveUniversalLink(this)" style="padding: 8px 14px; font-size: 12px;">
+              Copy Universal Link
+            </button>
+          </div>
+          <div id="manageDeepLinkButtons" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+        </div>
+
+        <!-- Offline Keyfile Export Bar -->
+        <div
+          style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-card); border-radius: 14px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
+          <div>
+            <div style="font-size: 14.5px; font-weight: 700; color: #ffffff;">Air-Gapped Offline Keyfile</div>
+            <div style="font-size: 12.5px; color: var(--text-secondary);">Download cryptographic <code>.ravnlicense</code> payload for offline verification.</div>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="downloadActiveKeyfile()">
+            Download .ravnlicense
+          </button>
+        </div>
+
+        <!-- Linked Devices List -->
+        <div>
+          <h3 style="font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 10px 0;">Registered Hardware Seats</h3>
+          <div style="overflow-x: auto;">
+            <table class="devices-table">
+              <thead>
+                <tr>
+                  <th scope="col">Device Name</th>
+                  <th scope="col">Hardware Fingerprint</th>
+                  <th scope="col">OS / Version</th>
+                  <th scope="col">Activated Date</th>
+                  <th scope="col">Seat Management</th>
+                </tr>
+              </thead>
+              <tbody id="manageDevicesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Native Confirmation Dialog for Unlinking Seats (Replaces blocking confirm()) -->
+  <dialog class="apple-dialog" id="unlinkConfirmDialog" closedby="any" aria-labelledby="unlinkDialogTitle">
+    <div style="padding: 26px;">
+      <h1 id="unlinkDialogTitle" style="font-size: 20px; font-weight: 700; color: #ffffff; margin: 0 0 10px 0;">
+        Unlink Hardware Seat?
+      </h1>
+      <p id="unlinkDialogDesc" style="font-size: 14px; color: var(--text-secondary); line-height: 1.55; margin: 0 0 22px 0;">
+        Unlinking this device immediately frees 1 license seat slot so you can activate another Apple device.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('unlinkConfirmDialog').close()">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmUnlinkBtn" onclick="executePendingUnlink()">Unlink Seat</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Unified Apple Footer -->
+  <footer class="apple-footer">
+    <div class="apple-footer-inner">
+      <div class="apple-footer-brand">
+        <div class="apple-footer-brand-left">
+          <span class="brand-logo-glass apple-footer-brand-logo">
+            <img src="/assets/logo.png" alt="RAVN">
+          </span>
+          <div>
+            <div class="apple-footer-brand-name">RAVN</div>
+            <div class="apple-footer-brand-tag">Purrfect Pal Studio • Native Apple Silicon Ecosystem</div>
+          </div>
+        </div>
+        <div class="apple-footer-brand-meta">PLAYER PRO 8K • DM TURBO • REMOTE PLAY</div>
+      </div>
+      <div class="apple-footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>Copyright © 2026 Purrfect Pal Studio. Secured with Ed25519 Signatures &amp; Stripe Commercial Billing.</div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="/">Overview</a>
+          <a href="/license" style="color: #ffffff;">License Hub</a>
+          <a href="/activate">Activate</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/privacy#terms">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // State
+    let selectedProduct = 'player';
+    let selectedPlan = 'annual';
+    let selectedCurrency = 'usd';
+    let activeLicenseData = null;
+    let lastPortalActivation = null;
+    let pendingUnlinkTarget = null;
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        btn.textContent = open ? '✕' : '☰';
+      }
+    }
+
+    // DISTINCT PRICING BY PRODUCT & CURRENCY (100% Synced with stripeService.ts & RavnStore.storekit)
+    const PRODUCT_PRICING_CATALOG = {
+      suite: {
+        usd: { symbol: '$', monthly: '$6.99', annual: '$49.99', annualMo: '$4.16/mo', lifetime: '$99.99', family: '$199.99', annualSavings: 'Save $33.89/yr (40% OFF)', savingsPct: '40%' },
+        eur: { symbol: '€', monthly: '€6.49', annual: '€46.99', annualMo: '€3.91/mo', lifetime: '€94.99', family: '€189.99', annualSavings: 'Save €30.89/yr (40% OFF)', savingsPct: '40%' },
+        gbp: { symbol: '£', monthly: '£5.49', annual: '£39.99', annualMo: '£3.33/mo', lifetime: '£79.99', family: '£159.99', annualSavings: 'Save £25.89/yr (39% OFF)', savingsPct: '39%' },
+        aud: { symbol: 'A$', monthly: 'A$10.49', annual: 'A$79.99', annualMo: 'A$6.66/mo', lifetime: 'A$159.99', family: 'A$299.99', annualSavings: 'Save A$45.89/yr (36% OFF)', savingsPct: '36%' },
+        cad: { symbol: 'CA$', monthly: 'CA$9.49', annual: 'CA$69.99', annualMo: 'CA$5.83/mo', lifetime: 'CA$139.99', family: 'CA$269.99', annualSavings: 'Save CA$43.89/yr (39% OFF)', savingsPct: '39%' },
+        jpy: { symbol: '¥', monthly: '¥1,050', annual: '¥7,480', annualMo: '¥623/mo', lifetime: '¥14,980', family: '¥29,800', annualSavings: 'Save ¥5,120/yr (41% OFF)', savingsPct: '41%' },
+        inr: { symbol: '₹', monthly: '₹549', annual: '₹3,999', annualMo: '₹333/mo', lifetime: '₹7,999', family: '₹15,999', annualSavings: 'Save ₹2,589/yr (39% OFF)', savingsPct: '39%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 899', annual: 'Rs 6,499', annualMo: 'Rs 541/mo', lifetime: 'Rs 12,999', family: 'Rs 25,999', annualSavings: 'Save Rs 4,289/yr (40% OFF)', savingsPct: '40%' }
+      },
+      player: {
+        usd: { symbol: '$', monthly: '$2.99', annual: '$19.99', annualMo: '$1.67/mo', lifetime: null, family: '$79.99', annualSavings: 'Save $15.89/yr (44% OFF)', savingsPct: '44%' },
+        eur: { symbol: '€', monthly: '€2.69', annual: '€17.99', annualMo: '€1.50/mo', lifetime: null, family: '€74.99', annualSavings: 'Save €14.29/yr (44% OFF)', savingsPct: '44%' },
+        gbp: { symbol: '£', monthly: '£2.39', annual: '£15.99', annualMo: '£1.33/mo', lifetime: null, family: '£64.99', annualSavings: 'Save £12.69/yr (44% OFF)', savingsPct: '44%' },
+        aud: { symbol: 'A$', monthly: 'A$4.49', annual: 'A$29.99', annualMo: 'A$2.50/mo', lifetime: null, family: 'A$119.99', annualSavings: 'Save A$23.89/yr (44% OFF)', savingsPct: '44%' },
+        cad: { symbol: 'CA$', monthly: 'CA$3.99', annual: 'CA$27.99', annualMo: 'CA$2.33/mo', lifetime: null, family: 'CA$109.99', annualSavings: 'Save CA$19.89/yr (42% OFF)', savingsPct: '42%' },
+        jpy: { symbol: '¥', monthly: '¥450', annual: '¥2,980', annualMo: '¥248/mo', lifetime: null, family: '¥11,980', annualSavings: 'Save ¥2,420/yr (45% OFF)', savingsPct: '45%' },
+        inr: { symbol: '₹', monthly: '₹249', annual: '₹1,699', annualMo: '₹141/mo', lifetime: null, family: '₹6,499', annualSavings: 'Save ₹1,289/yr (43% OFF)', savingsPct: '43%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 399', annual: 'Rs 2,699', annualMo: 'Rs 224/mo', lifetime: null, family: 'Rs 10,499', annualSavings: 'Save Rs 2,089/yr (44% OFF)', savingsPct: '44%' }
+      },
+      dm: {
+        usd: { symbol: '$', monthly: '$4.99', annual: '$39.99', annualMo: '$3.33/mo', lifetime: '$79.99', family: '$129.99', annualSavings: 'Save $19.89/yr (33% OFF)', savingsPct: '33%' },
+        eur: { symbol: '€', monthly: '€4.49', annual: '€36.99', annualMo: '€3.08/mo', lifetime: '€74.99', family: '€129.99', annualSavings: 'Save €16.89/yr (31% OFF)', savingsPct: '31%' },
+        gbp: { symbol: '£', monthly: '£3.99', annual: '£31.99', annualMo: '£2.66/mo', lifetime: '£64.99', family: '£109.99', annualSavings: 'Save £15.89/yr (33% OFF)', savingsPct: '33%' },
+        aud: { symbol: 'A$', monthly: 'A$7.99', annual: 'A$59.99', annualMo: 'A$4.99/mo', lifetime: 'A$119.99', family: 'A$199.99', annualSavings: 'Save A$35.89/yr (37% OFF)', savingsPct: '37%' },
+        cad: { symbol: 'CA$', monthly: 'CA$6.99', annual: 'CA$54.99', annualMo: 'CA$4.58/mo', lifetime: 'CA$109.99', family: 'CA$169.99', annualSavings: 'Save CA$28.89/yr (34% OFF)', savingsPct: '34%' },
+        jpy: { symbol: '¥', monthly: '¥750', annual: '¥5,980', annualMo: '¥498/mo', lifetime: '¥11,980', family: '¥19,980', annualSavings: 'Save ¥3,020/yr (34% OFF)', savingsPct: '34%' },
+        inr: { symbol: '₹', monthly: '₹399', annual: '₹3,299', annualMo: '₹274/mo', lifetime: '₹6,499', family: '₹10,999', annualSavings: 'Save ₹1,489/yr (31% OFF)', savingsPct: '31%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 699', annual: 'Rs 5,499', annualMo: 'Rs 458/mo', lifetime: 'Rs 10,999', family: 'Rs 17,999', annualSavings: 'Save Rs 2,889/yr (34% OFF)', savingsPct: '34%' }
+      },
+      remote: {
+        usd: { symbol: '$', monthly: '$2.99', annual: '$14.99', annualMo: '$1.25/mo', lifetime: '$34.99', family: '$59.99', proplus_monthly: '$4.99', proplus_annual: '$29.99', proplusAnnualMo: '$2.50/mo', annualSavings: 'Save $20.89/yr (58% OFF)', savingsPct: '58%' },
+        eur: { symbol: '€', monthly: '€2.69', annual: '€13.99', annualMo: '€1.17/mo', lifetime: '€32.99', family: '€54.99', proplus_monthly: '€4.59', proplus_annual: '€27.99', proplusAnnualMo: '€2.33/mo', annualSavings: 'Save €18.29/yr (57% OFF)', savingsPct: '57%' },
+        gbp: { symbol: '£', monthly: '£2.39', annual: '£11.99', annualMo: '£1.00/mo', lifetime: '£27.99', family: '£47.99', proplus_monthly: '£3.99', proplus_annual: '£23.99', proplusAnnualMo: '£2.00/mo', annualSavings: 'Save £16.69/yr (58% OFF)', savingsPct: '58%' },
+        aud: { symbol: 'A$', monthly: 'A$4.49', annual: 'A$22.99', annualMo: 'A$1.92/mo', lifetime: 'A$52.99', family: 'A$89.99', proplus_monthly: 'A$7.49', proplus_annual: 'A$44.99', proplusAnnualMo: 'A$3.75/mo', annualSavings: 'Save A$30.89/yr (57% OFF)', savingsPct: '57%' },
+        cad: { symbol: 'CA$', monthly: 'CA$3.99', annual: 'CA$19.99', annualMo: 'CA$1.67/mo', lifetime: 'CA$47.99', family: 'CA$79.99', proplus_monthly: 'CA$6.79', proplus_annual: 'CA$40.99', proplusAnnualMo: 'CA$3.42/mo', annualSavings: 'Save CA$27.89/yr (58% OFF)', savingsPct: '58%' },
+        jpy: { symbol: '¥', monthly: '¥450', annual: '¥2,200', annualMo: '¥183/mo', lifetime: '¥5,200', family: '¥8,980', proplus_monthly: '¥750', proplus_annual: '¥4,490', proplusAnnualMo: '¥374/mo', annualSavings: 'Save ¥3,200/yr (59% OFF)', savingsPct: '59%' },
+        inr: { symbol: '₹', monthly: '₹249', annual: '₹1,299', annualMo: '₹108/mo', lifetime: '₹2,999', family: '₹4,999', proplus_monthly: '₹419', proplus_annual: '₹2,479', proplusAnnualMo: '₹207/mo', annualSavings: 'Save ₹1,689/yr (57% OFF)', savingsPct: '57%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 399', annual: 'Rs 1,999', annualMo: 'Rs 167/mo', lifetime: 'Rs 4,799', family: 'Rs 7,999', proplus_monthly: 'Rs 699', proplus_annual: 'Rs 4,125', proplusAnnualMo: 'Rs 344/mo', annualSavings: 'Save Rs 2,789/yr (58% OFF)', savingsPct: '58%' }
+      }
+    };
+
+    const PRODUCT_DISPLAY_NAMES = {
+      player: 'RAVN Player Pro (8K HDR)',
+      dm: 'RAVN Download Manager Turbo',
+      remote: 'RAVN Remote Play (4K HDR)',
+      kine: 'RAVN Kine AI Studio (In Production)',
+      editor: 'RAVN Video Editor FX (In Production)',
+      suite: 'All RAVN Products (VIP Pass)'
+    };
+
+    const PLAN_DISPLAY_NAMES = {
+      monthly: 'Pro Monthly',
+      annual: 'Pro Annual',
+      lifetime: 'Pro Lifetime',
+      family: 'Studio Team Fleet',
+      proplus_monthly: 'Pro+ 5G Relay Monthly',
+      proplus_annual: 'Pro+ 5G Relay Yearly'
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const currParam = (params.get('currency') || '').toLowerCase();
+      if (currParam && ['usd', 'eur', 'gbp', 'aud', 'cad', 'jpy', 'inr', 'npr'].includes(currParam)) {
+        selectedCurrency = currParam;
+        const currSel = document.getElementById('currencySelect');
+        if (currSel) currSel.value = currParam;
+      }
+
+      const prodParam = params.get('product');
+      if (prodParam && ['player', 'dm', 'remote', 'kine', 'editor'].includes(prodParam)) {
+        selectProduct(prodParam);
+      } else {
+        selectProduct('player');
+      }
+
+      const planParam = params.get('plan');
+      if (planParam && ['monthly', 'annual', 'lifetime', 'family', 'proplus_monthly', 'proplus_annual'].includes(planParam)) {
+        selectPlan(planParam);
+      }
+
+      const tabParam = params.get('tab');
+      if (tabParam && ['buy', 'activate', 'manage'].includes(tabParam)) {
+        switchHubTab(tabParam);
+      } else if (window.location.hash === '#lookup' || window.location.hash === '#manage') {
+        switchHubTab('manage');
+      }
+
+      const keyParam = params.get('key');
+      if (keyParam) {
+        document.getElementById('actKeyInput').value = keyParam;
+        document.getElementById('lookupKeyInput').value = keyParam;
+        if (tabParam === 'manage') submitLicenseLookup();
+      }
+
+      autoDetectHardwareId();
+    });
+
+    function switchHubTab(tab) {
+      ['buy', 'activate', 'manage'].forEach(t => {
+        const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+        const cnt = document.getElementById('tabContent' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (btn && cnt) {
+          const active = t === tab;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+          cnt.style.display = active ? 'block' : 'none';
+        }
+      });
+    }
+
+    function selectProduct(prod) {
+      selectedProduct = prod;
+      if (selectedProduct === 'player' && selectedPlan === 'lifetime') {
+        selectedPlan = 'annual';
+      }
+      if (selectedProduct !== 'remote' && (selectedPlan === 'proplus_monthly' || selectedPlan === 'proplus_annual')) {
+        selectedPlan = 'annual';
+      }
+
+      document.querySelectorAll('.product-chip').forEach(c => c.classList.remove('active'));
+      const chip = document.getElementById('prodChip_' + prod);
+      if (chip) chip.classList.add('active');
+
+      const laterBanner = document.getElementById('laterBanner');
+      const plansContainer = document.getElementById('plansSectionContainer');
+      const checkoutBtns = document.getElementById('checkoutButtonsRow');
+      const waitlistBtns = document.getElementById('waitlistButtonsRow');
+      const proplusSec = document.getElementById('proplusSection');
+
+      if (prod === 'kine' || prod === 'editor') {
+        laterBanner.style.display = 'block';
+        plansContainer.style.display = 'none';
+        checkoutBtns.style.display = 'none';
+        waitlistBtns.style.display = 'flex';
+        if (proplusSec) proplusSec.style.display = 'none';
+
+        if (prod === 'kine') {
+          document.getElementById('laterBannerTitle').textContent = 'RAVN Kine AI Studio — Still in Production';
+          document.getElementById('laterBannerDesc').textContent =
+            'Multi-model neural video synthesis (Apple MLX & Cloud Cinema) is in active production. Register below for early access — live licenses are available now for Player Pro, DM Turbo, and RAVN Remote Play.';
+        } else {
+          document.getElementById('laterBannerTitle').textContent = 'RAVN Video Editor FX — Still in Production';
+          document.getElementById('laterBannerDesc').textContent =
+            'DaVinci 3-way color wheels, Fairlight audio mastering, and multi-cam Metal timelines are in active production. Register below for early access — live licenses are available now for Player Pro, DM Turbo, and RAVN Remote Play.';
+        }
+      } else {
+        laterBanner.style.display = 'none';
+        plansContainer.style.display = 'block';
+        checkoutBtns.style.display = 'flex';
+        waitlistBtns.style.display = 'none';
+        if (proplusSec) proplusSec.style.display = prod === 'remote' ? 'block' : 'none';
+
+        document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+        const activeCard = document.getElementById('planCard_' + selectedPlan);
+        if (activeCard) activeCard.classList.add('active');
+
+        updateProductPlanFeatures(prod);
+        renderCurrentPricing();
+      }
+    }
+
+    const FREE_HUB_BREAKDOWN = {
+      player: {
+        badge: 'FREE FOREVER • $0 • NO ADS',
+        title: 'What’s Included Free ($0) in RAVN Player — vs. Cinema Pro',
+        subtitle: 'Unlimited native Apple VideoToolbox playback stays free forever with zero ads or watermarks.',
+        upgradeHeading: 'UNLOCKED BY RAVN PLAYER PRO',
+        included: [
+          'Unlimited local H.264 / HEVC / MKV / MP4 / MOV playback via Apple VideoToolbox',
+          '6 Free picture presets (Natural, Vivid Cinema, OLED Pure Black, Warm Golden, Retro Noir, Anime)',
+          '1 SMB / NFS / WebDAV network media server & Local LAN Watch Party',
+          'Local .SRT / .ASS / .VTT subtitles, A-B Loop, AirPlay 2, PiP & 3 OLED starter themes',
+          'Flat Audio EQ (100% volume), Cinema Guest profile, frame screenshots & 1 device slot'
+        ],
+        upgrades: [
+          'MetalFX 4K / 8K AI Super-Resolution & 8K 120fps ProRes 4444 XQ / AV1 pipeline',
+          'Dolby Vision® dynamic tonemapping, Apple Log → Rec.709, .cube 3D LUTs & Ambilight',
+          '10-Band Mastering EQ, AI Dialogue Boost, Night Mode DRC & up to 200% volume gain',
+          'Unlimited NAS shares, AI Whisper Auto-Subtitles, 24p/120Hz Display Match & Trakt/Simkl',
+          'Virtual 3D IMAX theaters (VisionOS / PSVR2), Global Cloud Watch Party & all 20 OLED themes'
+        ],
+        platformNote: 'Download Free App (All 4 Apple Platforms):',
+        downloads: [
+          { label: 'macOS', href: '/downloads/macos/Ravn%20VP/Ravn-VP-Universal.dmg', external: false },
+          { label: 'iOS App Store', href: '/download/player/ios', external: true },
+          { label: 'visionOS', href: '/download/player/visionos', external: true },
+          { label: 'Apple TV', href: '/download/player/tvos', external: true }
+        ]
+      },
+      dm: {
+        badge: 'FREE EDITION • $0 FOREVER',
+        title: 'What’s Included Free ($0) in RAVN Download Manager — vs. DM Turbo Pro',
+        subtitle: 'Core multi-segment downloads stay free forever on $0 Free Edition (ad-supported on macOS).',
+        upgradeHeading: 'UNLOCKED BY DM TURBO PRO & LIFETIME',
+        included: [
+          '4 parallel byte-range download segments per file & 2 concurrent active downloads',
+          '5 MB/s Free Edition speed cap with full pause/resume, HTTP/FTP/Torrent & SHA-256 checksums',
+          '720p stream grabber, 1 automated RSS watch feed & Live Network Insights diagnostics',
+          'Chrome, Firefox, Edge, Brave & Safari local extensions + Floating Speed HUD',
+          '3 Free starter themes (Neon Oasis, Steel Minimal, Midnight Void) & 2 soundscapes'
+        ],
+        upgrades: [
+          '100% Ad-Free experience with 0-second startup (removes sponsor popups & 10s prep delay)',
+          '48 parallel Turbo streams, uncapped Gigabit speed & 32 (Pro) / 48 (Lifetime) concurrent tasks',
+          'Multi-NIC Channel Bonding (combine Fiber Ethernet + Wi-Fi 7 + 5G Hotspot simultaneously)',
+          '4K UHD (2160p) Live HLS/M3U8 Stream Grabber Pro, Media Studio & on-device Whisper AI',
+          'AirLink encrypted LAN peer transfer, Spatial VR 3D Converter, 100–500 RSS & all 23 themes'
+        ],
+        platformNote: 'Download Free App (macOS & iOS Only):',
+        downloads: [
+          { label: 'Download for macOS', href: '/downloads/macos/Ravn%20DM/Ravn-Universal.dmg', external: false },
+          { label: 'iOS App Store', href: '/download/dm/ios', external: true }
+        ]
+      },
+      remote: {
+        badge: 'FREE FOREVER • $0 • ZERO ADS',
+        title: 'What’s Included Free ($0) in RAVN Remote Play — vs. Pro & Pro+ 5G Relay',
+        subtitle: 'Full 1080p SDR 60fps local streaming and 20 skins remain unlocked forever across all 5 Apple platforms.',
+        upgradeHeading: 'UNLOCKED BY RAVN PRO & PRO+ 5G RELAY',
+        included: [
+          '720p & 1080p SDR @ 60fps zero-copy local streaming for PS5, PS4, Xbox, Moonlight PC & Cloud',
+          'Universal across iPhone, iPad, Mac, Apple TV & Apple Vision Pro with Wake-on-LAN',
+          'Full physical DualSense, DualShock 4, Xbox, MFi & Keyboard/Mouse controller support',
+          'DualSense Classic touch layout (1 of 18) & Player 1 wireless controller mode free forever',
+          '20 Free controller skins forever: all 14 Hardware editions + 6 animated showcase FX skins'
+        ],
+        upgrades: [
+          '1440p & 4K UHD HDR10 streaming + MetalFX Super-Resolution & OLED / CRT / Night-Vision shaders',
+          'All 143 animated controller skins & all 18 Pro layouts (4-Finger Claw, Edge, Sniper FPS) + Macros',
+          'Players 1–4 Wireless Couch Co-Op Hub + Pro Audio EQ (FPS Footsteps) & Voice Mic Noise Gate',
+          'Go Live RTMP Broadcast (Twitch/YouTube), 60s Instant Replay, External Display & iCloud Sync',
+          'Pro+ 5G Global Relay: 1-tap CGNAT & hotel Wi-Fi bypass across IAD, PDX, FRA, SYD & NRT nodes'
+        ],
+        platformNote: 'Download Free App (All 4 Apple Platforms):',
+        downloads: [
+          { label: 'macOS', href: '/downloads/macos/Ravn%20RP/Ravn-RP-Universal.dmg', external: false },
+          { label: 'iOS App Store', href: '/download/remote/ios', external: true },
+          { label: 'visionOS', href: '/download/remote/visionos', external: true },
+          { label: 'Apple TV', href: '/download/remote/tvos', external: true }
+        ]
+      }
+    };
+
+    function renderFreeHubCard(prod) {
+      const spec = FREE_HUB_BREAKDOWN[prod] || FREE_HUB_BREAKDOWN.player;
+      const badge = document.getElementById('freeHubBadge');
+      const title = document.getElementById('freeHubTitle');
+      const sub = document.getElementById('freeHubSubtitle');
+      const upgHead = document.getElementById('freeHubUpgradeHeading');
+      const incUl = document.getElementById('freeHubIncludedList');
+      const upgUl = document.getElementById('freeHubUpgradeList');
+      const dlRow = document.getElementById('freeHubDownloadRow');
+      if (badge) badge.textContent = spec.badge;
+      if (title) title.textContent = spec.title;
+      if (sub) sub.textContent = spec.subtitle;
+      if (upgHead) upgHead.textContent = spec.upgradeHeading;
+      if (incUl) {
+        incUl.innerHTML = spec.included.map(item =>
+          `<li><span class="check-icon">✓</span><span>${escapeHtml(item)}</span></li>`
+        ).join('');
+      }
+      if (upgUl) {
+        upgUl.innerHTML = spec.upgrades.map(item =>
+          `<li><span class="check-icon" style="color: #7cc0ff;">✦</span><span>${escapeHtml(item)}</span></li>`
+        ).join('');
+      }
+      if (dlRow && Array.isArray(spec.downloads)) {
+        dlRow.innerHTML = `<span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary); margin-right: 4px;">${escapeHtml(spec.platformNote || 'Download:')}</span>`
+          + spec.downloads.map(d => {
+            const iconSrc = d.href.includes('/macos') ? '/assets/icons/platforms/macos.png' : d.href.includes('/ios') ? '/assets/icons/platforms/ios.png' : d.href.includes('/visionos') ? '/assets/icons/platforms/visionos.png' : d.href.includes('/tvos') ? '/assets/icons/platforms/tvos.png' : '';
+            const ico = iconSrc ? `<img src="${iconSrc}" alt="" class="platform-icon-sm">` : '';
+            return `<a href="${escapeHtml(d.href)}"${d.external ? ' target="_blank" rel="noopener"' : ''} class="platform-dl-mini">${ico}${escapeHtml(d.label)}</a>`;
+          }).join('');
+      }
+    }
+
+    function updateProductPlanFeatures(prod) {
+      renderFreeHubCard(prod);
+      const step2Desc = document.getElementById('step2Desc');
+      const featMon = document.getElementById('features_monthly');
+      const featAnn = document.getElementById('features_annual');
+      const featLife = document.getElementById('features_lifetime');
+      const featFam = document.getElementById('features_family');
+      const lifeTag = document.getElementById('dispLifetimePlanTag');
+      const lifeSub = document.getElementById('sub_lifetime');
+      const lifeTitle = document.getElementById('title_lifetime');
+      const lifeAction = document.getElementById('dispLifetimeActionArea');
+      const famSub = document.getElementById('sub_family');
+
+      if (prod === 'player') {
+        step2Desc.textContent = 'Pricing tailored for RAVN Player Pro (8K HDR & Spatial VR Cinema).';
+        if (famSub) famSub.textContent = 'Production studio cinema fleet';
+        if (lifeTag) {
+          lifeTag.style.display = 'inline-flex';
+          lifeTag.style.background = 'rgba(255, 69, 58, 0.14)';
+          lifeTag.style.border = '1px solid rgba(255, 69, 58, 0.38)';
+          lifeTag.style.color = '#ff8078';
+          lifeTag.textContent = 'NOT OFFERED FOR PLAYER PRO';
+        }
+        if (lifeTitle) lifeTitle.textContent = 'Ultra Lifetime VIP';
+        if (lifeSub) lifeSub.textContent = 'Annual & Monthly Plans Available';
+        if (lifeAction) {
+          lifeAction.innerHTML = `
+            <div style="background: rgba(255, 69, 58, 0.08); border: 1px solid rgba(255, 69, 58, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #ff9a94; line-height: 1.45;">
+              <strong>Lifetime not offered for Player Pro</strong><br>
+              Please choose <strong>Pro Annual</strong> (includes 7-day free trial and saves 44%).
+            </div>`;
+        }
+        featMon.innerHTML = `
+          <li><span class="check-icon">✓</span> 1 Mac Seat Included</li>
+          <li><span class="check-icon">✓</span> 8K 120FPS Metal Zero-Copy Playback</li>
+          <li><span class="check-icon">✓</span> Rec.2020 HDR10+ &amp; Dolby Atmos 7.1</li>
+          <li><span class="check-icon">✓</span> VisionOS &amp; PSVR2 3D SBS Cinema</li>`;
+        featAnn.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial Included</strong></li>
+          <li><span class="check-icon">✓</span> 1 Mac Seat (Transferable anytime)</li>
+          <li><span class="check-icon">✓</span> Full 8K HDR &amp; Spatial Audio Mastering EQ</li>
+          <li><span class="check-icon">✓</span> Ed25519 Offline Verification</li>`;
+        featLife.innerHTML = `
+          <li><span class="check-icon" style="color: #ff453a;">—</span> Lifetime tier not available for Player Pro</li>
+          <li><span class="check-icon">✓</span> Annual plan includes 7-day free trial</li>
+          <li><span class="check-icon">✓</span> Transferable Mac seat included</li>`;
+        featFam.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>5 Mac Seats Cinema Fleet License</strong></li>
+          <li><span class="check-icon">✓</span> Centralized Seat Management Portal</li>
+          <li><span class="check-icon">✓</span> Priority Enterprise SLA Support</li>`;
+      } else if (prod === 'dm') {
+        step2Desc.textContent = 'Pricing tailored for RAVN Download Manager Turbo (48-Stream Gigabit Accelerator).';
+        if (famSub) famSub.textContent = 'Multi-Mac studio & team fleet';
+        if (lifeTag) {
+          lifeTag.style.display = 'inline-flex';
+          lifeTag.style.background = 'rgba(48, 209, 88, 0.16)';
+          lifeTag.style.border = '1px solid rgba(48, 209, 88, 0.4)';
+          lifeTag.style.color = '#30d158';
+          lifeTag.textContent = 'PAY ONCE • OWN FOREVER';
+        }
+        if (lifeTitle) lifeTitle.textContent = 'DM Turbo Lifetime';
+        if (lifeSub) lifeSub.textContent = '2 Mac Seats Forever • Free Major Upgrades';
+        if (lifeAction) lifeAction.innerHTML = '';
+        featMon.innerHTML = `
+          <li><span class="check-icon">✓</span> 1 Mac Seat Included</li>
+          <li><span class="check-icon">✓</span> 48 Parallel Streams &amp; Channel Bonding</li>
+          <li><span class="check-icon">✓</span> Chrome, Firefox, Edge, Brave &amp; Safari</li>
+          <li><span class="check-icon">✓</span> AirLink LAN Peer Transfer</li>`;
+        featAnn.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial • Save 33%</strong></li>
+          <li><span class="check-icon">✓</span> 1 Mac Seat (Transferable anytime)</li>
+          <li><span class="check-icon">✓</span> Whisper AI On-Device Subtitling</li>
+          <li><span class="check-icon">✓</span> Stream Grabber Pro &amp; Media Queue</li>`;
+        featLife.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>2 Mac Seats Included Forever</strong></li>
+          <li><span class="check-icon">✓</span> All 48-Stream Turbo &amp; Bonding Engines</li>
+          <li><span class="check-icon">✓</span> Air-Gapped <code>.ravnlicense</code> Keyfile</li>
+          <li><span class="check-icon">✓</span> Lifetime Free Major Updates</li>`;
+        featFam.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>5 Mac Seats Studio Team Fleet</strong></li>
+          <li><span class="check-icon">✓</span> Centralized Seat Unlink &amp; Transfer</li>
+          <li><span class="check-icon">✓</span> Priority Commercial SLA Support</li>`;
+      } else if (prod === 'remote') {
+        step2Desc.textContent = 'Pricing synchronized with App Store StoreKit 2 — includes Ravn Pro & Pro+ 5G Global Relay.';
+        if (famSub) famSub.textContent = '5 Apple Devices Family & Studio Fleet';
+        if (lifeTag) {
+          lifeTag.style.display = 'inline-flex';
+          lifeTag.style.background = 'rgba(191, 90, 242, 0.16)';
+          lifeTag.style.border = '1px solid rgba(191, 90, 242, 0.42)';
+          lifeTag.style.color = '#d896ff';
+          lifeTag.textContent = 'UNIVERSAL ONE-TIME PURCHASE';
+        }
+        if (lifeTitle) lifeTitle.textContent = 'Ravn Pro Lifetime';
+        if (lifeSub) lifeSub.textContent = 'Own forever across iPhone, iPad, Mac, Apple TV & Vision Pro';
+        if (lifeAction) lifeAction.innerHTML = '';
+        featMon.innerHTML = `
+          <li><span class="check-icon">✓</span> Universal (iPhone, iPad, Mac, Apple TV &amp; Vision Pro)</li>
+          <li><span class="check-icon">✓</span> 1440p / 4K UHD HDR10 &amp; MetalFX Super-Resolution</li>
+          <li><span class="check-icon">✓</span> All 143 Animated Controller Skins &amp; 18 Pro Layouts</li>
+          <li><span class="check-icon">✓</span> Players 1–4 Co-Op, Pro Audio EQ &amp; Mic Gate</li>`;
+        featAnn.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial • Save 58%</strong></li>
+          <li><span class="check-icon">✓</span> PS5, PS4, Xbox Series X|S, Moonlight PC &amp; Cloud Hub</li>
+          <li><span class="check-icon">✓</span> Go Live RTMP Broadcast &amp; 60s Instant Replay</li>
+          <li><span class="check-icon">✓</span> iCloud Sync, External Display &amp; Custom Macros</li>`;
+        featLife.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>Pay Once — Own Forever Across All Apple Devices</strong></li>
+          <li><span class="check-icon">✓</span> All 143 Animated Skins &amp; 18 Pro Layouts Forever</li>
+          <li><span class="check-icon">✓</span> 4K HDR MetalFX Upscaler &amp; DualSense Haptics</li>
+          <li><span class="check-icon">✓</span> Ed25519 Offline License &amp; 2 Hardware Seats</li>`;
+        featFam.innerHTML = `
+          <li><span class="check-icon">✓</span> <strong>5 Apple Devices Fleet Pass + 5G Relay Included</strong></li>
+          <li><span class="check-icon">✓</span> Centralized Seat Management &amp; Instant Transfer</li>
+          <li><span class="check-icon">✓</span> All 143 Skins, Go Live RTMP &amp; Priority Support</li>`;
+      }
+    }
+
+    function handleLifetimeCardClick() {
+      if (selectedProduct === 'player') {
+        const fb = document.getElementById('checkoutFeedback');
+        if (fb) {
+          fb.style.display = 'block';
+          fb.style.background = 'rgba(255, 69, 58, 0.14)';
+          fb.style.border = '1px solid rgba(255, 69, 58, 0.38)';
+          fb.style.color = '#ff8078';
+          fb.textContent = 'Lifetime licenses are not available for RAVN Player Pro. Switched to Pro Annual (Save 44% with 7-Day Free Trial).';
+          setTimeout(() => { fb.style.display = 'none'; }, 6000);
+        }
+        selectPlan('annual');
+        return;
+      }
+      selectPlan('lifetime');
+    }
+
+    function selectPlan(plan) {
+      if (selectedProduct === 'player' && plan === 'lifetime') {
+        handleLifetimeCardClick();
+        return;
+      }
+      if ((plan === 'proplus_monthly' || plan === 'proplus_annual') && selectedProduct !== 'remote') {
+        selectProduct('remote');
+      }
+      selectedPlan = plan;
+      document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+      const card = document.getElementById('planCard_' + plan);
+      if (card) card.classList.add('active');
+      renderCurrentPricing();
+    }
+
+    function changeCurrency(curr) {
+      selectedCurrency = curr;
+      const sel = document.getElementById('currencySelect');
+      if (sel) sel.value = curr;
+      renderCurrentPricing();
+    }
+
+    function renderCurrentPricing() {
+      const prodCatalog = PRODUCT_PRICING_CATALOG[selectedProduct] || PRODUCT_PRICING_CATALOG.player;
+      const c = prodCatalog[selectedCurrency] || prodCatalog.usd;
+
+      document.getElementById('dispPrice_monthly').textContent = c.monthly;
+      document.getElementById('dispPrice_annual').textContent = c.annual;
+      document.getElementById('dispPrice_annualMo').textContent = c.annualMo;
+      document.getElementById('dispPrice_family').textContent = c.family;
+
+      if (selectedProduct === 'remote') {
+        const ppM = document.getElementById('dispPrice_proplus_monthly');
+        const ppA = document.getElementById('dispPrice_proplus_annual');
+        const ppAMo = document.getElementById('dispPrice_proplus_annualMo');
+        if (ppM) ppM.textContent = c.proplus_monthly || '$4.99';
+        if (ppA) ppA.textContent = c.proplus_annual || '$29.99';
+        if (ppAMo) ppAMo.textContent = c.proplusAnnualMo || '$2.50/mo';
+      }
+
+      const tagAnn = document.getElementById('dispAnnualPlanTag');
+      const subAnn = document.getElementById('dispAnnualSub');
+      const badgeAnn = document.getElementById('dispAnnualSavingsBadge');
+      if (tagAnn) tagAnn.textContent = `BEST VALUE • 7-DAY FREE TRIAL • SAVE ${c.savingsPct || '44%'}`;
+      if (subAnn) subAnn.textContent = `${c.annualSavings || 'Save 44%'} with instant 7-day trial`;
+      if (badgeAnn) badgeAnn.innerHTML = `<strong>${c.annualSavings}</strong> vs Monthly`;
+
+      const elPriceLife = document.getElementById('dispPrice_lifetime');
+      const elPeriodLife = document.getElementById('dispPeriod_lifetime');
+      if (selectedProduct === 'player') {
+        if (elPriceLife) elPriceLife.innerHTML = '<span style="font-size: 16px; color: #a1a1a6;">Not Offered</span>';
+        if (elPeriodLife) elPeriodLife.textContent = 'Annual & Monthly Only';
+      } else {
+        if (elPriceLife) elPriceLife.textContent = c.lifetime;
+        if (elPeriodLife) elPeriodLife.textContent = 'one-time';
+      }
+
+      let activePrice = c.annual;
+      let activePeriod = '/ year';
+      let activeSeats = '1 Device Seat · 7-Day Instant Free Trial Included';
+      let activeSavingsNote = ` · <span style="color: #30d158; font-weight: 700;">${c.annualSavings}</span>`;
+
+      if (selectedPlan === 'monthly') {
+        activePrice = c.monthly;
+        activePeriod = '/ month';
+        activeSeats = '1 Device Seat · Cancel or transfer anytime';
+        activeSavingsNote = ` · <span style="color: #a1a1a6;">Switch to Annual to save ${c.savingsPct || '44%'}</span>`;
+      } else if (selectedPlan === 'lifetime') {
+        activePrice = c.lifetime || '$34.99';
+        activePeriod = 'One-Time';
+        activeSeats = selectedProduct === 'remote'
+          ? 'Universal Apple Devices (2 Seats) · Lifetime Ownership'
+          : '2 Mac Seats Forever · Lifetime Major Upgrades';
+        activeSavingsNote = ' · <span style="color: #64b5ff; font-weight: 700;">Pay Once, Own Forever</span>';
+      } else if (selectedPlan === 'family') {
+        activePrice = c.family;
+        activePeriod = '/ year';
+        activeSeats = selectedProduct === 'remote'
+          ? '5 Apple Devices Fleet · Includes 5G Global Relay'
+          : '5 Mac Seats Fleet License · Studio Production';
+        activeSavingsNote = ' · <span style="color: #d896ff; font-weight: 700;">5-Seat Fleet Pass</span>';
+      } else if (selectedPlan === 'proplus_monthly') {
+        activePrice = c.proplus_monthly || '$4.99';
+        activePeriod = '/ month';
+        activeSeats = '1 Device · Full Ravn Pro + Zero-Config 5G Global Relay';
+        activeSavingsNote = ' · <span style="color: #7ee2ff; font-weight: 700;">CGNAT Bypass Relay</span>';
+      } else if (selectedPlan === 'proplus_annual') {
+        activePrice = c.proplus_annual || '$29.99';
+        activePeriod = '/ year';
+        activeSeats = '2 Devices · 7-Day Free Trial · Full Pro + 5G Global Relay';
+        activeSavingsNote = ' · <span style="color: #30d158; font-weight: 700;">Save 50% + 5G Relay</span>';
+      }
+
+      const sumProd = document.getElementById('summaryProductName');
+      const sumPlan = document.getElementById('summaryPlanName');
+      const sumSeats = document.getElementById('summarySeatInfo');
+      const btnStripe = document.getElementById('btnStripeCheckout');
+
+      if (sumProd) sumProd.textContent = PRODUCT_DISPLAY_NAMES[selectedProduct] || 'RAVN Player Pro';
+      if (sumPlan) sumPlan.innerHTML = `${PLAN_DISPLAY_NAMES[selectedPlan] || 'Pro Annual'} — <span style="color: #30d158;">${activePrice}</span> (${activePeriod})${activeSavingsNote}`;
+      if (sumSeats) sumSeats.textContent = activeSeats;
+      if (btnStripe) btnStripe.innerHTML = `<span>Pay ${activePrice} (${activePeriod}) via Stripe ➔</span>`;
+
+      const btnTrial = document.getElementById('btnTrialInstant');
+      if (btnTrial) {
+        btnTrial.style.display = ['annual', 'monthly', 'proplus_annual', 'proplus_monthly'].includes(selectedPlan) ? 'inline-flex' : 'none';
+      }
+    }
+
+    function autoDetectHardwareId() {
+      let hid = localStorage.getItem('ravn_machine_uuid');
+      if (!hid) {
+        const nav = window.navigator;
+        const seed = [nav.userAgent, nav.language, screen.colorDepth, screen.width + 'x' + screen.height].join(';');
+        let hash = 0;
+        for (let i = 0; i < seed.length; i++) {
+          hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+          hash |= 0;
+        }
+        const hex = Math.abs(hash).toString(16).padStart(8, '0');
+        const rand = Math.random().toString(16).substring(2, 10);
+        hid = `RAVN-MAC-${hex.toUpperCase()}-${rand.toUpperCase()}`;
+        localStorage.setItem('ravn_machine_uuid', hid);
+      }
+      const inp = document.getElementById('actMachineIdInput');
+      if (inp) inp.value = hid;
+
+      const nameInp = document.getElementById('actDeviceNameInput');
+      if (nameInp && !nameInp.value) {
+        const platform = (navigator.userAgent.includes('Mac')) ? 'Apple-MacBook' : 'Apple-Device';
+        nameInp.value = `${platform}-${hid.substring(9, 13)}`;
+      }
+    }
+
+    async function proceedToStripeCheckout() {
+      const email = document.getElementById('buyerEmailInput').value.trim();
+      const fb = document.getElementById('checkoutFeedback');
+      const btn = document.getElementById('btnStripeCheckout');
+
+      if (!email || !email.includes('@')) {
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(255, 69, 58, 0.14)';
+        fb.style.border = '1px solid rgba(255, 69, 58, 0.38)';
+        fb.style.color = '#ff8078';
+        fb.textContent = 'Please enter a valid billing email address for license key delivery.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Contacting Stripe Gateway...</span>';
+      fb.style.display = 'block';
+      fb.style.background = 'rgba(41, 151, 255, 0.12)';
+      fb.style.border = '1px solid rgba(41, 151, 255, 0.35)';
+      fb.style.color = '#64b5ff';
+      fb.textContent = `Initializing secure Stripe Checkout session for ${PRODUCT_DISPLAY_NAMES[selectedProduct] || selectedProduct}...`;
+
+      try {
+        const res = await fetch('/api/v1/checkout/create-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            planTier: selectedPlan,
+            productType: selectedProduct,
+            currency: selectedCurrency,
+            email: email,
+            successUrl: window.location.origin + '/success?session_id={CHECKOUT_SESSION_ID}',
+            cancelUrl: window.location.origin + '/license?tab=buy&product=' + encodeURIComponent(selectedProduct)
+          })
+        });
+
+        const data = await res.json();
+        if (data.success && data.checkoutUrl) {
+          fb.textContent = 'Redirecting to secure Stripe Checkout...';
+          window.location.href = data.checkoutUrl;
+        } else {
+          throw new Error(data.error || 'Failed to create Stripe checkout session.');
+        }
+      } catch (err) {
+        fb.style.background = 'rgba(255, 69, 58, 0.14)';
+        fb.style.border = '1px solid rgba(255, 69, 58, 0.38)';
+        fb.style.color = '#ff8078';
+        fb.textContent = err.message || 'Error communicating with Stripe server.';
+        btn.disabled = false;
+        renderCurrentPricing();
+      }
+    }
+
+    async function startInstantTrialNoCard() {
+      const email = document.getElementById('buyerEmailInput').value.trim();
+      const fb = document.getElementById('checkoutFeedback');
+      const btn = document.getElementById('btnTrialInstant');
+
+      if (!email || !email.includes('@')) {
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(255, 69, 58, 0.14)';
+        fb.style.border = '1px solid rgba(255, 69, 58, 0.38)';
+        fb.style.color = '#ff8078';
+        fb.textContent = 'Please enter your email address to receive your 7-Day Free Trial key.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Minting Cryptographic Key...</span>';
+
+      try {
+        const res = await fetch('/api/v1/license/start-trial', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            productType: selectedProduct,
+            deviceId: localStorage.getItem('ravn_machine_uuid') || undefined
+          })
+        });
+
+        const data = await res.json();
+        if (data.success && data.licenseKey) {
+          const trialUniversal = (data.deepLinks && data.deepLinks.primaryUniversalUrl)
+            || `/open/${encodeURIComponent(selectedProduct)}/activate?key=${encodeURIComponent(data.licenseKey)}&email=${encodeURIComponent(email)}`;
+          const trialCustom = (data.deepLinks && data.deepLinks.primaryCustomUrl)
+            || `${selectedProduct === 'remote' ? 'ravnremote' : selectedProduct === 'dm' ? 'ravn' : 'ravn-player'}://activate?key=${encodeURIComponent(data.licenseKey)}&email=${encodeURIComponent(email)}&product=${encodeURIComponent(selectedProduct)}`;
+          fb.style.display = 'block';
+          fb.style.background = 'rgba(48, 209, 88, 0.14)';
+          fb.style.border = '1px solid rgba(48, 209, 88, 0.42)';
+          fb.style.color = '#d8ffe1';
+          fb.innerHTML = `
+            <strong>7-Day Trial Key Minted for ${selectedProduct.toUpperCase()}</strong><br>
+            License Key: <code style="font-family: var(--font-mono); color: #64b5ff; font-weight: 700; font-size: 14px;">${data.licenseKey}</code><br>
+            Pre-filled in the Activation tab or launch your app directly via deep link.
+            <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="${escapeHtml(trialCustom)}" class="btn btn-primary" style="padding: 7px 14px; font-size: 12px;">1-Click Activate in App ➔</a>
+              <a href="${escapeHtml(trialUniversal)}" class="btn btn-secondary" style="padding: 7px 14px; font-size: 12px;">Open Universal Link</a>
+              <button type="button" class="btn btn-emerald" onclick="switchHubTab('activate')" style="padding: 7px 14px; font-size: 12px;">Hardware Activation</button>
+            </div>`;
+          document.getElementById('actKeyInput').value = data.licenseKey;
+          document.getElementById('lookupKeyInput').value = data.licenseKey;
+          const actEmailEl = document.getElementById('actEmailInput');
+          if (actEmailEl) actEmailEl.value = email;
+        } else {
+          throw new Error(data.error || 'Trial could not be minted.');
+        }
+      } catch (err) {
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(255, 69, 58, 0.14)';
+        fb.style.border = '1px solid rgba(255, 69, 58, 0.38)';
+        fb.style.color = '#ff8078';
+        fb.textContent = err.message || 'Error requesting trial.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Claim 7-Day Free Trial</span>';
+      }
+    }
+
+    function submitBetaWaitlistInline() {
+      const email = document.getElementById('buyerEmailInput').value.trim();
+      const fb = document.getElementById('checkoutFeedback');
+      if (!email || !email.includes('@')) {
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(255, 69, 58, 0.14)';
+        fb.style.border = '1px solid rgba(255, 69, 58, 0.38)';
+        fb.style.color = '#ff8078';
+        fb.textContent = 'Please enter a valid email address to join the early access beta waitlist.';
+        return;
+      }
+      fb.style.display = 'block';
+      fb.style.background = 'rgba(48, 209, 88, 0.14)';
+      fb.style.border = '1px solid rgba(48, 209, 88, 0.42)';
+      fb.style.color = '#d8ffe1';
+      fb.textContent = `Registered ${email} on the early access waitlist for ${PRODUCT_DISPLAY_NAMES[selectedProduct] || selectedProduct}.`;
+    }
+
+    // Submit Hardware Seat Activation
+    async function submitHardwareActivation() {
+      const key = document.getElementById('actKeyInput').value.trim();
+      const emailEl = document.getElementById('actEmailInput');
+      const email = emailEl ? emailEl.value.trim() : '';
+      const devName = document.getElementById('actDeviceNameInput').value.trim();
+      const devId = document.getElementById('actMachineIdInput').value.trim();
+      const resBox = document.getElementById('activationResultBox');
+      const btn = document.getElementById('btnActivateSeat');
+
+      if (!key || !devId) {
+        resBox.style.display = 'block';
+        resBox.innerHTML = `<div style="padding: 14px 18px; background: rgba(255, 69, 58, 0.14); border: 1px solid rgba(255, 69, 58, 0.38); border-radius: 12px; color: #ff8078; font-size: 13.5px;">Please enter both your License Key and Hardware Machine UUID.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Signing Hardware Authorization...</span>';
+
+      try {
+        const res = await fetch('/api/v1/license/activate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            licenseKey: key,
+            email: email || undefined,
+            deviceId: devId,
+            deviceName: devName || 'Apple-Device',
+            osVersion: navigator.platform || 'macOS',
+            appVersion: '2.5.0'
+          })
+        });
+
+        const data = await res.json();
+        resBox.style.display = 'block';
+
+        if (data.success) {
+          const prodType = data.productType || 'player';
+          const plan = data.plan || 'annual';
+          const token = data.token || '';
+          const includesRelay = Boolean(data.includesRelay);
+          const customerEmail = data.customerEmail || email || '';
+          const emailQ = customerEmail ? `&email=${encodeURIComponent(customerEmail)}` : '';
+
+          const playerProto = (data.protocolUrls && data.protocolUrls.player) || `ravn-player://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=player`;
+          const dmProto = (data.protocolUrls && data.protocolUrls.dmNative) || `ravn://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=dm`;
+          const remoteProto = (data.protocolUrls && data.protocolUrls.remote) || `ravnremote://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=remote`;
+          const suiteProto = (data.protocolUrls && data.protocolUrls.suite) || `ravn://activate?token=${encodeURIComponent(token)}&key=${encodeURIComponent(key)}${emailQ}&product=${prodType}`;
+          const universalHref = data.primaryUniversalLink
+            || `${window.location.origin}${prodType === 'suite' ? '/open/activate?product=suite&' : `/open/${encodeURIComponent(prodType)}/activate?`}key=${encodeURIComponent(key)}${emailQ}&token=${encodeURIComponent(token)}`;
+          const masterProto = data.primaryDeepLink || ((prodType === 'dm') ? dmProto : (prodType === 'remote') ? remoteProto : (prodType === 'player') ? playerProto : suiteProto);
+          const masterBtnText = (prodType === 'dm')
+            ? '1-Click Launch Download Manager Turbo'
+            : (prodType === 'remote')
+            ? '1-Click Launch RAVN Remote Play'
+            : (prodType === 'player')
+            ? '1-Click Launch RAVN Player Pro'
+            : '1-Click Activate All RAVN Apps';
+
+          const prodBadgeText = prodType === 'dm' ? 'DOWNLOAD MANAGER TURBO'
+            : prodType === 'remote' ? 'RAVN REMOTE PLAY'
+            : prodType === 'suite' ? 'ALL RAVN PRODUCTS'
+            : 'RAVN PLAYER PRO';
+
+          const unlockedPlayer = prodType === 'suite' || prodType === 'player';
+          const unlockedDm = prodType === 'suite' || prodType === 'dm';
+          const unlockedRemote = prodType === 'suite' || prodType === 'remote';
+
+          const makeCard = (unlocked, icon, title, desc, launchHref, launchLabel, buyProd, accent) => unlocked ? `
+            <div class="product-status-card active-unlocked">
+              <div>
+                <div class="card-header-row">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <img src="${icon}" style="width:28px;height:28px;border-radius:7px;" alt="">
+                    <span style="font-size:14.5px;font-weight:700;color:#fff;">${title}</span>
+                  </div>
+                  <span class="card-badge badge-active">ACTIVATED</span>
+                </div>
+                <p style="font-size:12px;color:#a1a1a6;line-height:1.45;margin:0 0 12px 0;">${desc}</p>
+              </div>
+              <a href="${launchHref}" class="btn btn-emerald" style="width:100%;padding:8px 12px;font-size:12px;">${launchLabel}</a>
+            </div>` : `
+            <div class="product-status-card locked-standalone">
+              <div>
+                <div class="card-header-row">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <img src="${icon}" style="width:28px;height:28px;border-radius:7px;" alt="">
+                    <span style="font-size:14.5px;font-weight:700;color:#86868b;">${title}</span>
+                  </div>
+                  <span class="card-badge badge-locked">NOT IN TIER</span>
+                </div>
+                <p style="font-size:12px;color:#86868b;line-height:1.45;margin:0 0 12px 0;">${desc}</p>
+              </div>
+              <button type="button" onclick="selectProduct('${buyProd}'); selectPlan('annual'); switchHubTab('buy');" class="btn btn-secondary" style="width:100%;padding:7px 10px;font-size:11.5px;color:${accent};">
+                Get ${title} Standalone ➔
+              </button>
+            </div>`;
+
+          const playerCardHtml = makeCard(unlockedPlayer, '/assets/icons/ravn-player-icon.png', 'RAVN Player Pro',
+            '8K 120FPS Zero-Copy Metal, Rec.2020 HDR10+, VisionOS 3D SBS Cinema & Dolby Atmos 7.1.',
+            playerProto, 'Launch RAVN Player Pro', 'player', '#64b5ff');
+          const dmCardHtml = makeCard(unlockedDm, '/assets/icons/ravn-dm-icon.png', 'Download Manager Turbo',
+            '48 Parallel Turbo Streams, Wi-Fi + 5G Channel Bonding, Whisper AI & Browser Extensions.',
+            dmProto, 'Launch DM Turbo', 'dm', '#30d158');
+          const remoteCardHtml = makeCard(unlockedRemote, '/assets/icons/ravn-remote-play-icon.png', 'RAVN Remote Play',
+            includesRelay
+              ? '4K HDR MetalFX for PS5, Xbox & PC • 143 Skins • 18 Pro Layouts • Zero-Config 5G Global Relay Active.'
+              : '4K HDR MetalFX for PS5, Xbox & PC • All 143 Animated Skins & 18 Pro Layouts.',
+            remoteProto, 'Launch RAVN Remote Play', 'remote', '#d896ff');
+          const labsCardHtml = prodType === 'suite' ? `
+            <div class="product-status-card active-unlocked">
+              <div>
+                <div class="card-header-row">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <img src="/assets/icons/ravn-kine-icon.png" style="width:28px;height:28px;border-radius:7px;" alt="">
+                    <span style="font-size:14.5px;font-weight:700;color:#fff;">Kine AI &amp; Video Editor</span>
+                  </div>
+                  <span class="card-badge badge-vip-day1">DAY-1 ACCESS</span>
+                </div>
+                <p style="font-size:12px;color:#a1a1a6;line-height:1.45;margin:0 0 12px 0;">Currently in production — your pass automatically unlocks Day-1 access upon release.</p>
+              </div>
+              <span style="font-size:11.5px;color:#d896ff;font-weight:600;">Included Automatically on Launch</span>
+            </div>` : `
+            <div class="product-status-card locked-standalone">
+              <div>
+                <div class="card-header-row">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <img src="/assets/icons/ravn-kine-icon.png" style="width:28px;height:28px;border-radius:7px;" alt="">
+                    <span style="font-size:14.5px;font-weight:700;color:#86868b;">Kine AI &amp; Video Editor</span>
+                  </div>
+                  <span class="card-badge badge-locked">IN PRODUCTION</span>
+                </div>
+                <p style="font-size:12px;color:#86868b;line-height:1.45;margin:0 0 12px 0;">Still in active production — early access creator waitlist open.</p>
+              </div>
+              <span style="font-size:11.5px;color:#86868b;">In Production</span>
+            </div>`;
+
+          const relayBadge = includesRelay
+            ? `<span class="card-badge badge-relay">5G GLOBAL RELAY UNLOCKED</span>`
+            : '';
+
+          lastPortalActivation = {
+            key,
+            token,
+            prodType,
+            plan,
+            devId,
+            devName: devName || 'Apple Device',
+            universalHref,
+          };
+
+          resBox.innerHTML = `
+            <div style="background: rgba(48, 209, 88, 0.08); border: 1.5px solid rgba(48, 209, 88, 0.42); border-radius: 18px; padding: 24px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                  <div style="font-size: 18px; font-weight: 700; color: #ffffff;">Workstation Seat Successfully Activated</div>
+                  <div style="font-size: 12.5px; color: #b7f5c6;">Cryptographic Ed25519 token minted for device '${escapeHtml(devName || 'Apple Device')}'.</div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <span class="card-badge badge-active">${prodBadgeText}</span>
+                  <span class="card-badge" style="background: rgba(41, 151, 255, 0.16); color: #64b5ff; border: 1px solid rgba(41, 151, 255, 0.38);">${escapeHtml(plan.toUpperCase())}</span>
+                  ${relayBadge}
+                  <span class="card-badge" style="background: rgba(191, 90, 242, 0.16); color: #d896ff; border: 1px solid rgba(191, 90, 242, 0.38);">${data.activatedCount || 1} / ${data.maxDevices || 1} SEATS</span>
+                </div>
+              </div>
+
+              <div class="product-status-grid">
+                ${playerCardHtml}
+                ${dmCardHtml}
+                ${remoteCardHtml}
+                ${labsCardHtml}
+              </div>
+
+              <div style="background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 16px; margin-top: 16px;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a href="${masterProto}" class="btn btn-primary" style="flex: 1; min-width: min(100%, 200px); padding: 12px;">
+                    ${masterBtnText} ➔
+                  </a>
+                  <button type="button" onclick="copyLastPortalUniversalLink(this)" class="btn btn-secondary" style="padding: 12px 16px;">
+                    Copy Universal Link
+                  </button>
+                  <button type="button" onclick="downloadLastPortalKeyfile()" class="btn btn-secondary" style="padding: 12px 18px;">
+                    Download .ravnlicense
+                  </button>
+                  <button type="button" onclick="copyLastPortalToken(this)" class="btn btn-secondary" style="padding: 12px 16px;">
+                    Copy Token
+                  </button>
+                </div>
+
+                <div style="margin-top: 14px;">
+                  <label style="font-size: 11px; color: #a1a1a6;">Ed25519 Cryptographic Token:</label>
+                  <div style="background: rgba(0,0,0,0.7); padding: 10px 14px; border-radius: 10px; font-family: var(--font-mono); font-size: 11.5px; color: #cbd5e1; word-break: break-all; max-height: 84px; overflow-y: auto;">
+                    ${escapeHtml(token || 'Verified-Cryptographic-Payload')}
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        } else {
+          resBox.innerHTML = `
+            <div style="background: rgba(255, 69, 58, 0.14); border: 1.5px solid rgba(255, 69, 58, 0.4); border-radius: 14px; padding: 18px 20px; color: #ff8078;">
+              <strong>Activation Denied:</strong> ${escapeHtml(data.error || data.message || 'Invalid license key or seat limit exceeded.')}
+            </div>`;
+        }
+      } catch (err) {
+        resBox.style.display = 'block';
+        resBox.innerHTML = `
+          <div style="background: rgba(255, 69, 58, 0.14); border: 1.5px solid rgba(255, 69, 58, 0.4); border-radius: 14px; padding: 18px 20px; color: #ff8078;">
+            <strong>Network Error:</strong> ${escapeHtml(err.message)}
+          </div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Authorize &amp; Activate Seat</span>';
+      }
+    }
+
+    function downloadLastPortalKeyfile() {
+      if (!lastPortalActivation) return;
+      const a = lastPortalActivation;
+      downloadTokenPayload(a.key, encodeURIComponent(a.token), a.prodType, a.plan, a.devId, a.devName);
+    }
+
+    function copyLastPortalToken(btn) {
+      if (!lastPortalActivation || !lastPortalActivation.token) return;
+      copyPortalToken(lastPortalActivation.token, btn);
+    }
+
+    function copyLastPortalUniversalLink(btn) {
+      if (!lastPortalActivation || !lastPortalActivation.universalHref) return;
+      copyPortalToken(lastPortalActivation.universalHref, btn);
+    }
+
+    function copyActiveUniversalLink(btn) {
+      if (!activeLicenseData) return;
+      const dl = activeLicenseData.deepLinks;
+      const url = (dl && dl.primaryUniversalUrl)
+        || `${window.location.origin}/open/${encodeURIComponent(activeLicenseData.productType || 'player')}/activate?key=${encodeURIComponent(activeLicenseData.licenseKey || '')}&email=${encodeURIComponent(activeLicenseData.email || '')}`;
+      copyPortalToken(url, btn);
+    }
+
+    function renderManageDeepLinks(data, resolvedKey) {
+      const bar = document.getElementById('manageDeepLinkBar');
+      const btns = document.getElementById('manageDeepLinkButtons');
+      if (!bar || !btns) return;
+      const isLicenseValid = data.valid !== false && (!data.status || data.status === 'active');
+      if (!isLicenseValid || !resolvedKey) {
+        bar.style.display = 'none';
+        return;
+      }
+      const prod = (data.productType || 'player').toLowerCase();
+      const email = data.email || '';
+      const emailQ = email ? `&email=${encodeURIComponent(email)}` : '';
+      const pUrls = (data.deepLinks && data.deepLinks.protocolUrls) || {};
+      const items = [];
+      if (prod === 'suite' || prod === 'player') {
+        items.push({
+          label: 'Activate in RAVN Player Pro',
+          href: pUrls.player || `ravn-player://activate?key=${encodeURIComponent(resolvedKey)}${emailQ}&product=player`,
+          cls: 'btn btn-primary'
+        });
+      }
+      if (prod === 'suite' || prod === 'dm') {
+        items.push({
+          label: 'Activate in RAVN DM Turbo',
+          href: pUrls.dmNative || `ravn://activate?key=${encodeURIComponent(resolvedKey)}${emailQ}&product=dm`,
+          cls: 'btn btn-emerald'
+        });
+      }
+      if (prod === 'suite' || prod === 'remote') {
+        items.push({
+          label: 'Activate in RAVN Remote Play',
+          href: pUrls.remote || `ravnremote://activate?key=${encodeURIComponent(resolvedKey)}${emailQ}&product=remote`,
+          cls: 'btn btn-primary'
+        });
+      }
+      const uHref = (data.deepLinks && data.deepLinks.primaryUniversalUrl)
+        || `/open/${encodeURIComponent(prod === 'suite' ? 'activate' : prod + '/activate')}?key=${encodeURIComponent(resolvedKey)}${emailQ}`;
+      items.push({
+        label: 'Open Deep-Link Bridge ➔',
+        href: uHref,
+        cls: 'btn btn-secondary'
+      });
+      btns.innerHTML = items
+        .map(it => `<a href="${escapeHtml(it.href)}" class="${it.cls}" style="padding: 9px 16px; font-size: 12.5px;">${escapeHtml(it.label)}</a>`)
+        .join('');
+      bar.style.display = 'block';
+    }
+
+    function downloadTokenPayload(key, token, prodType, plan, deviceId, deviceName) {
+      const payload = {
+        licenseKey: key,
+        product: prodType || 'player',
+        plan: plan || 'annual',
+        hardwareId: deviceId || 'MAC-HARDWARE-UUID',
+        deviceName: deviceName || 'Apple Workstation',
+        token: decodeURIComponent(token),
+        activatedAt: new Date().toISOString(),
+        authority: 'Purrfect Pal Studio Cryptographic License Center'
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ravn-${prodType || 'player'}-activation-${(key || '').substring(0, 12)}.ravnlicense`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function submitLicenseLookup() {
+      const key = document.getElementById('lookupKeyInput').value.trim();
+      const email = document.getElementById('lookupEmailInput').value.trim();
+      const errBox = document.getElementById('manageErrorBox');
+      const dash = document.getElementById('manageResultDashboard');
+      const btn = document.getElementById('btnLookupSubmit');
+
+      if (!key && !email) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Please enter either a License Key or Registered Email Address.';
+        dash.style.display = 'none';
+        return;
+      }
+
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.innerHTML = '<span>Searching...</span>';
+
+      try {
+        const res = await fetch('/api/v1/license/lookup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            licenseKey: key || undefined,
+            email: email || undefined
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          activeLicenseData = data;
+          dash.style.display = 'block';
+
+          const banner = document.getElementById('manageStatusBanner');
+          const statusTitle = document.getElementById('manageStatusTitle');
+          const statusDesc = document.getElementById('manageStatusDesc');
+          const isLicenseValid = data.valid !== false && (!data.status || data.status === 'active');
+          if (banner) {
+            banner.className = isLicenseValid ? 'status-banner active' : 'status-banner inactive';
+          }
+          if (statusTitle) {
+            statusTitle.textContent = isLicenseValid
+              ? 'License Active & Verified'
+              : `License ${(data.status || 'Inactive').toUpperCase()}`;
+          }
+          if (statusDesc) {
+            statusDesc.style.color = isLicenseValid ? '#b7f5c6' : '#ffb3ae';
+            statusDesc.textContent = isLicenseValid
+              ? 'Cryptographic Ed25519 digital signature verified.'
+              : (data.error || 'This license is no longer active. Contact support or renew to reactivate.');
+          }
+
+          document.getElementById('resKey').textContent = data.licenseKey || key;
+          document.getElementById('resEmail').textContent = data.email || 'Registered Customer';
+          document.getElementById('resSeats').textContent = `${(data.activeDevices || []).length} / ${data.maxDevices || 1} Devices`;
+          document.getElementById('resExpiry').textContent = data.expiresAt ? new Date(data.expiresAt).toLocaleDateString() : 'Never (Lifetime)';
+          document.getElementById('managePlanBadge').textContent = (data.plan || 'PRO').toUpperCase();
+          document.getElementById('manageProductBadge').textContent = (data.productType || 'PLAYER').toUpperCase();
+
+          renderManageDeepLinks(data, data.licenseKey || key);
+          renderDevicesTable(data.activeDevices || [], data.licenseKey || key);
+        } else {
+          dash.style.display = 'none';
+          errBox.style.display = 'block';
+          errBox.textContent = data.error || 'No active license found matching your criteria.';
+        }
+      } catch (err) {
+        dash.style.display = 'none';
+        errBox.style.display = 'block';
+        errBox.textContent = err.message || 'Lookup request failed.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Search License</span>';
+      }
+    }
+
+    function renderDevicesTable(devices, key) {
+      const tbody = document.getElementById('manageDevicesTbody');
+      if (!devices || devices.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 22px;">No hardware seats are currently linked to this license.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = devices.map((d, idx) => `
+        <tr>
+          <td><strong style="color: #fff;">${escapeHtml(d.device_name || 'Apple Device')}</strong></td>
+          <td style="font-family: var(--font-mono); font-size: 11.5px; color: #a1a1a6;">${escapeHtml(d.device_id || '—')}</td>
+          <td>${escapeHtml(d.os_version || 'macOS')}</td>
+          <td>${d.activated_at ? new Date(d.activated_at).toLocaleDateString() : 'Recently'}</td>
+          <td>
+            <button type="button" onclick="promptUnlinkSeatByIndex(${idx})" class="btn btn-danger" style="padding: 5px 12px; font-size: 11.5px;">
+              Unlink Seat
+            </button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function promptUnlinkSeatByIndex(idx) {
+      const devices = activeLicenseData?.activeDevices || [];
+      const dev = devices[idx];
+      if (!dev) return;
+      promptUnlinkSeat(activeLicenseData?.licenseKey || document.getElementById('lookupKeyInput').value.trim(), dev.device_id);
+    }
+
+    function promptUnlinkSeat(key, devId) {
+      pendingUnlinkTarget = { key, devId };
+      const desc = document.getElementById('unlinkDialogDesc');
+      if (desc) {
+        desc.textContent = `Unlink hardware seat '${devId}'? This immediately releases 1 device slot so you can activate another Apple device.`;
+      }
+      const dialog = document.getElementById('unlinkConfirmDialog');
+      if (dialog && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        executePendingUnlink();
+      }
+    }
+
+    async function executePendingUnlink() {
+      const dialog = document.getElementById('unlinkConfirmDialog');
+      if (dialog && dialog.open) dialog.close();
+      if (!pendingUnlinkTarget) return;
+      const { key, devId } = pendingUnlinkTarget;
+      pendingUnlinkTarget = null;
+      await unlinkDeviceSeat(key, devId);
+    }
+
+    function showPortalToast(message) {
+      let toast = document.getElementById('ravnPortalToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'ravnPortalToast';
+        toast.className = 'apple-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+    }
+
+    function copyPortalToken(token, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(token).then(() => {
+          showPortalToast('Cryptographic Ed25519 token copied to clipboard.');
+          if (btn) {
+            const orig = btn.innerHTML;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.innerHTML = orig; }, 2200);
+          }
+        }).catch(() => showPortalToast('Unable to access clipboard — copy directly from the token box.'));
+      }
+    }
+
+    async function unlinkDeviceSeat(key, devId) {
+      const errBox = document.getElementById('manageErrorBox');
+      const email = (activeLicenseData && activeLicenseData.email) || document.getElementById('lookupEmailInput')?.value.trim() || undefined;
+      try {
+        const res = await fetch('/api/v1/license/unlink', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ licenseKey: key, deviceId: devId, email })
+        });
+        const data = await res.json();
+        if (data.success) {
+          if (errBox) errBox.style.display = 'none';
+          showPortalToast('Device seat unlinked — 1 license slot is now available.');
+          submitLicenseLookup();
+        } else {
+          if (errBox) {
+            errBox.style.display = 'block';
+            errBox.textContent = 'Could not unlink seat: ' + (data.error || 'Unknown error');
+          }
+        }
+      } catch (e) {
+        if (errBox) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'Unlink error: ' + e.message;
+        }
+      }
+    }
+
+    function downloadActiveKeyfile() {
+      if (!activeLicenseData) return;
+      const blob = new Blob([JSON.stringify(activeLicenseData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${activeLicenseData.licenseKey || 'RAVN-LICENSE'}.ravnlicense`;
+      a.click();
+    }
+
+    function resetActivationForm() {
+      document.getElementById('actKeyInput').value = '';
+      const actEmailEl = document.getElementById('actEmailInput');
+      if (actEmailEl) actEmailEl.value = '';
+      document.getElementById('actDeviceNameInput').value = '';
+      autoDetectHardwareId();
+      document.getElementById('activationResultBox').style.display = 'none';
+    }
+  </script>
+  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
+</body>
+
+</html>

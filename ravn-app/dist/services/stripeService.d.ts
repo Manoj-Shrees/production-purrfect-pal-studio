@@ -1,16 +1,25 @@
+import { RavnProductType } from './cryptoService.js';
+export type CheckoutPlanTier = 'monthly' | 'annual' | 'lifetime' | 'family' | 'seat_addon' | 'proplus_monthly' | 'proplus_annual';
 export declare class StripeService {
     private static stripeClient;
+    private static sanitizeRedirectUrl;
     static readonly SUPPORTED_CURRENCIES: Record<string, {
         code: string;
         symbol: string;
         isZeroDecimal?: boolean;
     }>;
     static readonly PLAN_PRICES: Record<string, Record<'monthly' | 'annual' | 'lifetime' | 'family' | 'seat_addon', number>>;
+    private static readonly STOREFRONT_EXACT_PRICING;
     /**
-     * Creates a Stripe Checkout Session for Monthly, Annual, Lifetime, Family, or Seat Add-on in selected currency
+     * Returns calculated plan pricing tailored per product and currency
+     */
+    static getProductPricing(productType?: RavnProductType, currency?: string): Record<CheckoutPlanTier, number>;
+    /**
+     * Creates a Stripe Checkout Session for Monthly, Annual, Pro+ Relay, Lifetime, Family, or Seat Add-on in selected currency
      */
     static createCheckoutSession(options: {
-        planTier: 'monthly' | 'annual' | 'lifetime' | 'family' | 'seat_addon';
+        planTier: CheckoutPlanTier;
+        productType?: RavnProductType;
         customerEmail?: string;
         currency?: string;
         licenseKey?: string;
@@ -24,9 +33,10 @@ export declare class StripeService {
      * Creates a PaymentIntent or SetupIntent for custom in-page Stripe checkout
      */
     static createPaymentIntent(options: {
-        planTier: 'monthly' | 'annual' | 'lifetime' | 'family' | 'seat_addon';
+        planTier: CheckoutPlanTier;
         email: string;
         currency?: string;
+        productType?: RavnProductType;
     }): Promise<{
         clientSecret: string;
         publishableKey: string;
@@ -36,13 +46,15 @@ export declare class StripeService {
         isSubscription: boolean;
     }>;
     /**
-     * Confirms payment/setup intent and mints the cryptographic Ed25519 license key directly
+     * Confirms a verified Stripe PaymentIntent or SetupIntent and mints the cryptographic Ed25519 license key (idempotent).
+     * SECURITY: Requires a valid Stripe PaymentIntent/SetupIntent ID and derives plan/product/email authoritatively from Stripe metadata.
      */
     static confirmPaymentAndMintLicense(options: {
         paymentIntentId?: string;
         setupIntentId?: string;
-        email: string;
-        planTier: 'monthly' | 'annual' | 'lifetime' | 'family' | 'seat_addon';
+        email?: string;
+        planTier?: CheckoutPlanTier;
+        productType?: RavnProductType;
     }): Promise<{
         success: boolean;
         licenseKey: string;
@@ -73,11 +85,15 @@ export declare class StripeService {
     private static handleInvoicePaymentSucceeded;
     private static handleInvoicePaymentFailed;
     /**
-     * Creates Customer Billing Portal Session
+     * Creates Customer Billing Portal Session with validated returnUrl
      */
     static createCustomerPortalSession(customerId: string, returnUrl?: string): Promise<{
         portalUrl: string;
     }>;
+    /**
+     * Resolves Stripe customer ID securely from a verified (licenseKey, email) pair
+     */
+    static resolveStripeCustomerIdForLicense(licenseKey: string, email: string): Promise<string | null>;
     /**
      * Retrieves status and provisioned license key for a completed Checkout Session
      */
@@ -86,5 +102,6 @@ export declare class StripeService {
         customerEmail?: string;
         licenseKey?: string;
         planTier?: string;
+        productType?: string;
     }>;
 }

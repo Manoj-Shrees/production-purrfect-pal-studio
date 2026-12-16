@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04060c">
+  <title>Watch Together Party Invite — RAVN Player Pro</title>
+  <meta name="description"
+    content="Join a live synchronized RAVN Player Watch Together party across Apple TV 4K, Mac, iPhone, iPad, and Apple Vision Pro.">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+
+  <style>
+    main.party-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 20px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .party-card {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 30px;
+      padding: 36px 34px;
+      background: linear-gradient(168deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 16, 26, 0.95) 55%, rgba(7, 9, 15, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.86);
+      text-align: center;
+    }
+
+    .party-app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 18px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.24);
+    }
+
+    .party-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 980px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.40);
+      color: #67e8f9;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .party-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    .party-room-box {
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+    }
+
+    .party-code-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #67e8f9;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    .party-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .party-meta-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .party-meta-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .party-meta-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .party-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .party-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 26px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #030712;
+      background: linear-gradient(135deg, #67e8f9 0%, #38bdf8 50%, #818cf8 100%);
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+
+    .party-secondary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .party-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+
+    .party-uri-preview {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      word-break: break-all;
+    }
+
+    .party-toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.96);
+      color: #67e8f9;
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+
+    .party-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      main.party-shell {
+        padding: 26px 12px 48px;
+      }
+
+      .party-card {
+        padding: 24px 16px;
+        border-radius: 22px;
+      }
+
+      .party-room-box {
+        padding: 14px;
+      }
+
+      .party-btn-primary,
+      .party-btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="party-shell">
+    <section class="party-card">
+      <img src="/assets/icons/ravn-player-icon.png" alt="RAVN Player" class="party-app-icon" onerror="this.src='/assets/logo.png'">
+
+      <div class="party-status-pill">
+        <span class="party-status-dot"></span>
+        <span id="partyStatusText">Watch Together Invite</span>
+      </div>
+
+      <h1 id="partyHeadline" style="margin:0 0 8px;font-size:clamp(26px,4vw,34px);font-weight:800;color:#fff;">
+        Join RAVN Watch Party
+      </h1>
+      <p id="partySubline" style="margin:0;color:rgba(255,255,255,0.72);font-size:15px;">
+        Real-time synchronized cinema playback & live reactions across Apple TV 4K, Mac, iPhone, iPad, and Vision Pro.
+      </p>
+
+      <div class="party-room-box">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.58);">
+          Party Room Code
+        </div>
+        <div id="partyCodeDisplay" class="party-code-display">RAVN-XXXX</div>
+
+        <div class="party-meta-grid">
+          <div class="party-meta-item">
+            <div class="party-meta-label">Room Title</div>
+            <div id="partyRoomName" class="party-meta-val">Checking room status…</div>
+          </div>
+          <div class="party-meta-item">
+            <div class="party-meta-label">Now Playing</div>
+            <div id="partyMediaTitle" class="party-meta-val">—</div>
+          </div>
+          <div class="party-meta-item">
+            <div class="party-meta-label">Host</div>
+            <div id="partyHostName" class="party-meta-val">—</div>
+          </div>
+          <div class="party-meta-item">
+            <div class="party-meta-label">Sync Policy</div>
+            <div id="partySyncPolicy" class="party-meta-val">Host Controls Only</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="party-actions">
+        <a id="openInRavnBtn" href="#" class="party-btn-primary">
+          Open in RAVN Player ➔
+        </a>
+
+        <div class="party-secondary-row">
+          <button type="button" class="party-btn-secondary" onclick="copyRoomCode()">Copy Room Code</button>
+          <button type="button" class="party-btn-secondary" onclick="copyAppDeepLink()">Copy ravnplayer:// Link</button>
+          <button type="button" class="party-btn-secondary" onclick="copyWebInviteLink()">Copy Web Invite Link</button>
+          <a id="altSchemeBtn" href="#" class="party-btn-secondary">Try ravn-player:// Scheme</a>
+        </div>
+      </div>
+
+      <div id="partyUriPreview" class="party-uri-preview">ravnplayer://party/join?code=RAVN-XXXX</div>
+
+      <div style="margin-top:22px;font-size:13px;color:rgba(255,255,255,0.62);">
+        Don’t have RAVN Player installed yet?
+        <a href="/downloads/macos/Ravn%20VP/Ravn-VP-Universal.dmg" style="color:#67e8f9;font-weight:700;text-decoration:none;">macOS</a> ·
+        <a href="/download/player/ios" target="_blank" rel="noopener" style="color:#67e8f9;font-weight:700;text-decoration:none;">iOS</a> ·
+        <a href="/download/player/tvos" target="_blank" rel="noopener" style="color:#67e8f9;font-weight:700;text-decoration:none;">Apple TV</a> ·
+        <a href="/download/player/visionos" target="_blank" rel="noopener" style="color:#67e8f9;font-weight:700;text-decoration:none;">visionOS</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="partyToast" class="party-toast"></div>
+
+  <script>
+    const partyState = {
+      roomCode: '',
+      deepLink: '',
+      altDeepLink: '',
+      webLink: ''
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('partyToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('visible'), 2500);
+    }
+
+    function extractRoomCode() {
+      const params = new URLSearchParams(window.location.search);
+      const qCode = (params.get('code') || params.get('room') || params.get('roomCode') || '').trim();
+      if (qCode) return qCode.toUpperCase();
+
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const joinIdx = parts.findIndex(p => p.toLowerCase() === 'join');
+      if (joinIdx >= 0 && parts[joinIdx + 1]) {
+        return decodeURIComponent(parts[joinIdx + 1]).trim().toUpperCase();
+      }
+      return '';
+    }
+
+    function triggerNativeLaunch(uri) {
+      if (!uri) return;
+      try {
+        const iframe = document.createElement('iframe');
+        iframe.title = 'Open RAVN Player Watch Party';
+        iframe.style.display = 'none';
+        iframe.src = uri;
+        document.body.appendChild(iframe);
+        setTimeout(() => {
+          try { document.body.removeChild(iframe); } catch (_) {}
+        }, 2200);
+      } catch (_) {}
+    }
+
+    function copyText(text, successMsg) {
+      if (!text || !navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => {});
+    }
+
+    function copyRoomCode() { copyText(partyState.roomCode, `Copied room code: ${partyState.roomCode}`); }
+    function copyAppDeepLink() { copyText(partyState.deepLink, 'Copied ravnplayer:// party link'); }
+    function copyWebInviteLink() { copyText(partyState.webLink, 'Copied web invite link'); }
+
+    async function hydrateRoomDetails(code) {
+      const statusEl = document.getElementById('partyStatusText');
+      const roomNameEl = document.getElementById('partyRoomName');
+      const mediaEl = document.getElementById('partyMediaTitle');
+      const hostEl = document.getElementById('partyHostName');
+      const policyEl = document.getElementById('partySyncPolicy');
+
+      if (!code) {
+        statusEl.textContent = 'Room Code Needed';
+        roomNameEl.textContent = 'Open RAVN Player → Parties → Enter Code';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/player-api/party/rooms/${encodeURIComponent(code)}`);
+        if (!res.ok) {
+          statusEl.textContent = 'Direct / Local Mesh Invite';
+          roomNameEl.textContent = `Room ${code} (LAN or awaiting host)`;
+          mediaEl.textContent = 'Syncs automatically inside RAVN Player';
+          hostEl.textContent = 'Connect inside RAVN Player';
+          return;
+        }
+        const data = await res.json();
+        const room = data && data.room;
+        if (!room) return;
+
+        const count = room.participantCount ?? (Array.isArray(room.participants) ? room.participants.length : 1);
+        const lockLabel = room.isPasscodeProtected ? ' • Passcode Required' : '';
+        statusEl.textContent = `Live Room • ${count} Watching${lockLabel}`;
+        roomNameEl.textContent = room.name || `Room ${room.roomCode}`;
+        mediaEl.textContent = room.mediaTitle || 'Shared Cinema Stream';
+        hostEl.textContent = room.hostDeviceName || 'Ravn Host';
+        policyEl.textContent = room.syncPolicy || 'Host Controls Only';
+        document.getElementById('partyHeadline').textContent = `Join "${room.name || room.roomCode}"`;
+      } catch (_) {
+        statusEl.textContent = 'Ready to Open RAVN Player';
+        roomNameEl.textContent = `Room ${code}`;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = extractRoomCode();
+      partyState.roomCode = code || 'RAVN-XXXX';
+      partyState.deepLink = code
+        ? `ravnplayer://party/join?code=${encodeURIComponent(code)}`
+        : 'ravnplayer://party/join';
+      partyState.altDeepLink = code
+        ? `ravn-player://party/join?code=${encodeURIComponent(code)}`
+        : 'ravn-player://party/join';
+      partyState.webLink = code
+        ? `${window.location.origin}/party/join?code=${encodeURIComponent(code)}`
+        : `${window.location.origin}/party/join`;
+
+      document.getElementById('partyCodeDisplay').textContent = partyState.roomCode;
+      document.getElementById('openInRavnBtn').href = partyState.deepLink;
+      document.getElementById('altSchemeBtn').href = partyState.altDeepLink;
+      document.getElementById('partyUriPreview').textContent = partyState.deepLink;
+
+      hydrateRoomDetails(code);
+
+      if (code && params.get('autolaunch') !== '0') {
+        setTimeout(() => triggerNativeLaunch(partyState.deepLink), 380);
+      }
+    });
+  </script>
+</body>
+
+</html>
