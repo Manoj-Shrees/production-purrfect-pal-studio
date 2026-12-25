@@ -12,6 +12,7 @@ const config_1 = require("./config");
 const api_1 = __importDefault(require("./routes/api"));
 const connection_1 = require("./db/connection");
 const syncSocket_1 = require("./sockets/syncSocket");
+const ffmpegService_1 = require("./services/ffmpegService");
 const app = (0, express_1.default)();
 app.set('trust proxy', 1);
 const server = http_1.default.createServer(app);
@@ -73,6 +74,19 @@ async function start() {
     `);
     });
 }
+const shutdown = (signal) => {
+    console.log(`\n[Ravn Player Server] Received ${signal}, cleaning up FFmpeg transcodes...`);
+    ffmpegService_1.FFmpegService.cleanupAll();
+    server.close(() => {
+        process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 3000).unref();
+};
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('unhandledRejection', (reason) => {
+    console.error('[Ravn Player Server] Unhandled promise rejection:', reason);
+});
 start().catch(err => {
     console.error('Fatal server startup error:', err);
 });

@@ -472,6 +472,9 @@ export class MediaController {
         if (fs.existsSync(thumbPath)) try { fs.unlinkSync(thumbPath); } catch {}
       });
 
+      // Stop any active HLS render for this item before deleting cached segments
+      FFmpegService.cleanupMedia(id);
+
       // Remove cached HLS segments if any
       const hlsDir = path.join(config.storage.transcodeCacheDir, path.basename(id));
       if (fs.existsSync(hlsDir)) {
@@ -703,10 +706,14 @@ export class MediaController {
     ];
 
     for (const candidate of candidates) {
-      if (fs.existsSync(candidate)) {
+      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
         res.setHeader('Cache-Control', 'public, max-age=86400');
         res.setHeader('Access-Control-Allow-Origin', '*');
-        return res.sendFile(path.resolve(candidate));
+        return res.sendFile(path.resolve(candidate), (err) => {
+          if (err && !res.headersSent && !res.destroyed) {
+            res.status(404).end();
+          }
+        });
       }
     }
 

@@ -56,6 +56,7 @@ const RELAY_REGIONS: Record<string, RelayRegionConfig> = {
 const APPLE_PROPLUS_PRODUCT_IDS = new Set([
   'Purrfect-pal-studio.Ravn-remote-play.proplus.monthly',
   'Purrfect-pal-studio.Ravn-remote-play.proplus.yearly',
+  'Purrfect-pal-studio.Ravn-remote-play.relay.topup100gb',
 ]);
 
 interface AppleJWSVerificationResult {

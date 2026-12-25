@@ -48,12 +48,16 @@ export const config = {
     artworkDir: process.env.ARTWORK_DIR || path.join(mediaRoot, 'artwork'),
     transcodeCacheDir: process.env.TRANSCODE_CACHE_DIR || '/tmp/ravn_hls',
     thumbnailDir: process.env.THUMBNAIL_DIR || '/tmp/ravn_thumbs',
-    maxUploadBytes: parseInt(process.env.MAX_UPLOAD_BYTES || String(10 * 1024 * 1024 * 1024), 10)
+    maxUploadBytes: parseInt(process.env.MAX_UPLOAD_BYTES || String(10 * 1024 * 1024 * 1024), 10),
+    maxTranscodeCacheBytes: parseInt(process.env.MAX_TRANSCODE_CACHE_BYTES || String(4 * 1024 * 1024 * 1024), 10)
   },
 
   features: {
     enableHardwareAcceleration: process.env.ENABLE_HW_ACCEL !== 'false',
     enableOnTheFlyTranscoding: true,
+    maxConcurrentTranscodes: Math.max(1, parseInt(process.env.MAX_CONCURRENT_TRANSCODES || '3', 10) || 3),
+    transcodeThreads: Math.max(1, parseInt(process.env.FFMPEG_THREADS || '2', 10) || 2),
+    transcodeTimeoutMs: Math.max(60_000, parseInt(process.env.TRANSCODE_TIMEOUT_MS || String(30 * 60 * 1000), 10) || 30 * 60 * 1000),
     supportedVideoCodecs: ['h264', 'hevc', 'av1', 'vp9', 'prores', 'mpeg2video', 'vc1', 'vp8', 'theora'],
     supportedAudioCodecs: ['aac', 'ac3', 'eac3', 'dts', 'truehd', 'flac', 'opus', 'mp3', 'vorbis', 'alac', 'pcm'],
     vr3dSupportedModes: ['sbs_half', 'sbs_full', 'over_under', 'anaglyph_red_cyan', 'vr180', 'vr360', 'spatial_mv_hevc']

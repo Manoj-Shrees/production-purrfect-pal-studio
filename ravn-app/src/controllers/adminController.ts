@@ -4,7 +4,27 @@ import { dbPool } from '../db/connection.js';
 import { LicenseService } from '../services/licenseService.js';
 import { CryptoService, RavnPlanType, RavnProductType } from '../services/cryptoService.js';
 import { AppleReviewSecurity } from '../services/appleReviewSecurity.js';
+import { DeepLinkService } from '../services/deepLinkService.js';
+import { EmailService } from '../services/emailService.js';
 import { config } from '../config.js';
+
+function normalizeAdminProductType(raw: unknown): RavnProductType | undefined {
+  if (typeof raw !== 'string' || !raw.trim()) return undefined;
+  const lower = raw.trim().toLowerCase();
+  if (lower === 'remote-play' || lower === 'remote_play' || lower === 'remoteplay') return 'remote';
+  if (lower === 'suite' || lower === 'player' || lower === 'dm' || lower === 'remote' || lower === 'kine' || lower === 'editor') {
+    return lower;
+  }
+  return undefined;
+}
+
+function planIncludesRelay(productType: string, planType: string): boolean {
+  const prod = (productType || '').toLowerCase();
+  const plan = (planType || '').toLowerCase();
+  if (plan === 'proplus_monthly' || plan === 'proplus_annual' || plan === 'family') return true;
+  if (prod === 'suite' && plan === 'lifetime') return true;
+  return false;
+}
 
 export class AdminController {
   /**
@@ -89,22 +109,63 @@ export class AdminController {
         'SELECT COALESCE(product_type, "suite") as product_type, COUNT(*) as count FROM licenses GROUP BY product_type'
       );
 
-      // Estimated MRR calculation: monthly + annual amortized
-      const [monthlyActive] = await dbPool.execute<RowDataPacket[]>(
-        'SELECT COUNT(*) as count FROM licenses WHERE status = "active" AND plan_type = "monthly"'
-      );
-      const [annualActive] = await dbPool.execute<RowDataPacket[]>(
-        'SELECT COUNT(*) as count FROM licenses WHERE status = "active" AND plan_type = "annual"'
-      );
-      const [lifetimeActive] = await dbPool.execute<RowDataPacket[]>(
-        'SELECT COUNT(*) as count FROM licenses WHERE status = "active" AND plan_type = "lifetime"'
-      );
-      const [familyActive] = await dbPool.execute<RowDataPacket[]>(
-        'SELECT COUNT(*) as count FROM licenses WHERE status = "active" AND plan_type = "family"'
+      // Product-aware MRR & Gross Revenue across Remote Play (incl. Pro+ 5G), Player Pro, DM Turbo, Kine AI & Suite
+      const [activeByProductAndPlan] = await dbPool.execute<RowDataPacket[]>(
+        `SELECT COALESCE(product_type, "suite") as product_type, plan_type, COUNT(*) as count
+         FROM licenses
+         WHERE status = "active"
+         GROUP BY COALESCE(product_type, "suite"), plan_type`
       );
 
-      const mrr = (monthlyActive[0]?.count || 0) * 4.99 + (annualActive[0]?.count || 0) * 3.33;
-      const totalRevenueEst = (monthlyActive[0]?.count || 0) * 4.99 + (annualActive[0]?.count || 0) * 39.99 + (lifetimeActive[0]?.count || 0) * 79.99 + (familyActive[0]?.count || 0) * 129.99;
+      const unitPricesUSD: Record<string, Record<string, { mrr: number; gross: number }>> = {
+        remote: {
+          monthly:         { mrr: 2.99, gross: 2.99 },
+          annual:          { mrr: 14.99 / 12, gross: 14.99 },
+          lifetime:        { mrr: 0, gross: 34.99 },
+          family:          { mrr: 0, gross: 59.99 },
+          proplus_monthly: { mrr: 4.99, gross: 4.99 },
+          proplus_annual:  { mrr: 29.99 / 12, gross: 29.99 },
+        },
+        player: {
+          monthly:         { mrr: 2.99, gross: 2.99 },
+          annual:          { mrr: 19.99 / 12, gross: 19.99 },
+          lifetime:        { mrr: 0, gross: 49.99 },
+          family:          { mrr: 0, gross: 79.99 },
+        },
+        dm: {
+          monthly:         { mrr: 4.99, gross: 4.99 },
+          annual:          { mrr: 39.99 / 12, gross: 39.99 },
+          lifetime:        { mrr: 0, gross: 79.99 },
+          family:          { mrr: 0, gross: 129.99 },
+        },
+        kine: {
+          monthly:         { mrr: 9.99, gross: 9.99 },
+          annual:          { mrr: 79.99 / 12, gross: 79.99 },
+          lifetime:        { mrr: 0, gross: 149.99 },
+          family:          { mrr: 0, gross: 249.99 },
+        },
+        suite: {
+          monthly:         { mrr: 6.99, gross: 6.99 },
+          annual:          { mrr: 49.99 / 12, gross: 49.99 },
+          lifetime:        { mrr: 0, gross: 99.99 },
+          family:          { mrr: 0, gross: 199.99 },
+          proplus_monthly: { mrr: 4.99, gross: 4.99 },
+          proplus_annual:  { mrr: 29.99 / 12, gross: 29.99 },
+        },
+      };
+
+      let mrr = 0;
+      let totalRevenueEst = 0;
+      for (const row of activeByProductAndPlan) {
+        const prod = String(row.product_type || 'suite').toLowerCase();
+        const plan = String(row.plan_type || '').toLowerCase();
+        const cnt = Number(row.count || 0);
+        const pricing = unitPricesUSD[prod]?.[plan] || unitPricesUSD.dm[plan];
+        if (pricing && cnt > 0) {
+          mrr += cnt * pricing.mrr;
+          totalRevenueEst += cnt * pricing.gross;
+        }
+      }
 
       // Recent 10 activations
       const [recentActivations] = await dbPool.execute<RowDataPacket[]>(
@@ -134,7 +195,7 @@ export class AdminController {
             estimatedMRR: Math.round(mrr * 100) / 100,
             estimatedGrossRevenue: Math.round(totalRevenueEst * 100) / 100,
             systemHealth: 'OPERATIONAL',
-            appVersion: '2.5.0'
+            appVersion: '2.6.0'
           },
           planBreakdown: planBreakdown.reduce((acc, row) => {
             acc[row.plan_type] = row.count;
@@ -187,8 +248,9 @@ export class AdminController {
       }
 
       if (productFilter && productFilter !== 'all') {
+        const normalizedProd = normalizeAdminProductType(productFilter) || productFilter;
         whereClauses.push("COALESCE(l.product_type, 'suite') = ?");
-        params.push(productFilter);
+        params.push(normalizedProd);
       }
 
       const whereSql = whereClauses.join(' AND ');
@@ -485,7 +547,7 @@ export class AdminController {
    */
   static async generateManualLicense(req: Request, res: Response): Promise<void> {
     try {
-      const { email, name, productType, planType: rawPlanType, maxDevices, expiresDays } = req.body;
+      const { email, name, productType, planType: rawPlanType, maxDevices, expiresDays, sendEmail } = req.body;
 
       const planType = rawPlanType === 'yearly' ? 'annual' : rawPlanType;
 
@@ -500,10 +562,7 @@ export class AdminController {
         return;
       }
 
-      const validProducts: RavnProductType[] = ['suite', 'player', 'dm', 'remote', 'kine', 'editor'];
-      const resolvedProduct: RavnProductType = validProducts.includes(String(productType || 'suite') as RavnProductType)
-        ? (productType as RavnProductType)
-        : 'suite';
+      const resolvedProduct: RavnProductType = normalizeAdminProductType(productType) || 'suite';
 
       let expiresAt: Date | null = null;
       if (expiresDays && Number(expiresDays) > 0) {
@@ -524,13 +583,43 @@ export class AdminController {
         expiresAt,
       });
 
+      const resolvedSeats = parsedMaxDevices ?? (planType === 'family' ? 5 : (planType === 'lifetime' || resolvedProduct === 'remote' ? 2 : 1));
+      const deepLinks = DeepLinkService.buildActivationLinks({
+        productType: resolvedProduct,
+        licenseKey: license.licenseKey,
+        email: String(email).trim().toLowerCase(),
+      });
+      const includesRelay = planIncludesRelay(resolvedProduct, String(planType));
+
+      if (sendEmail === true) {
+        if (planType === 'trial') {
+          EmailService.sendTrialLicenseEmail({
+            email: String(email).trim().toLowerCase(),
+            name: name ? String(name).trim() : undefined,
+            licenseKey: license.licenseKey,
+            expiresAt: license.expiresAt,
+            productType: resolvedProduct,
+          }).catch(err => console.error('[AdminController.generateManualLicense] Trial email error:', err.message));
+        } else {
+          EmailService.sendPurchaseConfirmationEmail({
+            email: String(email).trim().toLowerCase(),
+            name: name ? String(name).trim() : undefined,
+            licenseKey: license.licenseKey,
+            planType: String(planType),
+            maxDevices: resolvedSeats,
+            expiresAt: license.expiresAt,
+            productType: resolvedProduct,
+          }).catch(err => console.error('[AdminController.generateManualLicense] Purchase email error:', err.message));
+        }
+      }
+
       await dbPool.execute(
         'INSERT INTO audit_logs (event_type, license_key, ip_address, details) VALUES (?, ?, ?, ?)',
         [
           'LICENSE_GENERATED_BY_ADMIN',
           license.licenseKey,
           req.ip || null,
-          JSON.stringify({ email, productType: resolvedProduct, planType, maxDevices: parsedMaxDevices })
+          JSON.stringify({ email, productType: resolvedProduct, planType, maxDevices: resolvedSeats, sendEmail: Boolean(sendEmail) })
         ]
       ).catch(() => null);
 
@@ -554,13 +643,14 @@ export class AdminController {
       res.status(201).json({
         success: true,
         message: 'License key generated successfully.',
+        deepLinks,
         license: {
           id: fullLicenseRow?.id || `lic_${Date.now()}`,
           license_key: license.licenseKey,
           product_type: fullLicenseRow?.product_type || resolvedProduct,
           plan_type: fullLicenseRow?.plan_type || planType,
           status: fullLicenseRow?.status || 'active',
-          max_activations: fullLicenseRow?.max_activations ?? parsedMaxDevices ?? (planType === 'lifetime' ? 2 : planType === 'family' ? 5 : 1),
+          max_activations: fullLicenseRow?.max_activations ?? resolvedSeats,
           activations_count: fullLicenseRow?.activations_count ?? 0,
           issued_at: fullLicenseRow?.issued_at || new Date().toISOString(),
           expires_at: fullLicenseRow?.expires_at ?? (license.expiresAt ? license.expiresAt.toISOString() : null),
@@ -569,9 +659,13 @@ export class AdminController {
           customer_id: fullLicenseRow?.customer_id || 'cust_direct',
           customer_email: fullLicenseRow?.customer_email || email.toLowerCase().trim(),
           customer_name: fullLicenseRow?.customer_name || name || 'Direct License Customer',
+          includes_relay: includesRelay,
+          activation_deep_link: deepLinks.primaryCustomUrl,
+          activation_universal_link: deepLinks.primaryUniversalUrl,
           ...license,
           productType: resolvedProduct,
           planType,
+          includesRelay,
         },
       });
     } catch (err: any) {
@@ -795,7 +889,29 @@ export class AdminController {
             annual: 'A$35.00',
             defaultDevices: 3,
           },
-          serverVersion: '2.5.0',
+          remotePlayPricing: {
+            currency: 'USD',
+            monthly: '$2.99',
+            annual: '$14.99',
+            lifetime: '$34.99',
+            family: '$59.99',
+            proPlusMonthly: '$4.99',
+            proPlusAnnual: '$29.99',
+            defaultDevices: 2,
+            totalSkins: 200,
+            freeSkins: 20,
+            proSkins: 180,
+            deepLinkScheme: 'ravnremote://activate',
+            universalLinkBase: `${config.appBaseUrl}/open/remote/activate`,
+            appleIAPFeaturePacks: {
+              creatorStudio: { productId: 'Purrfect-pal-studio.Ravn-remote-play.pack.creator', price: '$7.99' },
+              duoHolo: { productId: 'Purrfect-pal-studio.Ravn-remote-play.pack.duoholo', price: '$5.99' },
+              smartControls: { productId: 'Purrfect-pal-studio.Ravn-remote-play.pack.smartcontrols', price: '$6.99' },
+              couchCoOp: { productId: 'Purrfect-pal-studio.Ravn-remote-play.pack.couchcoop', price: '$4.99' },
+              relayTopUp100GB: { productId: 'Purrfect-pal-studio.Ravn-remote-play.relay.topup100gb', price: '$2.99' },
+            },
+          },
+          serverVersion: '2.6.0',
         },
       });
     } catch (err: any) {

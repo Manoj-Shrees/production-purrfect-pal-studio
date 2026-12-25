@@ -439,6 +439,8 @@ class MediaController {
                     }
                     catch { }
             });
+            // Stop any active HLS render for this item before deleting cached segments
+            ffmpegService_1.FFmpegService.cleanupMedia(id);
             // Remove cached HLS segments if any
             const hlsDir = path_1.default.join(config_1.config.storage.transcodeCacheDir, path_1.default.basename(id));
             if (fs_1.default.existsSync(hlsDir)) {
@@ -651,10 +653,14 @@ class MediaController {
             path_1.default.join(config_1.config.storage.thumbnailDir, safeName)
         ];
         for (const candidate of candidates) {
-            if (fs_1.default.existsSync(candidate)) {
+            if (fs_1.default.existsSync(candidate) && fs_1.default.statSync(candidate).isFile()) {
                 res.setHeader('Cache-Control', 'public, max-age=86400');
                 res.setHeader('Access-Control-Allow-Origin', '*');
-                return res.sendFile(path_1.default.resolve(candidate));
+                return res.sendFile(path_1.default.resolve(candidate), (err) => {
+                    if (err && !res.headersSent && !res.destroyed) {
+                        res.status(404).end();
+                    }
+                });
             }
         }
         return res.status(404).send('Not found');

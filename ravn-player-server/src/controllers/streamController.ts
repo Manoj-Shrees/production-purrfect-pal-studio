@@ -82,7 +82,7 @@ export class StreamController {
       const media = rows[0];
       const filePath = media.file_path;
 
-      if (!fs.existsSync(filePath)) {
+      if (!filePath || typeof filePath !== 'string' || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
         return res.status(404).json({ error: 'Source media file missing on disk' });
       }
 
@@ -189,7 +189,157 @@ export class StreamController {
       }
     } catch (err) {
       console.error('Direct stream error:', err);
-      res.status(500).json({ error: 'Failed to stream media' });
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'Failed to stream media' });
+      }
+    }
+  }
+
+  private static sendSegmentFile(res: Response, segmentPath: string, safeSegment: string, notFoundMsg: string) {
+    try {
+      if (!fs.existsSync(segmentPath) || !fs.statSync(segmentPath).isFile()) {
+        return res.status(404).send(notFoundMsg);
+      }
+    } catch {
+      return res.status(404).send(notFoundMsg);
+    }
+
+    const lower = safeSegment.toLowerCase();
+    if (lower.endsWith('.m4s')) {
+      res.setHeader('Content-Type', 'video/iso.segment');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (lower.endsWith('.mp4')) {
+      res.setHeader('Content-Type', 'video/mp4');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (lower.endsWith('.ts')) {
+      res.setHeader('Content-Type', 'video/mp2t');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (lower.endsWith('.m3u8')) {
+      res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    return res.sendFile(path.resolve(segmentPath), (err) => {
+      if (err && !res.headersSent && !res.destroyed) {
+        res.status(404).end();
+      }
+    });
+  }
+
+  private static async serveTranscodedPlaylist(
+    req: Request,
+    res: Response,
+    opts: {
+      mediaId: string;
+      quality: string;
+      variantSubdir?: string;
+      audioTrackIndex?: number;
+      timeoutLabel: string;
+    }
+  ) {
+    const { mediaId, quality, variantSubdir, audioTrackIndex, timeoutLabel } = opts;
+
+    const sendPlaylistFromDisk = (outputDir: string, playlistPath: string) => {
+      if (res.headersSent || res.destroyed) return;
+      try {
+        const raw = fs.readFileSync(playlistPath, 'utf-8');
+        FFmpegService.touchCachedDir(outputDir);
+        res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
+        res.setHeader('Access-Control-Allow-Origin', '*');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.status(200).send(rewritePlaylistWithToken(raw, req));
+      } catch (readErr) {
+        console.error('Failed to read generated HLS playlist:', readErr);
+        if (!res.headersSent && !res.destroyed) {
+          res.status(500).json({ error: 'Generated HLS playlist unreadable' });
+        }
+      }
+    };
+
+    try {
+      const db = getDbPool();
+      const [rows]: any = await db.query('SELECT * FROM ravn_media_items WHERE id = ?', [mediaId]);
+      if (!rows || rows.length === 0) {
+        return res.status(404).json({ error: 'Media item not found' });
+      }
+
+      const media = rows[0];
+      if (!media.file_path || typeof media.file_path !== 'string' || !fs.existsSync(media.file_path) || !fs.statSync(media.file_path).isFile()) {
+        return res.status(404).json({ error: 'Source media file missing on disk' });
+      }
+
+      const job = await FFmpegService.startHlsTranscode({
+        mediaId,
+        filePath: media.file_path,
+        targetResolution: quality,
+        variantSubdir,
+        audioTrackIndex
+      });
+
+      if (FFmpegService.isPlaylistPlayable(job.outputDir, job.playlistPath)) {
+        return sendPlaylistFromDisk(job.outputDir, job.playlistPath);
+      }
+
+      if (job.status === 'failed') {
+        return res.status(500).json({ error: job.error || 'Failed to render HLS stream' });
+      }
+
+      let checks = 0;
+      let settled = false;
+      const interval = setInterval(() => {
+        if (settled) return;
+        try {
+          checks++;
+          if (res.destroyed || res.headersSent) {
+            settled = true;
+            clearInterval(interval);
+            return;
+          }
+
+          if (job.status === 'failed') {
+            settled = true;
+            clearInterval(interval);
+            res.status(500).json({ error: job.error || 'MKV/video transcode failed' });
+            return;
+          }
+
+          if (FFmpegService.isPlaylistPlayable(job.outputDir, job.playlistPath)) {
+            settled = true;
+            clearInterval(interval);
+            sendPlaylistFromDisk(job.outputDir, job.playlistPath);
+            return;
+          }
+
+          if (checks >= 60) {
+            settled = true;
+            clearInterval(interval);
+            if (!res.headersSent && !res.destroyed) {
+              res.status(504).json({ error: timeoutLabel });
+            }
+          }
+        } catch (pollErr) {
+          settled = true;
+          clearInterval(interval);
+          console.error('HLS playlist polling error:', pollErr);
+          if (!res.headersSent && !res.destroyed) {
+            res.status(500).json({ error: 'HLS playlist polling failed' });
+          }
+        }
+      }, 300);
+
+      res.on('close', () => {
+        settled = true;
+        clearInterval(interval);
+      });
+    } catch (err: any) {
+      if (err?.code === 'TRANSCODE_BUSY') {
+        res.setHeader('Retry-After', '5');
+        return res.status(503).json({ error: err.message });
+      }
+      console.error('HLS stream error:', err);
+      if (!res.headersSent && !res.destroyed) {
+        res.status(500).json({ error: err?.message || 'Failed to initiate HLS transcode' });
+      }
     }
   }
 
@@ -197,69 +347,19 @@ export class StreamController {
    * On-the-fly HLS Master Playlist generation
    */
   static async hlsPlaylist(req: Request, res: Response) {
-    const { id } = req.params;
-    const { quality = 'original', audioIndex } = req.query;
-    const db = getDbPool();
-
-    try {
-      const [rows]: any = await db.query('SELECT * FROM ravn_media_items WHERE id = ?', [id]);
-      if (!rows || rows.length === 0) {
-        return res.status(404).json({ error: 'Media item not found' });
-      }
-
-      const media = rows[0];
-      if (!fs.existsSync(media.file_path)) {
-        return res.status(404).json({ error: 'Source media file missing on disk' });
-      }
-
-      const { playlistPath } = FFmpegService.startHlsTranscode({
-        mediaId: path.basename(id),
-        filePath: media.file_path,
-        targetResolution: String(quality),
-        audioTrackIndex: audioIndex ? parseInt(String(audioIndex), 10) : undefined
-      });
-
-      const sendPlaylist = () => {
-        if (res.headersSent || res.destroyed) return;
-        res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
-        res.setHeader('Access-Control-Allow-Origin', '*');
-        res.setHeader('Cache-Control', 'no-cache');
-        try {
-          const raw = fs.readFileSync(playlistPath, 'utf-8');
-          res.status(200).send(rewritePlaylistWithToken(raw, req));
-        } catch {
-          if (!res.headersSent) res.status(500).end();
-        }
-      };
-
-      if (fs.existsSync(playlistPath) && fs.statSync(playlistPath).size > 0) {
-        return sendPlaylist();
-      }
-
-      let checks = 0;
-      const interval = setInterval(() => {
-        checks++;
-        if (res.destroyed || res.headersSent) {
-          clearInterval(interval);
-          return;
-        }
-        if (fs.existsSync(playlistPath) && fs.statSync(playlistPath).size > 0) {
-          clearInterval(interval);
-          return sendPlaylist();
-        }
-        if (checks > 24) {
-          clearInterval(interval);
-          if (!res.headersSent) {
-            res.status(504).json({ error: 'Transcoder timeout' });
-          }
-        }
-      }, 500);
-
-      res.on('close', () => clearInterval(interval));
-    } catch (err) {
-      console.error('HLS stream error:', err);
-      res.status(500).json({ error: 'Failed to initiate HLS transcode' });
+    const safeId = path.basename(req.params.id || '');
+    if (!safeId) {
+      return res.status(400).json({ error: 'Invalid media id' });
     }
+    const { quality = 'original', audioIndex } = req.query;
+    const parsedAudio = audioIndex !== undefined ? parseInt(String(audioIndex), 10) : undefined;
+
+    return StreamController.serveTranscodedPlaylist(req, res, {
+      mediaId: safeId,
+      quality: String(quality),
+      audioTrackIndex: parsedAudio !== undefined && Number.isFinite(parsedAudio) ? parsedAudio : undefined,
+      timeoutLabel: 'Transcoder timeout'
+    });
   }
 
   /**
@@ -309,75 +409,33 @@ export class StreamController {
       return res.status(400).json({ error: 'Invalid mediaId or quality (expected 1080p, 720p, or 480p)' });
     }
 
-    // Check pre-generated cache first (allows serving without DB hit)
-    const cachedPlaylist = path.join(config.storage.transcodeCacheDir, safeId, quality, 'playlist.m3u8');
-    if (fs.existsSync(cachedPlaylist) && fs.statSync(cachedPlaylist).size > 0) {
-      res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
-      res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Cache-Control', 'no-cache');
-      const raw = fs.readFileSync(cachedPlaylist, 'utf-8');
-      return res.status(200).send(rewritePlaylistWithToken(raw, req));
-    }
+    const parsedAudio = audioIndex !== undefined ? parseInt(String(audioIndex), 10) : undefined;
+    const validAudioIndex = parsedAudio !== undefined && Number.isFinite(parsedAudio) ? parsedAudio : undefined;
+    const expectedJobKey = `${safeId}:${quality}:${validAudioIndex ?? 'default'}`;
 
-    try {
-      const db = getDbPool();
-      const [rows]: any = await db.query('SELECT * FROM ravn_media_items WHERE id = ?', [safeId]);
-      if (!rows || rows.length === 0) {
-        return res.status(404).json({ error: 'Media item not found' });
-      }
-      const media = rows[0];
-      if (!fs.existsSync(media.file_path)) {
-        return res.status(404).json({ error: 'Source media file missing on disk' });
-      }
-
-      const { playlistPath } = FFmpegService.startHlsTranscode({
-        mediaId: safeId,
-        filePath: media.file_path,
-        targetResolution: quality,
-        variantSubdir: quality,
-        audioTrackIndex: audioIndex ? parseInt(String(audioIndex), 10) : undefined
-      });
-
-      const sendPlaylist = () => {
-        if (res.headersSent || res.destroyed) return;
+    // Serve verified cached variant playlist without hitting DB when already complete
+    const cachedDir = path.join(config.storage.transcodeCacheDir, safeId, quality);
+    const cachedPlaylist = path.join(cachedDir, 'playlist.m3u8');
+    if (FFmpegService.isValidCompletedCache(cachedDir, cachedPlaylist, expectedJobKey)) {
+      try {
+        FFmpegService.touchCachedDir(cachedDir);
+        const raw = fs.readFileSync(cachedPlaylist, 'utf-8');
         res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
         res.setHeader('Access-Control-Allow-Origin', '*');
         res.setHeader('Cache-Control', 'no-cache');
-        try {
-          const raw = fs.readFileSync(playlistPath, 'utf-8');
-          res.status(200).send(rewritePlaylistWithToken(raw, req));
-        } catch {
-          if (!res.headersSent) res.status(500).end();
-        }
-      };
-
-      if (fs.existsSync(playlistPath) && fs.statSync(playlistPath).size > 0) {
-        return sendPlaylist();
+        return res.status(200).send(rewritePlaylistWithToken(raw, req));
+      } catch {
+        // Fall through to DB-backed transcode path
       }
-
-      let checks = 0;
-      const interval = setInterval(() => {
-        checks++;
-        if (res.destroyed || res.headersSent) {
-          clearInterval(interval);
-          return;
-        }
-        if (fs.existsSync(playlistPath) && fs.statSync(playlistPath).size > 0) {
-          clearInterval(interval);
-          return sendPlaylist();
-        }
-        if (checks > 24) {
-          clearInterval(interval);
-          if (!res.headersSent) {
-            res.status(504).json({ error: 'ABR transcoder timeout' });
-          }
-        }
-      }, 500);
-      res.on('close', () => clearInterval(interval));
-    } catch (err) {
-      console.error('ABR variant playlist error:', err);
-      res.status(500).json({ error: 'Failed to initiate ABR variant transcode' });
     }
+
+    return StreamController.serveTranscodedPlaylist(req, res, {
+      mediaId: safeId,
+      quality,
+      variantSubdir: quality,
+      audioTrackIndex: validAudioIndex,
+      timeoutLabel: 'ABR transcoder timeout'
+    });
   }
 
   /**
@@ -393,19 +451,8 @@ export class StreamController {
     }
 
     const segmentPath = path.join(config.storage.transcodeCacheDir, safeId, quality, safeSegment);
-    if (!fs.existsSync(segmentPath)) {
-      return res.status(404).send('Variant segment not found');
-    }
-
-    if (safeSegment.endsWith('.m4s') || safeSegment.endsWith('.mp4')) {
-      res.setHeader('Content-Type', 'video/iso.segment');
-    } else if (safeSegment.endsWith('.ts')) {
-      res.setHeader('Content-Type', 'video/mp2t');
-    } else if (safeSegment.endsWith('.m3u8')) {
-      res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
-    }
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    return res.sendFile(path.resolve(segmentPath));
+    FFmpegService.touchActiveJobsForMedia(safeId);
+    return StreamController.sendSegmentFile(res, segmentPath, safeSegment, 'Variant segment not found');
   }
 
   /**
@@ -420,19 +467,8 @@ export class StreamController {
     }
 
     const segmentPath = path.join(config.storage.transcodeCacheDir, safeId, safeSegment);
-    if (!fs.existsSync(segmentPath)) {
-      return res.status(404).send('Segment not found');
-    }
-
-    if (safeSegment.endsWith('.m4s') || safeSegment.endsWith('.mp4')) {
-      res.setHeader('Content-Type', 'video/iso.segment');
-    } else if (safeSegment.endsWith('.ts')) {
-      res.setHeader('Content-Type', 'video/mp2t');
-    } else if (safeSegment.endsWith('.m3u8')) {
-      res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
-    }
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    return res.sendFile(path.resolve(segmentPath));
+    FFmpegService.touchActiveJobsForMedia(safeId);
+    return StreamController.sendSegmentFile(res, segmentPath, safeSegment, 'Segment not found');
   }
 
   /**

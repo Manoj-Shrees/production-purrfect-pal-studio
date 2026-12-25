@@ -65,15 +65,15 @@ export class EmailService {
       case 'remote':
         return {
           appName: 'RAVN Remote Play',
-          tagline: '4K HDR MetalFX streaming for PS5, PS4, Xbox, Moonlight PC & Cloud across Apple devices',
+          tagline: 'Neural 4K, 120 fps Frame Gen & HDR10 MetalFX streaming for PS5, PS4, Xbox, Moonlight PC & Cloud',
           scheme: 'ravnremote',
           ctaLabel: '🎮 1-Click Activate in RAVN Remote Play',
-          featuresLine: '4K HDR10 MetalFX, all 143 animated controller skins, 18 Pro layouts, Go Live RTMP & iCloud Sync',
-          trialHighlight1Label: 'Streaming Resolution',
-          trialHighlight1Value: '1440p / 4K UHD HDR10 + MetalFX',
+          featuresLine: 'Apple Neural 4K, 120 fps Frame Gen, HDR10 MetalFX, all 200 animated skins (20 free + 180 Pro), 18 Pro layouts, Clip Trim Studio, iPhone Duo Holo/Outer FX & Go Live',
+          trialHighlight1Label: 'Streaming Engine',
+          trialHighlight1Value: 'Neural 4K • 120 fps Frame Gen • HDR10',
           trialHighlight2Label: 'Skins & Layouts',
-          trialHighlight2Value: '143 Animated Skins • 18 Pro Layouts',
-          trialHighlight3Value: 'PS5/Xbox/PC, Pro Audio EQ, Go Live & Replay',
+          trialHighlight2Value: '200 Animated Skins • 18 Pro Layouts',
+          trialHighlight3Value: 'PS5/Xbox/PC, Clip Editor, Duo Holo FX & Go Live',
         };
       case 'player':
         return {
