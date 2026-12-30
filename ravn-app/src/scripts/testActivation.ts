@@ -856,10 +856,10 @@ async function runAllTests() {
 
     for (const page of htmlPages) {
       const content = fs.readFileSync(path.join(publicDir, page), 'utf8');
-      assert(content.includes('apple-theme.css?v=20261215-32'), `${page} must load cache-busted apple-theme.css?v=20261215-32`);
-      assert(content.includes('ravn-motion.js?v=20261215-32'), `${page} must load shared metallic nav & RAVN bird ravn-motion.js?v=20261215-32`);
+      assert(content.includes('apple-theme.css?v=20261230-1'), `${page} must load cache-busted apple-theme.css?v=20261230-1`);
+      assert(content.includes('ravn-motion.js?v=20261230-1'), `${page} must load shared lightweight ravn-motion.js?v=20261230-1`);
       assert(content.includes('id="mobileMenuBtn"') && content.includes('id="mobileDrawer"') && content.includes('mobile-drawer-cta-row'), `${page} must include accessible mobile navbar toggle, drawer, and CTA row`);
-      assert(content.includes('class="ravn-bird-stage" id="ravnBirdStage"'), `${page} must mount interactive RAVN bird stage`);
+      assert(!content.includes('ravnBirdStage') && !content.includes('ravn-bird-stage'), `${page} must have 3D RAVN bird stage removed`);
       assert(!content.includes('parallax-ambient-stage') && !content.includes('apple-spotlight') && !content.includes('parallax-orb'), `${page} must have zero legacy background orb/rain effects`);
       assert(content.includes('<meta name="color-scheme" content="dark">'), `${page} must declare dark color-scheme meta`);
       assert(content.includes('class="apple-global-nav"'), `${page} must use unified Apple global nav`);
@@ -869,18 +869,16 @@ async function runAllTests() {
     }
 
     assert(!fs.existsSync(path.join(publicDir, 'assets/bird')), 'Unused white-fringe JPEG bird sprite folder must remain removed');
-    for (const poseFile of ['raven-upstroke.png', 'raven-glide.png', 'raven-downstroke.png', 'raven-swoop.png', 'raven-bank.png', 'raven-perch.png']) {
-      assert(fs.existsSync(path.join(publicDir, 'assets/bird-3d', poseFile)), `Missing extracted 3D raven PNG sprite: ${poseFile}`);
-    }
+    assert(!fs.existsSync(path.join(publicDir, 'assets/bird-3d')), 'Removed 3D raven PNG sprite folder must remain removed');
     const indexHtml = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
     const licenseHtml = fs.readFileSync(path.join(publicDir, 'license.html'), 'utf8');
     const themeCss = fs.readFileSync(path.join(publicDir, 'assets/apple-theme.css'), 'utf8');
     const motionJs = fs.readFileSync(path.join(publicDir, 'assets/ravn-motion.js'), 'utf8');
-    assert(themeCss.includes('--nav-shine-x') && themeCss.includes('--ravn-cyan') && themeCss.includes('--ravn-sapphire') && themeCss.includes('--ravn-indigo') && themeCss.includes('--ravn-rim-angle') && themeCss.includes('.ravn-wing-fins') && themeCss.includes('.ravn-ui-ripple') && themeCss.includes('ravnMetallicShimmer') && themeCss.includes('ravnOuterAuraPulse') && themeCss.includes('.ravn-bird-stage') && themeCss.includes('.is-bird-awakened') && themeCss.includes('.apple-footer-brand') && themeCss.includes('width: 152px;') && themeCss.includes('width: 54px;') && themeCss.includes('@media (max-width: 400px)'), 'apple-theme.css must define RAVN logo obsidian-sapphire palette, outer halo aura, footer brand logo, RAVN bird stage, crest rim sweep, wing fins, click ripple, metallic shimmer & responsive system');
-    assert(!themeCss.includes('.ravn-bg-switcher') && !themeCss.includes('parallax-orb') && !themeCss.includes('apple-spotlight') && !themeCss.includes('data-bg-theme'), 'apple-theme.css must contain zero legacy background-effect themes or orbs');
-    assert(motionJs.includes('initInteractiveHoverEngine') && motionJs.includes('initStatCountUpAnimations') && motionJs.includes('initTelemetryMeterAnimations') && motionJs.includes('initUiClickRipples') && motionJs.includes('initHeroCrestInteractions') && motionJs.includes('initRavnBirdCompanion') && motionJs.includes('ravnBirdStageBack') && motionJs.includes('uDepthDim') && motionJs.includes('createRavnWebGLRenderer') && motionJs.includes('ravnRenderBackend') && motionJs.includes('gl.TRIANGLES') && motionJs.includes('uniformMatrix4fv') && motionJs.includes('makeLoft') && motionJs.includes('makeFeatherUnit') && motionJs.includes('bakeSpriteWithOuterGlow') && motionJs.includes('auraCache') && motionJs.includes('drawPhotoreal3DRavn') && motionJs.includes('spriteBank') && motionJs.includes('triggerRavnBirdSwoop') && motionJs.includes('triggerRavnBarrelRoll') && motionJs.includes('triggerRavnPerch') && motionJs.includes('triggerRavnHelixOrbit') && motionJs.includes('triggerRavnCrossPass') && motionJs.includes('triggerRavnCry') && motionJs.includes('project3D') && motionJs.includes('draw3DRavn'), 'ravn-motion.js must include dual-depth behind/front WebGL 3D rig shaders, helix/cross-pass/cry/swoop/roll/perch rigs, telemetry meters & interactive animations');
-    assert(!motionJs.includes('ravnBgCanvas') && !motionJs.includes('initBackgroundAtmosphere') && !motionJs.includes('drawThemeRaindrops') && !motionJs.includes('setRavnBackground'), 'ravn-motion.js must NOT contain removed legacy rain/theme engines');
-    assert(indexHtml.includes('ravn-wing-fins') && indexHtml.includes('data-count-to="8"'), 'index.html must include wing-blade flanking accents and telemetry count-up spans');
+    assert(themeCss.includes('--apple-black: #000000') && themeCss.includes('--apple-card-bg: #0b0d12') && themeCss.includes('.apple-footer-brand') && themeCss.includes('width: 104px;') && themeCss.includes('@media (max-width: 400px)'), 'apple-theme.css must define minimalist obsidian palette, calm hero stage crest, footer brand logo & responsive system');
+    assert(!themeCss.includes('.ravn-bird-stage') && !themeCss.includes('.ravn-wing-fins') && !themeCss.includes('.parallax-ribbon-section') && !themeCss.includes('--ravn-rim-angle') && !themeCss.includes('.ravn-bg-switcher') && !themeCss.includes('parallax-orb') && !themeCss.includes('apple-spotlight') && !themeCss.includes('data-bg-theme'), 'apple-theme.css must contain zero 3D bird stages, spinning rims, wing fins, marquee ribbons, or background effect clutter');
+    assert(motionJs.includes('initScrollChrome') && motionJs.includes('initRevealObservers') && motionJs.includes('initMobileDrawerHandlers') && motionJs.includes('initStatCountUpAnimations') && motionJs.includes('initTelemetryMeterAnimations'), 'ravn-motion.js must include lightweight scroll chrome, reveal observers, mobile drawer dismiss & telemetry animations');
+    assert(!motionJs.includes('initRavnBirdCompanion') && !motionJs.includes('createRavnWebGLRenderer') && !motionJs.includes('ravnBirdStage') && !motionJs.includes('ravnBgCanvas') && !motionJs.includes('initBackgroundAtmosphere') && !motionJs.includes('drawThemeRaindrops') && !motionJs.includes('setRavnBackground'), 'ravn-motion.js must NOT contain removed 3D bird or legacy rain/theme engines');
+    assert(!indexHtml.includes('ravn-wing-fins') && !indexHtml.includes('hero-product-dock') && indexHtml.includes('data-count-to="8"'), 'index.html must simplify hero (no duplicate dock or wing fins) and keep telemetry count-up spans');
     for (const platIcon of ['macos.png', 'ios.png', 'visionos.png', 'tvos.png']) {
       assert(fs.existsSync(path.join(publicDir, 'assets/icons/platforms', platIcon)), `Missing real Apple platform icon: ${platIcon}`);
       assert(indexHtml.includes(`/assets/icons/platforms/${platIcon}`), `index.html must reference /assets/icons/platforms/${platIcon}`);
@@ -891,7 +889,7 @@ async function runAllTests() {
       assert(indexHtml.includes(`/assets/icons/browsers/${browserIcon}`), `index.html must use real browser icon /assets/icons/browsers/${browserIcon}`);
     }
     assert(!indexHtml.includes('console-stage-aura') && !indexHtml.includes('hero-stage-spotlight'), 'index.html must keep all consoles clean without layered aura/spotlight filters');
-    assert(indexHtml.includes('parallax-ribbon-section') && indexHtml.includes('parallax-console-zoom') && indexHtml.includes('data-parallax='), 'index.html must include multi-layer parallax markup');
+    assert(!indexHtml.includes('parallax-ribbon-section') && !indexHtml.includes('data-parallax='), 'index.html must remove heavy marquee ribbons and parallax scroll attributes');
     assert(!indexHtml.includes('/assets/macos/') && !licenseHtml.includes('/assets/macos/'), 'Public HTML pages must use /downloads/macos/ product paths rather than legacy /assets/macos/');
     assert(!indexHtml.includes('/assets/screenshots/'), 'index.html must NOT contain static DM screenshots');
     assert(!indexHtml.includes('screenshotLightbox'), 'index.html must NOT contain removed screenshot lightbox');
@@ -924,44 +922,56 @@ async function runAllTests() {
     ]) {
       assert(fs.existsSync(path.join(publicDir, 'assets/video', adFile)), `Missing rendered ad video: ${adFile}`);
     }
-    assert(indexHtml.includes('$34.99') && indexHtml.includes('$29.99'), 'index.html must include Remote Play $34.99 lifetime & Pro+ $29.99/yr');
+    assert(indexHtml.includes('$69.99') && indexHtml.includes('$49.99') && indexHtml.includes('$89.99'), 'index.html must include Direct Web Remote Play pricing ($69.99 lifetime, $49.99/yr Pro+) and transparent Apple IAP comparison ($89.99)');
+    assert(indexHtml.includes('initHeroReelAutoplayObserver') && indexHtml.includes('IntersectionObserver'), 'index.html must wire IntersectionObserver scroll autoplay/pause for heroMainVideo reel');
+    assert(indexHtml.includes('Apple In-App Purchase') && licenseHtml.includes('Apple In-App Purchase'), 'index.html and license.html must disclose higher Apple In-App Purchase charges vs direct website pricing');
     assert(indexHtml.includes('FREE FOREVER ($0)') && indexHtml.includes('20 SKINS FREE') && indexHtml.includes('5 MB/S CAP'), 'index.html must include source-verified Free Forever ($0) analysis');
     assert(licenseHtml.includes('proplus_annual') && licenseHtml.includes('proplus_monthly'), 'license.html must expose Pro+ 5G Relay tiers');
     assert(licenseHtml.includes('id="freeTierBreakdownCard"') && licenseHtml.includes('id="freeHubIncludedList"') && licenseHtml.includes('id="freeHubUpgradeList"'), 'license.html must expose dynamic Free Forever ($0) comparison card');
 
+    // Verify purchase channel policy (Apple IAP > Direct Website price; non-Apple redirects to website)
+    const rpPolicy = StripeService.getRemotePlayChannelPolicy();
+    assert(rpPolicy.platformRouting.ios === 'apple_iap' && rpPolicy.platformRouting.macos === 'apple_iap' && rpPolicy.platformRouting.tvos === 'apple_iap' && rpPolicy.platformRouting.visionos === 'apple_iap', 'Apple platforms must route to apple_iap');
+    assert(rpPolicy.platformRouting.android === 'website_redirect' && rpPolicy.platformRouting.windows === 'website_redirect', 'Android & Windows must route to website_redirect');
+    assert(rpPolicy.appleInAppPurchaseUSD.monthly > rpPolicy.websiteDirectUSD.monthly && rpPolicy.appleInAppPurchaseUSD.annual > rpPolicy.websiteDirectUSD.annual && rpPolicy.appleInAppPurchaseUSD.lifetime > rpPolicy.websiteDirectUSD.lifetime && rpPolicy.appleInAppPurchaseUSD.proplus_annual > rpPolicy.websiteDirectUSD.proplus_annual, 'Apple In-App Purchase pricing must strictly exceed Direct Website pricing');
+
     // Exact 8-currency Stripe backend parity check across all 3 standalone products
     const expected8Curr: Record<'player' | 'dm' | 'remote', Record<string, { monthly: number; annual: number; lifetime: number; family: number; proplus_monthly?: number; proplus_annual?: number }>> = {
       player: {
-        usd: { monthly: 299, annual: 1999, lifetime: 0, family: 7999 },
-        eur: { monthly: 269, annual: 1799, lifetime: 0, family: 7499 },
-        gbp: { monthly: 239, annual: 1599, lifetime: 0, family: 6499 },
-        aud: { monthly: 449, annual: 2999, lifetime: 0, family: 11999 },
-        cad: { monthly: 399, annual: 2799, lifetime: 0, family: 10999 },
-        jpy: { monthly: 450, annual: 2980, lifetime: 0, family: 11980 },
-        inr: { monthly: 24900, annual: 169900, lifetime: 0, family: 649900 },
-        npr: { monthly: 39900, annual: 269900, lifetime: 0, family: 1049900 },
+        usd: { monthly: 399, annual: 3499, lifetime: 0, family: 8999 },
+        eur: { monthly: 369, annual: 3199, lifetime: 0, family: 8299 },
+        gbp: { monthly: 319, annual: 2799, lifetime: 0, family: 7199 },
+        aud: { monthly: 599, annual: 5299, lifetime: 0, family: 13499 },
+        cad: { monthly: 549, annual: 4799, lifetime: 0, family: 12499 },
+        jpy: { monthly: 600, annual: 5280, lifetime: 0, family: 13480 },
+        inr: { monthly: 32900, annual: 289900, lifetime: 0, family: 749900 },
+        npr: { monthly: 52900, annual: 469900, lifetime: 0, family: 1199900 },
       },
       dm: {
-        usd: { monthly: 499, annual: 3999, lifetime: 7999, family: 12999 },
-        eur: { monthly: 449, annual: 3699, lifetime: 7499, family: 12999 },
-        gbp: { monthly: 399, annual: 3199, lifetime: 6499, family: 10999 },
-        aud: { monthly: 799, annual: 5999, lifetime: 11999, family: 19999 },
-        cad: { monthly: 699, annual: 5499, lifetime: 10999, family: 16999 },
-        jpy: { monthly: 750, annual: 5980, lifetime: 11980, family: 19980 },
-        inr: { monthly: 39900, annual: 329900, lifetime: 649900, family: 1099900 },
-        npr: { monthly: 69900, annual: 549900, lifetime: 1099900, family: 1799900 },
+        usd: { monthly: 599, annual: 4999, lifetime: 9999, family: 14999 },
+        eur: { monthly: 549, annual: 4599, lifetime: 8999, family: 13999 },
+        gbp: { monthly: 479, annual: 3999, lifetime: 7999, family: 11999 },
+        aud: { monthly: 899, annual: 7499, lifetime: 14999, family: 22499 },
+        cad: { monthly: 829, annual: 6799, lifetime: 13499, family: 19999 },
+        jpy: { monthly: 900, annual: 7480, lifetime: 14980, family: 22480 },
+        inr: { monthly: 49900, annual: 419900, lifetime: 829900, family: 1249900 },
+        npr: { monthly: 79900, annual: 669900, lifetime: 1329900, family: 1999900 },
       },
       remote: {
-        usd: { monthly: 299, annual: 1499, lifetime: 3499, family: 5999, proplus_monthly: 499, proplus_annual: 2999 },
-        eur: { monthly: 269, annual: 1399, lifetime: 3299, family: 5499, proplus_monthly: 459, proplus_annual: 2799 },
-        gbp: { monthly: 239, annual: 1199, lifetime: 2799, family: 4799, proplus_monthly: 399, proplus_annual: 2399 },
-        aud: { monthly: 449, annual: 2299, lifetime: 5299, family: 8999, proplus_monthly: 749, proplus_annual: 4499 },
-        cad: { monthly: 399, annual: 1999, lifetime: 4799, family: 7999, proplus_monthly: 679, proplus_annual: 4099 },
-        jpy: { monthly: 450, annual: 2200, lifetime: 5200, family: 8980, proplus_monthly: 750, proplus_annual: 4490 },
-        inr: { monthly: 24900, annual: 129900, lifetime: 299900, family: 499900, proplus_monthly: 41900, proplus_annual: 247900 },
-        npr: { monthly: 39900, annual: 199900, lifetime: 479900, family: 799900, proplus_monthly: 69900, proplus_annual: 412500 },
+        usd: { monthly: 499, annual: 3999, lifetime: 6999, family: 11999, proplus_monthly: 599, proplus_annual: 4999 },
+        eur: { monthly: 459, annual: 3699, lifetime: 6499, family: 10999, proplus_monthly: 549, proplus_annual: 4599 },
+        gbp: { monthly: 399, annual: 3199, lifetime: 5499, family: 9499, proplus_monthly: 479, proplus_annual: 3999 },
+        aud: { monthly: 749, annual: 5999, lifetime: 10499, family: 17999, proplus_monthly: 899, proplus_annual: 7499 },
+        cad: { monthly: 679, annual: 5499, lifetime: 9499, family: 16499, proplus_monthly: 829, proplus_annual: 6799 },
+        jpy: { monthly: 750, annual: 5980, lifetime: 10480, family: 17980, proplus_monthly: 900, proplus_annual: 7480 },
+        inr: { monthly: 41900, annual: 329900, lifetime: 579900, family: 999900, proplus_monthly: 49900, proplus_annual: 419900 },
+        npr: { monthly: 66900, annual: 529900, lifetime: 929900, family: 1599900, proplus_monthly: 79900, proplus_annual: 669900 },
       },
     };
+    for (const checkProd of ['player', 'dm', 'remote', 'kine', 'suite'] as const) {
+      const usdCheck = StripeService.getProductPricing(checkProd, 'usd');
+      assert(usdCheck.annual > 999 && usdCheck.annual <= 4999, `${checkProd}/usd annual (${usdCheck.annual}) must be > $9.99 and <= $49.99`);
+    }
     for (const prod of ['player', 'dm', 'remote'] as const) {
       for (const [curr, exp] of Object.entries(expected8Curr[prod])) {
         const got = StripeService.getProductPricing(prod, curr);

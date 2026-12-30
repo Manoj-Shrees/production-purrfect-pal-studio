@@ -127,6 +127,8 @@ export declare const config: {
             iosUrl: string;
             visionosUrl: string;
             tvosUrl: string;
+            androidUrl: string;
+            windowsUrl: string;
         };
     };
     deepLinks: {

@@ -19,13 +19,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261230-1">
 
   <style>
     :root {
-      --bg-card: linear-gradient(155deg, rgba(226, 240, 255, 0.145) 0%, rgba(110, 172, 255, 0.085) 34%, rgba(14, 22, 44, 0.5) 72%, rgba(7, 11, 22, 0.64) 100%);
-      --bg-elevated: rgba(20, 32, 60, 0.52);
-      --border-card: rgba(186, 222, 255, 0.24);
+      --bg-card: #0b0d12;
+      --bg-elevated: #141720;
+      --border-card: rgba(255, 255, 255, 0.1);
       --border-focus: rgba(56, 160, 255, 0.72);
       --text-main: #f5f5f7;
       --text-secondary: #a1a1aa;
@@ -735,9 +735,7 @@
 
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
-
-  <!-- Unified Apple Global Navigation (44px) -->
+  <!-- Unified Apple Global Navigation -->
   <header class="apple-global-nav">
     <div class="apple-global-nav-inner">
       <a href="/" class="apple-nav-logo">
@@ -783,7 +781,7 @@
   <!-- Main Container -->
   <main id="main-content" class="apple-container">
 
-    <div class="page-header" data-parallax="0.12" data-parallax-range="120">
+    <div class="page-header">
       <div class="badge-pill">
         <span class="dot" aria-hidden="true"></span>
         OFFICIAL COMMERCIAL LICENSING &amp; ED25519 ACTIVATION
@@ -872,9 +870,9 @@
 
         <!-- 3. RAVN Remote Play (Live Universal Product + Pro+ 5G Relay) -->
         <button type="button" class="product-chip" id="prodChip_remote" onclick="selectProduct('remote')">
-          <img src="/assets/icons/ravn-remote-play-icon.png" alt="">
+          <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" alt="">
           <div class="product-chip-name">RAVN Remote Play</div>
-          <div class="product-chip-desc">4K HDR MetalFX for PS5, Xbox, PC &amp; Cloud • 143 Skins • Pro+ 5G Relay.</div>
+          <div class="product-chip-desc">4K HDR MetalFX for PS5, Xbox, PC &amp; Cloud • 200 Skins • Lower Direct Web Pricing.</div>
           <div class="platform-badge-row" style="justify-content: center;">
             <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
             <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
@@ -970,7 +968,7 @@
               <div class="plan-title" id="title_monthly">Pro Monthly</div>
               <div class="plan-sub">Month-to-month flexibility</div>
               <div class="plan-price-row">
-                <span class="plan-price-amount" id="dispPrice_monthly">$2.99</span>
+                <span class="plan-price-amount" id="dispPrice_monthly">$3.99</span>
                 <span class="plan-price-period">/ month</span>
               </div>
               <ul class="plan-features" id="features_monthly">
@@ -985,17 +983,17 @@
           <!-- Annual (Featured) -->
           <div class="plan-card popular active" id="planCard_annual" role="button" tabindex="0" onclick="selectPlan('annual')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('annual');}">
-            <div class="plan-tag" id="dispAnnualPlanTag">BEST VALUE • 7-DAY FREE TRIAL • SAVE 44%</div>
+            <div class="plan-tag" id="dispAnnualPlanTag">BEST VALUE • 7-DAY FREE TRIAL • SAVE 27%</div>
             <div>
               <div class="plan-title" id="title_annual">Pro Annual</div>
-              <div class="plan-sub" id="dispAnnualSub">Save $15.89/yr with instant 7-day trial</div>
+              <div class="plan-sub" id="dispAnnualSub">Save $12.89/yr with instant 7-day trial</div>
               <div class="plan-price-row">
-                <span class="plan-price-amount" id="dispPrice_annual">$19.99</span>
-                <span class="plan-price-period">/ year (<span id="dispPrice_annualMo">$1.67/mo</span>)</span>
+                <span class="plan-price-amount" id="dispPrice_annual">$34.99</span>
+                <span class="plan-price-period">/ year (<span id="dispPrice_annualMo">$2.92/mo</span>)</span>
               </div>
               <div id="dispAnnualSavingsBadge"
                 style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; background: rgba(48, 209, 88, 0.14); border: 1px solid rgba(48, 209, 88, 0.35); border-radius: 980px; font-size: 11.5px; font-weight: 700; color: #30d158; margin-bottom: 14px;">
-                Save $15.89 / yr (44% OFF vs Monthly)
+                Save $12.89 / yr (27% OFF vs Monthly)
               </div>
               <ul class="plan-features" id="features_annual">
                 <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial Included</strong></li>
@@ -1023,7 +1021,7 @@
                 <div
                   style="background: rgba(255, 69, 58, 0.08); border: 1px solid rgba(255, 69, 58, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #ff9a94; line-height: 1.45;">
                   <strong>Lifetime not offered for Player Pro</strong><br>
-                  Please select the <strong>Pro Annual</strong> plan (includes 7-day free trial and saves 44%).
+                  Please select the <strong>Pro Annual</strong> plan (includes 7-day free trial and saves 27%).
                 </div>
               </div>
               <ul class="plan-features" id="features_lifetime">
@@ -1042,7 +1040,7 @@
               <div class="plan-title" id="title_family">Studio Team Fleet</div>
               <div class="plan-sub" id="sub_family">Production studio fleet</div>
               <div class="plan-price-row">
-                <span class="plan-price-amount" id="dispPrice_family">$79.99</span>
+                <span class="plan-price-amount" id="dispPrice_family">$89.99</span>
                 <span class="plan-price-period">/ year</span>
               </div>
               <ul class="plan-features" id="features_family">
@@ -1080,11 +1078,11 @@
                 <div class="plan-title">Ravn Pro+ 5G Relay Monthly</div>
                 <div class="plan-sub">Zero router port forwarding on cellular &amp; hotel Wi-Fi</div>
                 <div class="plan-price-row">
-                  <span class="plan-price-amount" id="dispPrice_proplus_monthly">$4.99</span>
+                  <span class="plan-price-amount" id="dispPrice_proplus_monthly">$5.99</span>
                   <span class="plan-price-period">/ month</span>
                 </div>
                 <ul class="plan-features">
-                  <li><span class="check-icon">✓</span> <strong>Everything in Ravn Pro</strong> (4K HDR, 143 Skins, 18 Layouts)</li>
+                  <li><span class="check-icon">✓</span> <strong>Everything in Ravn Pro</strong> (4K HDR, 200 Skins, 18 Layouts)</li>
                   <li><span class="check-icon">✓</span> <strong>Zero-Config 5G Global Relay</strong> (CGNAT Bypass)</li>
                   <li><span class="check-icon">✓</span> 5 Low-Latency Edge Regions (US, EU, APAC)</li>
                 </ul>
@@ -1095,14 +1093,14 @@
             <div class="plan-card proplus" id="planCard_proplus_annual" role="button" tabindex="0" onclick="selectPlan('proplus_annual')"
               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan('proplus_annual');}">
               <div class="plan-tag" style="background: rgba(48, 209, 88, 0.16); border-color: rgba(48, 209, 88, 0.42); color: #30d158;">
-                ULTIMATE • 7-DAY FREE TRIAL • SAVE 50%
+                ULTIMATE • 7-DAY FREE TRIAL • SAVE 30%
               </div>
               <div>
                 <div class="plan-title">Ravn Pro+ 5G Relay Yearly</div>
-                <div class="plan-sub" id="dispProPlusAnnualSub">Save 50% vs monthly • 2 Apple Devices</div>
+                <div class="plan-sub" id="dispProPlusAnnualSub">Save 30% vs monthly • 2 Apple Devices</div>
                 <div class="plan-price-row">
-                  <span class="plan-price-amount" id="dispPrice_proplus_annual">$29.99</span>
-                  <span class="plan-price-period">/ year (<span id="dispPrice_proplus_annualMo">$2.50/mo</span>)</span>
+                  <span class="plan-price-amount" id="dispPrice_proplus_annual">$49.99</span>
+                  <span class="plan-price-period">/ year (<span id="dispPrice_proplus_annualMo">$4.17/mo</span>)</span>
                 </div>
                 <ul class="plan-features">
                   <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial Included</strong></li>
@@ -1129,7 +1127,7 @@
             <div style="font-size: 15.5px; font-weight: 700; color: #ffffff; margin-top: 3px;">
               <span id="summaryProductName" style="color: #ffffff;">RAVN Player Pro (8K HDR)</span>
               <span style="color: #6e6e73;"> · </span>
-              <span id="summaryPlanName" style="color: #30d158;">Pro Annual — $19.99 (/ year)</span>
+              <span id="summaryPlanName" style="color: #30d158;">Pro Annual — $34.99 (/ year)</span>
             </div>
           </div>
           <div style="font-size: 12px; color: var(--text-secondary); font-family: var(--font-mono);" id="summarySeatInfo">
@@ -1431,44 +1429,44 @@
     // DISTINCT PRICING BY PRODUCT & CURRENCY (100% Synced with stripeService.ts & RavnStore.storekit)
     const PRODUCT_PRICING_CATALOG = {
       suite: {
-        usd: { symbol: '$', monthly: '$6.99', annual: '$49.99', annualMo: '$4.16/mo', lifetime: '$99.99', family: '$199.99', annualSavings: 'Save $33.89/yr (40% OFF)', savingsPct: '40%' },
-        eur: { symbol: '€', monthly: '€6.49', annual: '€46.99', annualMo: '€3.91/mo', lifetime: '€94.99', family: '€189.99', annualSavings: 'Save €30.89/yr (40% OFF)', savingsPct: '40%' },
-        gbp: { symbol: '£', monthly: '£5.49', annual: '£39.99', annualMo: '£3.33/mo', lifetime: '£79.99', family: '£159.99', annualSavings: 'Save £25.89/yr (39% OFF)', savingsPct: '39%' },
-        aud: { symbol: 'A$', monthly: 'A$10.49', annual: 'A$79.99', annualMo: 'A$6.66/mo', lifetime: 'A$159.99', family: 'A$299.99', annualSavings: 'Save A$45.89/yr (36% OFF)', savingsPct: '36%' },
-        cad: { symbol: 'CA$', monthly: 'CA$9.49', annual: 'CA$69.99', annualMo: 'CA$5.83/mo', lifetime: 'CA$139.99', family: 'CA$269.99', annualSavings: 'Save CA$43.89/yr (39% OFF)', savingsPct: '39%' },
-        jpy: { symbol: '¥', monthly: '¥1,050', annual: '¥7,480', annualMo: '¥623/mo', lifetime: '¥14,980', family: '¥29,800', annualSavings: 'Save ¥5,120/yr (41% OFF)', savingsPct: '41%' },
-        inr: { symbol: '₹', monthly: '₹549', annual: '₹3,999', annualMo: '₹333/mo', lifetime: '₹7,999', family: '₹15,999', annualSavings: 'Save ₹2,589/yr (39% OFF)', savingsPct: '39%' },
-        npr: { symbol: 'Rs', monthly: 'Rs 899', annual: 'Rs 6,499', annualMo: 'Rs 541/mo', lifetime: 'Rs 12,999', family: 'Rs 25,999', annualSavings: 'Save Rs 4,289/yr (40% OFF)', savingsPct: '40%' }
+        usd: { symbol: '$', monthly: '$5.99', annual: '$49.99', annualMo: '$4.17/mo', lifetime: '$99.99', family: '$149.99', annualSavings: 'Save $21.89/yr (30% OFF)', savingsPct: '30%' },
+        eur: { symbol: '€', monthly: '€5.49', annual: '€45.99', annualMo: '€3.83/mo', lifetime: '€89.99', family: '€139.99', annualSavings: 'Save €19.89/yr (30% OFF)', savingsPct: '30%' },
+        gbp: { symbol: '£', monthly: '£4.79', annual: '£39.99', annualMo: '£3.33/mo', lifetime: '£79.99', family: '£119.99', annualSavings: 'Save £17.49/yr (30% OFF)', savingsPct: '30%' },
+        aud: { symbol: 'A$', monthly: 'A$8.99', annual: 'A$74.99', annualMo: 'A$6.25/mo', lifetime: 'A$149.99', family: 'A$224.99', annualSavings: 'Save A$32.89/yr (30% OFF)', savingsPct: '30%' },
+        cad: { symbol: 'CA$', monthly: 'CA$8.29', annual: 'CA$67.99', annualMo: 'CA$5.67/mo', lifetime: 'CA$134.99', family: 'CA$199.99', annualSavings: 'Save CA$31.49/yr (32% OFF)', savingsPct: '32%' },
+        jpy: { symbol: '¥', monthly: '¥900', annual: '¥7,480', annualMo: '¥623/mo', lifetime: '¥14,980', family: '¥22,480', annualSavings: 'Save ¥3,320/yr (31% OFF)', savingsPct: '31%' },
+        inr: { symbol: '₹', monthly: '₹499', annual: '₹4,199', annualMo: '₹350/mo', lifetime: '₹8,299', family: '₹12,499', annualSavings: 'Save ₹1,789/yr (30% OFF)', savingsPct: '30%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 799', annual: 'Rs 6,699', annualMo: 'Rs 558/mo', lifetime: 'Rs 13,299', family: 'Rs 19,999', annualSavings: 'Save Rs 2,889/yr (30% OFF)', savingsPct: '30%' }
       },
       player: {
-        usd: { symbol: '$', monthly: '$2.99', annual: '$19.99', annualMo: '$1.67/mo', lifetime: null, family: '$79.99', annualSavings: 'Save $15.89/yr (44% OFF)', savingsPct: '44%' },
-        eur: { symbol: '€', monthly: '€2.69', annual: '€17.99', annualMo: '€1.50/mo', lifetime: null, family: '€74.99', annualSavings: 'Save €14.29/yr (44% OFF)', savingsPct: '44%' },
-        gbp: { symbol: '£', monthly: '£2.39', annual: '£15.99', annualMo: '£1.33/mo', lifetime: null, family: '£64.99', annualSavings: 'Save £12.69/yr (44% OFF)', savingsPct: '44%' },
-        aud: { symbol: 'A$', monthly: 'A$4.49', annual: 'A$29.99', annualMo: 'A$2.50/mo', lifetime: null, family: 'A$119.99', annualSavings: 'Save A$23.89/yr (44% OFF)', savingsPct: '44%' },
-        cad: { symbol: 'CA$', monthly: 'CA$3.99', annual: 'CA$27.99', annualMo: 'CA$2.33/mo', lifetime: null, family: 'CA$109.99', annualSavings: 'Save CA$19.89/yr (42% OFF)', savingsPct: '42%' },
-        jpy: { symbol: '¥', monthly: '¥450', annual: '¥2,980', annualMo: '¥248/mo', lifetime: null, family: '¥11,980', annualSavings: 'Save ¥2,420/yr (45% OFF)', savingsPct: '45%' },
-        inr: { symbol: '₹', monthly: '₹249', annual: '₹1,699', annualMo: '₹141/mo', lifetime: null, family: '₹6,499', annualSavings: 'Save ₹1,289/yr (43% OFF)', savingsPct: '43%' },
-        npr: { symbol: 'Rs', monthly: 'Rs 399', annual: 'Rs 2,699', annualMo: 'Rs 224/mo', lifetime: null, family: 'Rs 10,499', annualSavings: 'Save Rs 2,089/yr (44% OFF)', savingsPct: '44%' }
+        usd: { symbol: '$', monthly: '$3.99', annual: '$34.99', annualMo: '$2.92/mo', lifetime: null, family: '$89.99', annualSavings: 'Save $12.89/yr (27% OFF)', savingsPct: '27%' },
+        eur: { symbol: '€', monthly: '€3.69', annual: '€31.99', annualMo: '€2.67/mo', lifetime: null, family: '€82.99', annualSavings: 'Save €12.29/yr (28% OFF)', savingsPct: '28%' },
+        gbp: { symbol: '£', monthly: '£3.19', annual: '£27.99', annualMo: '£2.33/mo', lifetime: null, family: '£71.99', annualSavings: 'Save £10.29/yr (27% OFF)', savingsPct: '27%' },
+        aud: { symbol: 'A$', monthly: 'A$5.99', annual: 'A$52.99', annualMo: 'A$4.42/mo', lifetime: null, family: 'A$134.99', annualSavings: 'Save A$18.89/yr (26% OFF)', savingsPct: '26%' },
+        cad: { symbol: 'CA$', monthly: 'CA$5.49', annual: 'CA$47.99', annualMo: 'CA$4.00/mo', lifetime: null, family: 'CA$124.99', annualSavings: 'Save CA$17.89/yr (27% OFF)', savingsPct: '27%' },
+        jpy: { symbol: '¥', monthly: '¥600', annual: '¥5,280', annualMo: '¥440/mo', lifetime: null, family: '¥13,480', annualSavings: 'Save ¥1,920/yr (27% OFF)', savingsPct: '27%' },
+        inr: { symbol: '₹', monthly: '₹329', annual: '₹2,899', annualMo: '₹242/mo', lifetime: null, family: '₹7,499', annualSavings: 'Save ₹1,049/yr (27% OFF)', savingsPct: '27%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 529', annual: 'Rs 4,699', annualMo: 'Rs 392/mo', lifetime: null, family: 'Rs 11,999', annualSavings: 'Save Rs 1,649/yr (26% OFF)', savingsPct: '26%' }
       },
       dm: {
-        usd: { symbol: '$', monthly: '$4.99', annual: '$39.99', annualMo: '$3.33/mo', lifetime: '$79.99', family: '$129.99', annualSavings: 'Save $19.89/yr (33% OFF)', savingsPct: '33%' },
-        eur: { symbol: '€', monthly: '€4.49', annual: '€36.99', annualMo: '€3.08/mo', lifetime: '€74.99', family: '€129.99', annualSavings: 'Save €16.89/yr (31% OFF)', savingsPct: '31%' },
-        gbp: { symbol: '£', monthly: '£3.99', annual: '£31.99', annualMo: '£2.66/mo', lifetime: '£64.99', family: '£109.99', annualSavings: 'Save £15.89/yr (33% OFF)', savingsPct: '33%' },
-        aud: { symbol: 'A$', monthly: 'A$7.99', annual: 'A$59.99', annualMo: 'A$4.99/mo', lifetime: 'A$119.99', family: 'A$199.99', annualSavings: 'Save A$35.89/yr (37% OFF)', savingsPct: '37%' },
-        cad: { symbol: 'CA$', monthly: 'CA$6.99', annual: 'CA$54.99', annualMo: 'CA$4.58/mo', lifetime: 'CA$109.99', family: 'CA$169.99', annualSavings: 'Save CA$28.89/yr (34% OFF)', savingsPct: '34%' },
-        jpy: { symbol: '¥', monthly: '¥750', annual: '¥5,980', annualMo: '¥498/mo', lifetime: '¥11,980', family: '¥19,980', annualSavings: 'Save ¥3,020/yr (34% OFF)', savingsPct: '34%' },
-        inr: { symbol: '₹', monthly: '₹399', annual: '₹3,299', annualMo: '₹274/mo', lifetime: '₹6,499', family: '₹10,999', annualSavings: 'Save ₹1,489/yr (31% OFF)', savingsPct: '31%' },
-        npr: { symbol: 'Rs', monthly: 'Rs 699', annual: 'Rs 5,499', annualMo: 'Rs 458/mo', lifetime: 'Rs 10,999', family: 'Rs 17,999', annualSavings: 'Save Rs 2,889/yr (34% OFF)', savingsPct: '34%' }
+        usd: { symbol: '$', monthly: '$5.99', annual: '$49.99', annualMo: '$4.17/mo', lifetime: '$99.99', family: '$149.99', annualSavings: 'Save $21.89/yr (30% OFF)', savingsPct: '30%' },
+        eur: { symbol: '€', monthly: '€5.49', annual: '€45.99', annualMo: '€3.83/mo', lifetime: '€89.99', family: '€139.99', annualSavings: 'Save €19.89/yr (30% OFF)', savingsPct: '30%' },
+        gbp: { symbol: '£', monthly: '£4.79', annual: '£39.99', annualMo: '£3.33/mo', lifetime: '£79.99', family: '£119.99', annualSavings: 'Save £17.49/yr (30% OFF)', savingsPct: '30%' },
+        aud: { symbol: 'A$', monthly: 'A$8.99', annual: 'A$74.99', annualMo: 'A$6.25/mo', lifetime: 'A$149.99', family: 'A$224.99', annualSavings: 'Save A$32.89/yr (30% OFF)', savingsPct: '30%' },
+        cad: { symbol: 'CA$', monthly: 'CA$8.29', annual: 'CA$67.99', annualMo: 'CA$5.67/mo', lifetime: 'CA$134.99', family: 'CA$199.99', annualSavings: 'Save CA$31.49/yr (32% OFF)', savingsPct: '32%' },
+        jpy: { symbol: '¥', monthly: '¥900', annual: '¥7,480', annualMo: '¥623/mo', lifetime: '¥14,980', family: '¥22,480', annualSavings: 'Save ¥3,320/yr (31% OFF)', savingsPct: '31%' },
+        inr: { symbol: '₹', monthly: '₹499', annual: '₹4,199', annualMo: '₹350/mo', lifetime: '₹8,299', family: '₹12,499', annualSavings: 'Save ₹1,789/yr (30% OFF)', savingsPct: '30%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 799', annual: 'Rs 6,699', annualMo: 'Rs 558/mo', lifetime: 'Rs 13,299', family: 'Rs 19,999', annualSavings: 'Save Rs 2,889/yr (30% OFF)', savingsPct: '30%' }
       },
       remote: {
-        usd: { symbol: '$', monthly: '$2.99', annual: '$14.99', annualMo: '$1.25/mo', lifetime: '$34.99', family: '$59.99', proplus_monthly: '$4.99', proplus_annual: '$29.99', proplusAnnualMo: '$2.50/mo', annualSavings: 'Save $20.89/yr (58% OFF)', savingsPct: '58%' },
-        eur: { symbol: '€', monthly: '€2.69', annual: '€13.99', annualMo: '€1.17/mo', lifetime: '€32.99', family: '€54.99', proplus_monthly: '€4.59', proplus_annual: '€27.99', proplusAnnualMo: '€2.33/mo', annualSavings: 'Save €18.29/yr (57% OFF)', savingsPct: '57%' },
-        gbp: { symbol: '£', monthly: '£2.39', annual: '£11.99', annualMo: '£1.00/mo', lifetime: '£27.99', family: '£47.99', proplus_monthly: '£3.99', proplus_annual: '£23.99', proplusAnnualMo: '£2.00/mo', annualSavings: 'Save £16.69/yr (58% OFF)', savingsPct: '58%' },
-        aud: { symbol: 'A$', monthly: 'A$4.49', annual: 'A$22.99', annualMo: 'A$1.92/mo', lifetime: 'A$52.99', family: 'A$89.99', proplus_monthly: 'A$7.49', proplus_annual: 'A$44.99', proplusAnnualMo: 'A$3.75/mo', annualSavings: 'Save A$30.89/yr (57% OFF)', savingsPct: '57%' },
-        cad: { symbol: 'CA$', monthly: 'CA$3.99', annual: 'CA$19.99', annualMo: 'CA$1.67/mo', lifetime: 'CA$47.99', family: 'CA$79.99', proplus_monthly: 'CA$6.79', proplus_annual: 'CA$40.99', proplusAnnualMo: 'CA$3.42/mo', annualSavings: 'Save CA$27.89/yr (58% OFF)', savingsPct: '58%' },
-        jpy: { symbol: '¥', monthly: '¥450', annual: '¥2,200', annualMo: '¥183/mo', lifetime: '¥5,200', family: '¥8,980', proplus_monthly: '¥750', proplus_annual: '¥4,490', proplusAnnualMo: '¥374/mo', annualSavings: 'Save ¥3,200/yr (59% OFF)', savingsPct: '59%' },
-        inr: { symbol: '₹', monthly: '₹249', annual: '₹1,299', annualMo: '₹108/mo', lifetime: '₹2,999', family: '₹4,999', proplus_monthly: '₹419', proplus_annual: '₹2,479', proplusAnnualMo: '₹207/mo', annualSavings: 'Save ₹1,689/yr (57% OFF)', savingsPct: '57%' },
-        npr: { symbol: 'Rs', monthly: 'Rs 399', annual: 'Rs 1,999', annualMo: 'Rs 167/mo', lifetime: 'Rs 4,799', family: 'Rs 7,999', proplus_monthly: 'Rs 699', proplus_annual: 'Rs 4,125', proplusAnnualMo: 'Rs 344/mo', annualSavings: 'Save Rs 2,789/yr (58% OFF)', savingsPct: '58%' }
+        usd: { symbol: '$', monthly: '$4.99', annual: '$39.99', annualMo: '$3.33/mo', lifetime: '$69.99', family: '$119.99', proplus_monthly: '$5.99', proplus_annual: '$49.99', proplusAnnualMo: '$4.17/mo', annualSavings: 'Save $19.89/yr (33% OFF)', savingsPct: '33%' },
+        eur: { symbol: '€', monthly: '€4.59', annual: '€36.99', annualMo: '€3.08/mo', lifetime: '€64.99', family: '€109.99', proplus_monthly: '€5.49', proplus_annual: '€45.99', proplusAnnualMo: '€3.83/mo', annualSavings: 'Save €18.09/yr (33% OFF)', savingsPct: '33%' },
+        gbp: { symbol: '£', monthly: '£3.99', annual: '£31.99', annualMo: '£2.67/mo', lifetime: '£54.99', family: '£94.99', proplus_monthly: '£4.79', proplus_annual: '£39.99', proplusAnnualMo: '£3.33/mo', annualSavings: 'Save £15.89/yr (33% OFF)', savingsPct: '33%' },
+        aud: { symbol: 'A$', monthly: 'A$7.49', annual: 'A$59.99', annualMo: 'A$5.00/mo', lifetime: 'A$104.99', family: 'A$179.99', proplus_monthly: 'A$8.99', proplus_annual: 'A$74.99', proplusAnnualMo: 'A$6.25/mo', annualSavings: 'Save A$29.89/yr (33% OFF)', savingsPct: '33%' },
+        cad: { symbol: 'CA$', monthly: 'CA$6.79', annual: 'CA$54.99', annualMo: 'CA$4.58/mo', lifetime: 'CA$94.99', family: 'CA$164.99', proplus_monthly: 'CA$8.29', proplus_annual: 'CA$67.99', proplusAnnualMo: 'CA$5.67/mo', annualSavings: 'Save CA$26.49/yr (33% OFF)', savingsPct: '33%' },
+        jpy: { symbol: '¥', monthly: '¥750', annual: '¥5,980', annualMo: '¥498/mo', lifetime: '¥10,480', family: '¥17,980', proplus_monthly: '¥900', proplus_annual: '¥7,480', proplusAnnualMo: '¥623/mo', annualSavings: 'Save ¥3,020/yr (34% OFF)', savingsPct: '34%' },
+        inr: { symbol: '₹', monthly: '₹419', annual: '₹3,299', annualMo: '₹275/mo', lifetime: '₹5,799', family: '₹9,999', proplus_monthly: '₹499', proplus_annual: '₹4,199', proplusAnnualMo: '₹350/mo', annualSavings: 'Save ₹1,729/yr (34% OFF)', savingsPct: '34%' },
+        npr: { symbol: 'Rs', monthly: 'Rs 669', annual: 'Rs 5,299', annualMo: 'Rs 442/mo', lifetime: 'Rs 9,299', family: 'Rs 15,999', proplus_monthly: 'Rs 799', proplus_annual: 'Rs 6,699', proplusAnnualMo: 'Rs 558/mo', annualSavings: 'Save Rs 2,729/yr (34% OFF)', savingsPct: '34%' }
       }
     };
 
@@ -1659,7 +1657,7 @@
         ],
         upgrades: [
           '1440p & 4K UHD HDR10 streaming + MetalFX Super-Resolution & OLED / CRT / Night-Vision shaders',
-          'All 143 animated controller skins & all 18 Pro layouts (4-Finger Claw, Edge, Sniper FPS) + Macros',
+          'All 200 animated controller skins & all 18 Pro layouts (4-Finger Claw, Edge, Sniper FPS) + Macros',
           'Players 1–4 Wireless Couch Co-Op Hub + Pro Audio EQ (FPS Footsteps) & Voice Mic Noise Gate',
           'Go Live RTMP Broadcast (Twitch/YouTube), 60s Instant Replay, External Display & iCloud Sync',
           'Pro+ 5G Global Relay: 1-tap CGNAT & hotel Wi-Fi bypass across IAD, PDX, FRA, SYD & NRT nodes'
@@ -1736,7 +1734,7 @@
           lifeAction.innerHTML = `
             <div style="background: rgba(255, 69, 58, 0.08); border: 1px solid rgba(255, 69, 58, 0.25); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #ff9a94; line-height: 1.45;">
               <strong>Lifetime not offered for Player Pro</strong><br>
-              Please choose <strong>Pro Annual</strong> (includes 7-day free trial and saves 44%).
+              Please choose <strong>Pro Annual</strong> (includes 7-day free trial and saves 27%).
             </div>`;
         }
         featMon.innerHTML = `
@@ -1776,7 +1774,7 @@
           <li><span class="check-icon">✓</span> Chrome, Firefox, Edge, Brave &amp; Safari</li>
           <li><span class="check-icon">✓</span> AirLink LAN Peer Transfer</li>`;
         featAnn.innerHTML = `
-          <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial • Save 33%</strong></li>
+          <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial • Save 30%</strong></li>
           <li><span class="check-icon">✓</span> 1 Mac Seat (Transferable anytime)</li>
           <li><span class="check-icon">✓</span> Whisper AI On-Device Subtitling</li>
           <li><span class="check-icon">✓</span> Stream Grabber Pro &amp; Media Queue</li>`;
@@ -1790,37 +1788,37 @@
           <li><span class="check-icon">✓</span> Centralized Seat Unlink &amp; Transfer</li>
           <li><span class="check-icon">✓</span> Priority Commercial SLA Support</li>`;
       } else if (prod === 'remote') {
-        step2Desc.textContent = 'Pricing synchronized with App Store StoreKit 2 — includes Ravn Pro & Pro+ 5G Global Relay.';
-        if (famSub) famSub.textContent = '5 Apple Devices Family & Studio Fleet';
+        step2Desc.textContent = 'Direct Website Pricing (lower than Apple In-App Purchase, which charges $5.99/mo • $49.99/yr • $89.99 Lifetime due to App Store fees). Unlocks Apple, Android & Windows.';
+        if (famSub) famSub.textContent = '5 Devices Family & Studio Fleet (Apple, Android & Windows)';
         if (lifeTag) {
           lifeTag.style.display = 'inline-flex';
           lifeTag.style.background = 'rgba(191, 90, 242, 0.16)';
           lifeTag.style.border = '1px solid rgba(191, 90, 242, 0.42)';
           lifeTag.style.color = '#d896ff';
-          lifeTag.textContent = 'UNIVERSAL ONE-TIME PURCHASE';
+          lifeTag.textContent = 'DIRECT WEB • SAVE VS APPLE IAP';
         }
         if (lifeTitle) lifeTitle.textContent = 'Ravn Pro Lifetime';
-        if (lifeSub) lifeSub.textContent = 'Own forever across iPhone, iPad, Mac, Apple TV & Vision Pro';
+        if (lifeSub) lifeSub.textContent = 'Own forever across Apple, Android & Windows (Apple IAP: $89.99)';
         if (lifeAction) lifeAction.innerHTML = '';
         featMon.innerHTML = `
-          <li><span class="check-icon">✓</span> Universal (iPhone, iPad, Mac, Apple TV &amp; Vision Pro)</li>
+          <li><span class="check-icon">✓</span> Cross-Platform (Apple, Android &amp; Windows)</li>
           <li><span class="check-icon">✓</span> 1440p / 4K UHD HDR10 &amp; MetalFX Super-Resolution</li>
-          <li><span class="check-icon">✓</span> All 143 Animated Controller Skins &amp; 18 Pro Layouts</li>
+          <li><span class="check-icon">✓</span> All 200 Animated Controller Skins &amp; 18 Pro Layouts</li>
           <li><span class="check-icon">✓</span> Players 1–4 Co-Op, Pro Audio EQ &amp; Mic Gate</li>`;
         featAnn.innerHTML = `
-          <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial • Save 58%</strong></li>
+          <li><span class="check-icon">✓</span> <strong>7-Day Instant Free Trial • Save 33% vs Monthly</strong></li>
           <li><span class="check-icon">✓</span> PS5, PS4, Xbox Series X|S, Moonlight PC &amp; Cloud Hub</li>
           <li><span class="check-icon">✓</span> Go Live RTMP Broadcast &amp; 60s Instant Replay</li>
           <li><span class="check-icon">✓</span> iCloud Sync, External Display &amp; Custom Macros</li>`;
         featLife.innerHTML = `
-          <li><span class="check-icon">✓</span> <strong>Pay Once — Own Forever Across All Apple Devices</strong></li>
-          <li><span class="check-icon">✓</span> All 143 Animated Skins &amp; 18 Pro Layouts Forever</li>
+          <li><span class="check-icon">✓</span> <strong>Pay Once — Own Forever Across Apple, Android &amp; Windows</strong></li>
+          <li><span class="check-icon">✓</span> All 200 Animated Skins &amp; 18 Pro Layouts Forever</li>
           <li><span class="check-icon">✓</span> 4K HDR MetalFX Upscaler &amp; DualSense Haptics</li>
           <li><span class="check-icon">✓</span> Ed25519 Offline License &amp; 2 Hardware Seats</li>`;
         featFam.innerHTML = `
-          <li><span class="check-icon">✓</span> <strong>5 Apple Devices Fleet Pass + 5G Relay Included</strong></li>
+          <li><span class="check-icon">✓</span> <strong>5 Devices Fleet Pass + 5G Relay Included</strong></li>
           <li><span class="check-icon">✓</span> Centralized Seat Management &amp; Instant Transfer</li>
-          <li><span class="check-icon">✓</span> All 143 Skins, Go Live RTMP &amp; Priority Support</li>`;
+          <li><span class="check-icon">✓</span> All 200 Skins, Go Live RTMP &amp; Priority Support</li>`;
       }
     }
 
@@ -1832,7 +1830,7 @@
           fb.style.background = 'rgba(255, 69, 58, 0.14)';
           fb.style.border = '1px solid rgba(255, 69, 58, 0.38)';
           fb.style.color = '#ff8078';
-          fb.textContent = 'Lifetime licenses are not available for RAVN Player Pro. Switched to Pro Annual (Save 44% with 7-Day Free Trial).';
+          fb.textContent = 'Lifetime licenses are not available for RAVN Player Pro. Switched to Pro Annual (Save 27% with 7-Day Free Trial).';
           setTimeout(() => { fb.style.display = 'none'; }, 6000);
         }
         selectPlan('annual');
@@ -1876,16 +1874,16 @@
         const ppM = document.getElementById('dispPrice_proplus_monthly');
         const ppA = document.getElementById('dispPrice_proplus_annual');
         const ppAMo = document.getElementById('dispPrice_proplus_annualMo');
-        if (ppM) ppM.textContent = c.proplus_monthly || '$4.99';
-        if (ppA) ppA.textContent = c.proplus_annual || '$29.99';
-        if (ppAMo) ppAMo.textContent = c.proplusAnnualMo || '$2.50/mo';
+        if (ppM) ppM.textContent = c.proplus_monthly || '$5.99';
+        if (ppA) ppA.textContent = c.proplus_annual || '$49.99';
+        if (ppAMo) ppAMo.textContent = c.proplusAnnualMo || '$4.17/mo';
       }
 
       const tagAnn = document.getElementById('dispAnnualPlanTag');
       const subAnn = document.getElementById('dispAnnualSub');
       const badgeAnn = document.getElementById('dispAnnualSavingsBadge');
-      if (tagAnn) tagAnn.textContent = `BEST VALUE • 7-DAY FREE TRIAL • SAVE ${c.savingsPct || '44%'}`;
-      if (subAnn) subAnn.textContent = `${c.annualSavings || 'Save 44%'} with instant 7-day trial`;
+      if (tagAnn) tagAnn.textContent = `BEST VALUE • 7-DAY FREE TRIAL • SAVE ${c.savingsPct || '27%'}`;
+      if (subAnn) subAnn.textContent = `${c.annualSavings || 'Save 27%'} with instant 7-day trial`;
       if (badgeAnn) badgeAnn.innerHTML = `<strong>${c.annualSavings}</strong> vs Monthly`;
 
       const elPriceLife = document.getElementById('dispPrice_lifetime');
@@ -1907,9 +1905,9 @@
         activePrice = c.monthly;
         activePeriod = '/ month';
         activeSeats = '1 Device Seat · Cancel or transfer anytime';
-        activeSavingsNote = ` · <span style="color: #a1a1a6;">Switch to Annual to save ${c.savingsPct || '44%'}</span>`;
+        activeSavingsNote = ` · <span style="color: #a1a1a6;">Switch to Annual to save ${c.savingsPct || '27%'}</span>`;
       } else if (selectedPlan === 'lifetime') {
-        activePrice = c.lifetime || '$34.99';
+        activePrice = c.lifetime || '$69.99';
         activePeriod = 'One-Time';
         activeSeats = selectedProduct === 'remote'
           ? 'Universal Apple Devices (2 Seats) · Lifetime Ownership'
@@ -1923,15 +1921,15 @@
           : '5 Mac Seats Fleet License · Studio Production';
         activeSavingsNote = ' · <span style="color: #d896ff; font-weight: 700;">5-Seat Fleet Pass</span>';
       } else if (selectedPlan === 'proplus_monthly') {
-        activePrice = c.proplus_monthly || '$4.99';
+        activePrice = c.proplus_monthly || '$5.99';
         activePeriod = '/ month';
         activeSeats = '1 Device · Full Ravn Pro + Zero-Config 5G Global Relay';
         activeSavingsNote = ' · <span style="color: #7ee2ff; font-weight: 700;">CGNAT Bypass Relay</span>';
       } else if (selectedPlan === 'proplus_annual') {
-        activePrice = c.proplus_annual || '$29.99';
+        activePrice = c.proplus_annual || '$49.99';
         activePeriod = '/ year';
         activeSeats = '2 Devices · 7-Day Free Trial · Full Pro + 5G Global Relay';
-        activeSavingsNote = ' · <span style="color: #30d158; font-weight: 700;">Save 50% + 5G Relay</span>';
+        activeSavingsNote = ' · <span style="color: #30d158; font-weight: 700;">Save 30% + 5G Relay</span>';
       }
 
       const sumProd = document.getElementById('summaryProductName');
@@ -2216,10 +2214,10 @@
           const dmCardHtml = makeCard(unlockedDm, '/assets/icons/ravn-dm-icon.png', 'Download Manager Turbo',
             '48 Parallel Turbo Streams, Wi-Fi + 5G Channel Bonding, Whisper AI & Browser Extensions.',
             dmProto, 'Launch DM Turbo', 'dm', '#30d158');
-          const remoteCardHtml = makeCard(unlockedRemote, '/assets/icons/ravn-remote-play-icon.png', 'RAVN Remote Play',
+          const remoteCardHtml = makeCard(unlockedRemote, '/assets/icons/ravn-remote-play-icon.png?v=20261229', 'RAVN Remote Play',
             includesRelay
-              ? '4K HDR MetalFX for PS5, Xbox & PC • 143 Skins • 18 Pro Layouts • Zero-Config 5G Global Relay Active.'
-              : '4K HDR MetalFX for PS5, Xbox & PC • All 143 Animated Skins & 18 Pro Layouts.',
+              ? '4K HDR MetalFX for PS5, Xbox & PC • 200 Skins • 18 Pro Layouts • Zero-Config 5G Global Relay Active.'
+              : '4K HDR MetalFX for PS5, Xbox & PC • All 200 Animated Skins & 18 Pro Layouts.',
             remoteProto, 'Launch RAVN Remote Play', 'remote', '#d896ff');
           const labsCardHtml = prodType === 'suite' ? `
             <div class="product-status-card active-unlocked">
@@ -2621,7 +2619,7 @@
       document.getElementById('activationResultBox').style.display = 'none';
     }
   </script>
-  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
+  <script src="/assets/ravn-motion.js?v=20261230-1" defer></script>
 </body>
 
 </html>

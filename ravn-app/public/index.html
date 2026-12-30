@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#04060c">
+  <meta name="theme-color" content="#000000">
   <title>RAVN — Pro 8K Cinema, Gigabit Download Engine &amp; 4K Remote Play for Apple Silicon</title>
   <meta name="description"
     content="Precision engineered for Apple Silicon. RAVN Player Pro for 8K ProRes cinema, RAVN DM Turbo for 48-stream gigabit downloads, and RAVN Remote Play with Pro+ 5G Global Relay for 4K HDR PS5, Xbox, PC &amp; Cloud gaming across iPhone, iPad, Mac, Apple TV &amp; Vision Pro.">
@@ -22,7 +22,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261230-1">
 
   <style>
     /* Product Lineup Pill Strip */
@@ -72,28 +72,6 @@
       text-transform: uppercase;
     }
 
-    /* 3D Specular Tilt Card */
-    .apple-tilt-card {
-      position: relative;
-      transition: transform 0.24s var(--apple-ease), box-shadow 0.24s var(--apple-ease), border-color 0.24s ease;
-    }
-
-    .apple-tilt-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(560px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.065), transparent 44%);
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .apple-tilt-card:hover::before {
-      opacity: 1;
-    }
-
     /* Equalizer Bars (opt-in motion) */
     @keyframes eqAppleBounce {
       0%, 100% { height: 4px; }
@@ -137,18 +115,16 @@
     }
 
     .extension-card {
-      background: linear-gradient(155deg, rgba(226, 240, 255, 0.13) 0%, rgba(18, 28, 54, 0.48) 100%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid rgba(186, 222, 255, 0.22);
-      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), 0 14px 34px rgba(2, 4, 12, 0.44);
-      border-radius: 22px;
-      padding: 26px 20px;
+      background: #10131a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      padding: 24px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--apple-ease);
       text-decoration: none;
       color: inherit;
       cursor: pointer;
@@ -156,9 +132,9 @@
     }
 
     .extension-card:hover {
-      background: linear-gradient(155deg, rgba(165, 222, 255, 0.2) 0%, rgba(24, 42, 78, 0.62) 100%);
+      background: #161a24;
       border-color: var(--apple-border-hover);
-      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), 0 18px 42px rgba(2, 4, 12, 0.58);
+      transform: translateY(-2px);
     }
 
     .extension-icon {
@@ -183,13 +159,10 @@
     }
 
     .feature-mini-card {
-      background: linear-gradient(155deg, rgba(226, 240, 255, 0.12) 0%, rgba(16, 26, 52, 0.48) 100%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-      backdrop-filter: blur(18px) saturate(155%);
-      border: 1px solid rgba(186, 222, 255, 0.2);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 26px rgba(2, 4, 12, 0.38);
-      border-radius: 18px;
-      padding: 18px 20px;
+      background: #10131a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px 18px;
     }
 
     .feature-mini-title {
@@ -266,10 +239,8 @@
 
     /* Pricing Cards */
     .pricing-card-featured {
-      border-color: rgba(90, 200, 255, 0.56);
-      background: linear-gradient(155deg, rgba(41, 151, 255, 0.18) 0%, rgba(14, 24, 48, 0.56) 54%, rgba(8, 12, 26, 0.68) 100%);
-      -webkit-backdrop-filter: blur(26px) saturate(175%);
-      backdrop-filter: blur(26px) saturate(175%);
+      border-color: rgba(10, 132, 255, 0.5);
+      background: #0f131d;
     }
 
     .pricing-feature-list {
@@ -296,18 +267,16 @@
     /* Pro+ 5G Relay Upgrade Strip */
     .proplus-strip {
       margin-top: 22px;
-      padding: 26px 30px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(100, 210, 255, 0.14) 0%, rgba(191, 90, 242, 0.14) 52%, rgba(10, 16, 32, 0.62) 100%);
-      -webkit-backdrop-filter: blur(24px) saturate(170%);
-      backdrop-filter: blur(24px) saturate(170%);
-      border: 1px solid rgba(100, 210, 255, 0.4);
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: #0b0d12;
+      border: 1px solid rgba(100, 210, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 20px;
-      box-shadow: var(--apple-specular), 0 18px 46px rgba(2, 4, 12, 0.52);
+      box-shadow: var(--apple-specular);
     }
 
     /* Dialog Inner Styles */
@@ -364,11 +333,8 @@
 
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-  <!-- Interactive Vector RAVN Bird Flight Stage -->
-  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
-
   <!-- ══════════════════════════════════════════════════════════════
-       1. UNIFIED APPLE GLOBAL NAVIGATION (44px)
+       1. UNIFIED APPLE GLOBAL NAVIGATION
        ══════════════════════════════════════════════════════════════ -->
   <header class="apple-global-nav">
     <div class="apple-global-nav-inner">
@@ -456,12 +422,12 @@
   <main id="main-content">
 
     <!-- ══════════════════════════════════════════════════════════════
-         3. CINEMATIC HERO WITH MULTI-LAYER PARALLAX
+         3. CLEAN MINIMALIST HERO SHOWCASE
          ══════════════════════════════════════════════════════════════ -->
     <section class="apple-section apple-parallax-container" id="overview"
-      style="padding-top: 60px; text-align: center;">
+      style="padding-top: 56px; text-align: center;">
       <div class="apple-container">
-        <div data-parallax="0.20" data-parallax-range="150">
+        <div>
           <span class="apple-eyebrow apple-eyebrow-accent">RAVN ECOSYSTEM 2.5 • PURRFECT PAL STUDIO</span>
 
           <h1 class="apple-headline-hero apple-headline-metallic" tabindex="-1">
@@ -469,67 +435,12 @@
           </h1>
 
           <p class="apple-subhead">
-            Three precision-built standalone applications crafted exclusively for Apple hardware — 8K ProRes cinema
-            playback, 48-stream gigabit acceleration, and 4K HDR PS5, Xbox &amp; PC remote gaming with Zero-Config 5G
-            Global Relay.
+            Three precision-built standalone applications crafted for Apple hardware — 8K ProRes cinema playback,
+            48-stream gigabit acceleration, and 4K HDR PS5, Xbox &amp; PC remote play.
           </p>
 
-          <!-- Product Lineup Floating Liquid-Glass Launch Dock -->
-          <div class="hero-product-dock" data-parallax="0.11" data-parallax-range="140">
-            <a href="#player-pro" class="hero-dock-card">
-              <img src="/assets/icons/ravn-player-icon.png" alt="">
-              <div style="min-width: 0; flex: 1;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                  <strong style="font-size: 17px; color: #fff; white-space: nowrap;">RAVN Player Pro</strong>
-                  <span class="product-pill-tag" style="background: rgba(56, 160, 255, 0.18); color: #7cc0ff; font-size: 11px; flex-shrink: 0;">8K HDR</span>
-                </div>
-                <div style="font-size: 13.8px; color: var(--apple-text-secondary); margin-top: 4px; line-height: 1.4;">ProRes 8K • 10-Band EQ • VisionOS 3D</div>
-                <div class="platform-badge-row" style="margin-top: 8px;">
-                  <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
-                  <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
-                  <span class="platform-chip platform-chip-vision"><img src="/assets/icons/platforms/visionos.png" alt="" class="platform-icon-sm">visionOS</span>
-                  <span class="platform-chip platform-chip-tv"><img src="/assets/icons/platforms/tvos.png" alt="" class="platform-icon-sm">Apple TV</span>
-                </div>
-                <div id="dockPricePlayer" style="font-size: 13.5px; font-weight: 650; font-family: var(--apple-font-mono); color: #7cc0ff; margin-top: 8px;">From $2.99/mo</div>
-              </div>
-            </a>
-            <a href="#dm-turbo" class="hero-dock-card">
-              <img src="/assets/icons/ravn-dm-icon.png" alt="">
-              <div style="min-width: 0; flex: 1;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                  <strong style="font-size: 17px; color: #fff; white-space: nowrap;">RAVN DM Turbo</strong>
-                  <span class="product-pill-tag" style="background: rgba(48, 209, 88, 0.18); color: #4ae874; font-size: 11px; flex-shrink: 0;">48 Streams</span>
-                </div>
-                <div style="font-size: 13.8px; color: var(--apple-text-secondary); margin-top: 4px; line-height: 1.4;">Multi-NIC Bonding • AirLink • Whisper AI</div>
-                <div class="platform-badge-row" style="margin-top: 8px;">
-                  <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
-                  <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
-                  <span class="platform-chip platform-chip-dm"><span style="width: 6px; height: 6px; border-radius: 50%; background: #30d158; display: inline-block;" aria-hidden="true"></span>macOS &amp; iOS Only</span>
-                </div>
-                <div id="dockPriceDm" style="font-size: 13.5px; font-weight: 650; font-family: var(--apple-font-mono); color: #4ae874; margin-top: 8px;">From $4.99/mo</div>
-              </div>
-            </a>
-            <a href="#remote-play" class="hero-dock-card">
-              <img src="/assets/icons/ravn-remote-play-icon.png" alt="">
-              <div style="min-width: 0; flex: 1;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                  <strong style="font-size: 17px; color: #fff; white-space: nowrap;">RAVN Remote Play</strong>
-                  <span class="product-pill-tag" style="background: rgba(191, 90, 242, 0.2); color: #e2b3ff; font-size: 11px; flex-shrink: 0;">4K • 5G</span>
-                </div>
-                <div style="font-size: 13.8px; color: var(--apple-text-secondary); margin-top: 4px; line-height: 1.4;">PS5, Xbox, PC • 143 Skins • 5G Relay</div>
-                <div class="platform-badge-row" style="margin-top: 8px;">
-                  <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
-                  <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
-                  <span class="platform-chip platform-chip-vision"><img src="/assets/icons/platforms/visionos.png" alt="" class="platform-icon-sm">visionOS</span>
-                  <span class="platform-chip platform-chip-tv"><img src="/assets/icons/platforms/tvos.png" alt="" class="platform-icon-sm">Apple TV</span>
-                </div>
-                <div id="dockPriceRemote" style="font-size: 13.5px; font-weight: 650; font-family: var(--apple-font-mono); color: #e2b3ff; margin-top: 8px;">From $2.99/mo</div>
-              </div>
-            </a>
-          </div>
-
           <div
-            style="display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 44px; flex-wrap: wrap;">
+            style="display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 40px; flex-wrap: wrap;">
             <a href="/license" class="apple-btn-primary apple-btn-hero">
               Choose Your License
             </a>
@@ -550,8 +461,8 @@
           </div>
         </div>
 
-        <!-- Centerpiece Redesigned Interactive Apple Keynote Window Showcase -->
-        <div class="apple-window-frame hero-showcase-frame apple-tilt-card apple-parallax-medium" id="heroShowcaseFrame" data-parallax="-0.12" data-parallax-scale="0.955,1.02">
+        <!-- Centerpiece Interactive Apple Keynote Window Showcase -->
+        <div class="apple-window-frame hero-showcase-frame" id="heroShowcaseFrame">
           <div class="apple-window-titlebar">
             <div class="apple-traffic-lights" aria-hidden="true">
               <div class="apple-tl apple-tl-close"></div>
@@ -605,8 +516,9 @@
           </div>
 
           <div class="hero-showcase-viewport" id="heroShowcaseViewport">
-            <!-- Ambient/Cinema HD Ad Reel (Subtle bokeh ambiance in Stage mode, crystal-clear 1080p in Reel mode) -->
-            <video id="heroMainVideo" src="/assets/video/ravn-promo.mp4?v=20261214-3" preload="metadata" muted loop playsinline
+            <!-- Cinema HD Ad Reel (Auto-plays/pauses smoothly on scroll; expands to full Theater Reel on toggle) -->
+            <video id="heroMainVideo" src="/assets/video/ravn-promo.mp4?v=20261230-1" width="1280" height="720"
+              preload="metadata" muted loop playsinline
               aria-label="RAVN Apple Silicon product showcase video"></video>
 
             <!-- Redesigned Interactive 3D Liquid Glass Keynote Stage -->
@@ -619,20 +531,10 @@
                 </div>
 
                 <div class="hero-stage-eyebrow-row">
-                  <span class="ravn-wing-fins" aria-hidden="true">
-                    <span class="ravn-wing-fin fin-1"></span>
-                    <span class="ravn-wing-fin fin-2"></span>
-                    <span class="ravn-wing-fin fin-3"></span>
-                  </span>
                   <div class="hero-stage-eyebrow-pill" id="heroStageEyebrowPill">
                     <span class="hero-stage-pulse-dot" aria-hidden="true"></span>
                     <span id="heroStageEyebrowText">PURRFECT PAL STUDIO • APPLE SILICON NATIVE</span>
                   </div>
-                  <span class="ravn-wing-fins is-flipped" aria-hidden="true">
-                    <span class="ravn-wing-fin fin-1"></span>
-                    <span class="ravn-wing-fin fin-2"></span>
-                    <span class="ravn-wing-fin fin-3"></span>
-                  </span>
                 </div>
 
                 <h2 class="hero-stage-title" id="heroStageTitle">RAVN</h2>
@@ -700,13 +602,13 @@
                   onclick="switchHeroVideo('remote', true)">
                   <div style="display: flex; flex-direction: column; gap: 11px;">
                     <div class="hero-stage-card-top">
-                      <img src="/assets/icons/ravn-remote-play-icon.png" alt="" class="hero-stage-card-icon">
+                      <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" alt="" class="hero-stage-card-icon">
                       <div style="min-width: 0;">
                         <div style="font-size: 17px; font-weight: 700; color: #fff;">RAVN Remote Play</div>
                         <span class="hero-stage-card-metric">4K HDR • 5G RELAY</span>
                       </div>
                     </div>
-                    <p class="hero-stage-card-desc">PS5 Pro, Xbox Series X, Moonlight PC &amp; Cloud • 143 animated skins &amp; DualSense haptics.</p>
+                    <p class="hero-stage-card-desc">PS5 Pro, Xbox Series X, Moonlight PC &amp; Cloud • 200 animated skins &amp; DualSense haptics.</p>
                     <div class="platform-badge-row" style="margin-top: 0;">
                       <span class="platform-chip platform-chip-macos"><img src="/assets/icons/platforms/macos.png" alt="" class="platform-icon-sm">macOS</span>
                       <span class="platform-chip platform-chip-ios"><img src="/assets/icons/platforms/ios.png" alt="" class="platform-icon-sm">iOS</span>
@@ -753,7 +655,7 @@
 
           <!-- Dynamic Showcase Platform Availability & Instant Download Footer -->
           <div id="heroShowcaseDownloadBar"
-            style="padding: 18px 24px; background: linear-gradient(180deg, rgba(18, 28, 52, 0.58) 0%, rgba(8, 12, 24, 0.72) 100%); border-top: 1px solid rgba(186, 222, 255, 0.16); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+            style="padding: 16px 24px; background: #0d0f15; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <span style="font-family: var(--apple-font-mono); font-size: 12px; font-weight: 700; color: var(--apple-text-secondary); letter-spacing: 0.06em;">AVAILABLE ON:</span>
               <span id="heroPlatformBadges" class="platform-badge-row" style="margin-top: 0;">
@@ -766,7 +668,7 @@
             <div id="heroShowcaseDownloadLinks" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <a href="#dlBarPlayer" class="platform-dl-mini"><img src="/assets/icons/ravn-player-icon.png" alt="" class="platform-icon-sm">Download Player Pro</a>
               <a href="#dlBarDm" class="platform-dl-mini" style="border-color: rgba(48, 209, 88, 0.42); color: #4ae874 !important;"><img src="/assets/icons/ravn-dm-icon.png" alt="" class="platform-icon-sm">Download DM Turbo (macOS &amp; iOS)</a>
-              <a href="#dlBarRemote" class="platform-dl-mini" style="border-color: rgba(191, 90, 242, 0.44); color: #e2b3ff !important;"><img src="/assets/icons/ravn-remote-play-icon.png" alt="" class="platform-icon-sm">Download Remote Play</a>
+              <a href="#dlBarRemote" class="platform-dl-mini" style="border-color: rgba(191, 90, 242, 0.44); color: #e2b3ff !important;"><img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" alt="" class="platform-icon-sm">Download Remote Play</a>
             </div>
           </div>
         </div>
@@ -776,9 +678,9 @@
     <!-- ══════════════════════════════════════════════════════════════
          4. APPLE SILICON ARCHITECTURE BENTO GRID
          ══════════════════════════════════════════════════════════════ -->
-    <section class="apple-section apple-reveal apple-parallax-container" id="bento-specs">
+    <section class="apple-section apple-reveal" id="bento-specs">
       <div class="apple-container">
-        <div class="apple-section-header apple-parallax-slow">
+        <div class="apple-section-header">
           <span class="apple-eyebrow">APPLE SILICON ARCHITECTURE</span>
           <h2 class="apple-headline-section">Built for raw unified throughput.</h2>
           <p class="apple-subhead">
@@ -789,7 +691,7 @@
 
         <div class="apple-bento-grid">
           <!-- Bento 1: Player Pro -->
-          <div class="apple-bento-card apple-bento-span-8 apple-tilt-card" data-parallax="0.11">
+          <div class="apple-bento-card apple-bento-span-8">
             <div>
               <span class="apple-eyebrow" style="color: #2997ff;">RAVN PLAYER PRO</span>
               <div class="apple-stat-hero">
@@ -814,7 +716,7 @@
           </div>
 
           <!-- Bento 2: DM Turbo -->
-          <div class="apple-bento-card apple-bento-span-4 apple-tilt-card" data-parallax="-0.13">
+          <div class="apple-bento-card apple-bento-span-4">
             <div>
               <span class="apple-eyebrow" style="color: #30d158;">DM TURBO ENGINE</span>
               <div class="apple-stat-hero" style="color: #30d158;">
@@ -833,7 +735,7 @@
           </div>
 
           <!-- Bento 3: RAVN Remote Play + 5G Relay -->
-          <div class="apple-bento-card apple-bento-span-4 apple-tilt-card" data-parallax="0.13">
+          <div class="apple-bento-card apple-bento-span-4">
             <div>
               <span class="apple-eyebrow" style="color: #bf5af2;">RAVN REMOTE PLAY</span>
               <div class="apple-stat-hero" style="color: #bf5af2;">
@@ -843,18 +745,18 @@
                 PS5, Xbox, Moonlight PC &amp; Cloud Gaming everywhere.
               </p>
               <p class="apple-stat-desc">
-                Universal across iPhone, iPad, Mac, Apple TV &amp; Vision Pro with 143 animated skins, 18 Pro layouts,
+                Universal across iPhone, iPad, Mac, Apple TV, Vision Pro, Android &amp; Windows with 200 animated skins, 18 Pro layouts,
                 and optional Pro+ Zero-Config 5G Global Relay.
               </p>
             </div>
             <div style="margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap;">
-              <span class="apple-badge-sequoia" style="color: #d896ff; border-color: rgba(191, 90, 242, 0.42); background: rgba(191, 90, 242, 0.14);">143 SKINS</span>
+              <span class="apple-badge-sequoia" style="color: #d896ff; border-color: rgba(191, 90, 242, 0.42); background: rgba(191, 90, 242, 0.14);">200 SKINS</span>
               <span class="apple-badge-sequoia" style="color: #7ee2ff; border-color: rgba(100, 210, 255, 0.38); background: rgba(100, 210, 255, 0.12);">5G RELAY READY</span>
             </div>
           </div>
 
           <!-- Bento 4: Cryptographic Licensing -->
-          <div class="apple-bento-card apple-bento-span-8 apple-tilt-card" data-parallax="-0.10">
+          <div class="apple-bento-card apple-bento-span-8">
             <div>
               <span class="apple-eyebrow" style="color: #ff9f0a;">ED25519 CRYPTOGRAPHIC LICENSING</span>
               <div class="apple-stat-hero" style="color: #ff9f0a;">
@@ -883,85 +785,12 @@
       </div>
     </section>
 
-    <!-- Seamless Infinite Opposing Liquid-Glass Architecture Spec Marquee -->
-    <nav class="parallax-ribbon-section" aria-label="RAVN core engineering capabilities">
-      <div class="parallax-ribbon-track" data-parallax="0" data-parallax-x="-75">
-        <div class="ribbon-marquee-inner ribbon-marquee-left">
-          <div class="ribbon-marquee-group">
-            <a href="#bento-specs" class="parallax-ribbon-item" style="--pill-rgb: 230, 238, 252;"><span class="parallax-ribbon-dot"></span>Apple Silicon M4 Native</a>
-            <a href="#player-pro" class="parallax-ribbon-item" style="--pill-rgb: 56, 160, 255;"><span class="parallax-ribbon-dot"></span>8K 120FPS ProRes 4444 XQ</a>
-            <a href="#dm-turbo" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>48-Stream Gigabit Engine</a>
-            <a href="#dm-turbo" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Multi-NIC Channel Bonding</a>
-            <a href="#remote-play" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>4K HDR10 MetalFX Upscaling</a>
-            <a href="#remote-play" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>143 Animated Controller Skins</a>
-            <a href="#remote-play" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>Zero-Config 5G Global Relay</a>
-            <a href="/activate" class="parallax-ribbon-item" style="--pill-rgb: 255, 159, 10;"><span class="parallax-ribbon-dot"></span>Ed25519 Offline Licensing</a>
-          </div>
-          <div class="ribbon-marquee-group" aria-hidden="true">
-            <a href="#bento-specs" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 230, 238, 252;"><span class="parallax-ribbon-dot"></span>Apple Silicon M4 Native</a>
-            <a href="#player-pro" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 56, 160, 255;"><span class="parallax-ribbon-dot"></span>8K 120FPS ProRes 4444 XQ</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>48-Stream Gigabit Engine</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Multi-NIC Channel Bonding</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>4K HDR10 MetalFX Upscaling</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>143 Animated Controller Skins</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>Zero-Config 5G Global Relay</a>
-            <a href="/activate" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 255, 159, 10;"><span class="parallax-ribbon-dot"></span>Ed25519 Offline Licensing</a>
-          </div>
-          <div class="ribbon-marquee-group" aria-hidden="true">
-            <a href="#bento-specs" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 230, 238, 252;"><span class="parallax-ribbon-dot"></span>Apple Silicon M4 Native</a>
-            <a href="#player-pro" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 56, 160, 255;"><span class="parallax-ribbon-dot"></span>8K 120FPS ProRes 4444 XQ</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>48-Stream Gigabit Engine</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Multi-NIC Channel Bonding</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>4K HDR10 MetalFX Upscaling</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>143 Animated Controller Skins</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>Zero-Config 5G Global Relay</a>
-            <a href="/activate" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 255, 159, 10;"><span class="parallax-ribbon-dot"></span>Ed25519 Offline Licensing</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="parallax-ribbon-track" data-parallax="0" data-parallax-x="75">
-        <div class="ribbon-marquee-inner ribbon-marquee-right">
-          <div class="ribbon-marquee-group">
-            <a href="#free-plans" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Free Forever ($0) Tiers</a>
-            <a href="#player-pro" class="parallax-ribbon-item" style="--pill-rgb: 56, 160, 255;"><span class="parallax-ribbon-dot"></span>Dolby Atmos 7.1 &amp; 10-Band EQ</a>
-            <a href="#player-pro" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>visionOS 3D SBS Cinema</a>
-            <a href="#dm-turbo" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Whisper AI On-Device Subtitles</a>
-            <a href="#dm-turbo" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>AirLink Zero-Loss LAN</a>
-            <a href="#remote-play" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>PS5 Pro • Xbox Series X • Moonlight PC</a>
-            <a href="/license" class="parallax-ribbon-item" style="--pill-rgb: 255, 159, 10;"><span class="parallax-ribbon-dot"></span>7-Day Instant Free Trial</a>
-            <a href="/license" class="parallax-ribbon-item" style="--pill-rgb: 230, 238, 252;"><span class="parallax-ribbon-dot"></span>1-Tap Apple Universal Deep Links</a>
-          </div>
-          <div class="ribbon-marquee-group" aria-hidden="true">
-            <a href="#free-plans" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Free Forever ($0) Tiers</a>
-            <a href="#player-pro" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 56, 160, 255;"><span class="parallax-ribbon-dot"></span>Dolby Atmos 7.1 &amp; 10-Band EQ</a>
-            <a href="#player-pro" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>visionOS 3D SBS Cinema</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Whisper AI On-Device Subtitles</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>AirLink Zero-Loss LAN</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>PS5 Pro • Xbox Series X • Moonlight PC</a>
-            <a href="/license" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 255, 159, 10;"><span class="parallax-ribbon-dot"></span>7-Day Instant Free Trial</a>
-            <a href="/license" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 230, 238, 252;"><span class="parallax-ribbon-dot"></span>1-Tap Apple Universal Deep Links</a>
-          </div>
-          <div class="ribbon-marquee-group" aria-hidden="true">
-            <a href="#free-plans" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Free Forever ($0) Tiers</a>
-            <a href="#player-pro" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 56, 160, 255;"><span class="parallax-ribbon-dot"></span>Dolby Atmos 7.1 &amp; 10-Band EQ</a>
-            <a href="#player-pro" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>visionOS 3D SBS Cinema</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 48, 209, 88;"><span class="parallax-ribbon-dot"></span>Whisper AI On-Device Subtitles</a>
-            <a href="#dm-turbo" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 100, 210, 255;"><span class="parallax-ribbon-dot"></span>AirLink Zero-Loss LAN</a>
-            <a href="#remote-play" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 191, 90, 242;"><span class="parallax-ribbon-dot"></span>PS5 Pro • Xbox Series X • Moonlight PC</a>
-            <a href="/license" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 255, 159, 10;"><span class="parallax-ribbon-dot"></span>7-Day Instant Free Trial</a>
-            <a href="/license" tabindex="-1" class="parallax-ribbon-item" style="--pill-rgb: 230, 238, 252;"><span class="parallax-ribbon-dot"></span>1-Tap Apple Universal Deep Links</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-
     <!-- ══════════════════════════════════════════════════════════════
          5. PRODUCT DEMO 01: RAVN PLAYER PRO (8K HDR & 10-BAND EQ LAB)
          ══════════════════════════════════════════════════════════════ -->
-    <section class="apple-section apple-reveal apple-parallax-container" id="player-pro">
+    <section class="apple-section apple-reveal" id="player-pro">
       <div class="apple-container">
-        <div class="apple-section-header apple-parallax-slow">
+        <div class="apple-section-header">
           <span class="apple-eyebrow" style="color: #2997ff;">INTERACTIVE DEMO 01 • RAVN PLAYER PRO</span>
           <h2 class="apple-headline-section">Pure cinema. Zero compromises.</h2>
           <p class="apple-subhead">
@@ -970,7 +799,7 @@
           </p>
         </div>
 
-        <div class="apple-window-frame apple-tilt-card apple-parallax-medium" id="demoPlayerLab">
+        <div class="apple-window-frame" id="demoPlayerLab">
           <div class="apple-window-titlebar">
             <div class="apple-traffic-lights" aria-hidden="true">
               <div class="apple-tl apple-tl-close"></div>
@@ -1134,7 +963,7 @@
                 </div>
                 <a id="chapterPlayerCta" href="/license?product=player&plan=annual" class="apple-btn-primary"
                   style="padding: 9px 18px; font-size: 13.5px;">
-                  License Player Pro — $19.99/yr ➔
+                  License Player Pro — $34.99/yr ➔
                 </a>
               </div>
             </div>
@@ -1176,9 +1005,9 @@
     <!-- ══════════════════════════════════════════════════════════════
          6. PRODUCT DEMO 02: RAVN DM TURBO (48-STREAM & MULTI-NIC LAB)
          ══════════════════════════════════════════════════════════════ -->
-    <section class="apple-section apple-reveal apple-parallax-container" id="dm-turbo">
+    <section class="apple-section apple-reveal" id="dm-turbo">
       <div class="apple-container">
-        <div class="apple-section-header apple-parallax-slow">
+        <div class="apple-section-header">
           <span class="apple-eyebrow" style="color: #30d158;">INTERACTIVE DEMO 02 • RAVN DOWNLOAD MANAGER TURBO</span>
           <h2 class="apple-headline-section">Speed that saturates fiber.</h2>
           <p class="apple-subhead">
@@ -1206,11 +1035,11 @@
             </div>
             <a id="chapterDmCta" href="/license?product=dm&plan=annual" class="apple-btn-primary"
               style="padding: 9px 20px; font-size: 14px;">
-              License DM Turbo — $39.99/yr ➔
+              License DM Turbo — $49.99/yr ➔
             </a>
           </div>
 
-          <div class="apple-window-frame apple-tilt-card apple-parallax-medium" id="demoDmLab" style="margin-top: 0;">
+          <div class="apple-window-frame" id="demoDmLab" style="margin-top: 0;">
             <div class="apple-window-titlebar">
               <div class="apple-traffic-lights" aria-hidden="true">
                 <div class="apple-tl apple-tl-close"></div>
@@ -1421,7 +1250,7 @@
         </div>
 
         <!-- Verified Browser Extensions Card -->
-        <div class="apple-bento-card apple-parallax-slow" style="margin-top: 32px;" id="dm-extensions">
+        <div class="apple-bento-card" style="margin-top: 32px;" id="dm-extensions">
           <div>
             <span class="apple-eyebrow" style="color: #ff9f0a;">UNIVERSAL BROWSER INTERCEPTION</span>
             <h3 style="font-size: 28px; font-weight: 700; color: #fff; margin: 0 0 10px 0;">
@@ -1469,9 +1298,9 @@
     <!-- ══════════════════════════════════════════════════════════════
          7. PRODUCT DEMO 03: RAVN REMOTE PLAY + CONTROLLER STUDIO & 5G RELAY LAB
          ══════════════════════════════════════════════════════════════ -->
-    <section class="apple-section apple-reveal apple-parallax-container" id="remote-play">
+    <section class="apple-section apple-reveal" id="remote-play">
       <div class="apple-container">
-        <div class="apple-section-header apple-parallax-slow">
+        <div class="apple-section-header">
           <span class="apple-eyebrow" style="color: #bf5af2;">INTERACTIVE DEMO 03 • RAVN REMOTE PLAY &amp; PRO+ 5G RELAY</span>
           <h2 class="apple-headline-section">Every console. Every Apple screen.</h2>
           <p class="apple-subhead">
@@ -1481,7 +1310,7 @@
         </div>
 
         <!-- Interactive Remote Play Workbench -->
-        <div class="apple-window-frame apple-tilt-card apple-parallax-medium" id="demoRemoteLab" style="margin-bottom: 32px;">
+        <div class="apple-window-frame" id="demoRemoteLab" style="margin-bottom: 32px;">
           <div class="apple-window-titlebar">
             <div class="apple-traffic-lights" aria-hidden="true">
               <div class="apple-tl apple-tl-close"></div>
@@ -1489,7 +1318,7 @@
               <div class="apple-tl apple-tl-max"></div>
             </div>
             <div style="font-size: 13.5px; color: var(--apple-text-secondary); font-weight: 550; display: flex; align-items: center; gap: 9px;">
-              <img src="/assets/icons/ravn-remote-play-icon.png" style="width: 22px; height: 22px; border-radius: 6px;" alt="">
+              <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" style="width: 22px; height: 22px; border-radius: 6px;" alt="">
               <span id="remoteHostBanner">RAVN Remote Play • PS5 Pro (4K HDR10 + MetalFX)</span>
             </div>
             <div id="remoteSpecBadge" style="font-size: 12.5px; font-family: var(--apple-font-mono); color: #d896ff; font-weight: 700;">4K HDR10 • 60 FPS • 1.8 MS DECODE</div>
@@ -1520,7 +1349,7 @@
                   </span>
                 </div>
 
-                <img id="consoleHardwareImg" class="console-hardware-img parallax-console-zoom" src="/assets/demos/console-ps5-pro.jpg"
+                <img id="consoleHardwareImg" class="console-hardware-img" src="/assets/demos/console-ps5-pro.jpg"
                   alt="PS5 Pro dark studio hardware render streaming via RAVN Remote Play">
 
                 <div class="console-hud-overlay-bottom">
@@ -1728,9 +1557,9 @@
                 </div>
               </div>
 
-              <!-- 6 Curated Skins from the 143-Skin Library -->
+              <!-- 6 Curated Skins from the 200-Skin Library -->
               <div style="margin-top: 16px;">
-                <div class="demo-kicker" style="margin-bottom: 10px;">143 ANIMATED CONTROLLER SKINS — LIVE STUDIO PREVIEW</div>
+                <div class="demo-kicker" style="margin-bottom: 10px;">200 ANIMATED CONTROLLER SKINS — LIVE STUDIO PREVIEW</div>
                 <div class="demo-chip-row">
                   <button type="button" class="skin-swatch-btn active" id="skinBtn_kitsune" onclick="applyControllerSkin('kitsune')">
                     <span class="skin-dot" style="background: linear-gradient(135deg,#bf5af2,#64d2ff);"></span> Kitsune Neon
@@ -1879,12 +1708,12 @@
 
         <div class="apple-bento-grid">
           <!-- Main RAVN Remote Play Card -->
-          <div class="apple-bento-card apple-bento-span-8 apple-tilt-card" data-parallax="0.10"
-            style="border-color: rgba(191, 90, 242, 0.36); background: linear-gradient(155deg, rgba(191, 90, 242, 0.16) 0%, rgba(18, 26, 52, 0.56) 54%, rgba(8, 12, 24, 0.66) 100%);">
+          <div class="apple-bento-card apple-bento-span-8"
+            style="border-color: rgba(191, 90, 242, 0.3);">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
                 <div style="display: flex; align-items: center; gap: 14px;">
-                  <img src="/assets/icons/ravn-remote-play-icon.png" alt=""
+                  <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" alt=""
                     style="width: 54px; height: 54px; border-radius: 14px; object-fit: cover;">
                   <div>
                     <h3 style="font-size: 26px; font-weight: 700; color: #fff; margin: 0;">RAVN Remote Play</h3>
@@ -1896,7 +1725,7 @@
 
               <p style="font-size: 15px; color: var(--apple-text-secondary); line-height: 1.55; margin: 0;">
                 Free forever at 720p/1080p with DualSense Classic &amp; 20 starter skins. Upgrade to Ravn Pro for 1440p/4K UHD
-                HDR10 MetalFX upscaling, Players 1–4 Co-Op, all 18 Pro layouts, all 143 animated skins, Go Live RTMP broadcast,
+                HDR10 MetalFX upscaling, Players 1–4 Co-Op, all 18 Pro layouts, all 200 animated skins, Go Live RTMP broadcast,
                 60s Instant Replay, External Display &amp; iCloud Sync — or choose <strong style="color: #7ee2ff;">Ravn Pro+</strong>
                 for Zero-Config 5G Global Relay without router port forwarding.
               </p>
@@ -1916,7 +1745,7 @@
                 </div>
                 <div class="feature-mini-card">
                   <div class="feature-mini-title">Controller FX Studio</div>
-                  <div class="feature-mini-meta">143 Animated Skins • 18 Layouts</div>
+                  <div class="feature-mini-meta">200 Animated Skins • 18 Layouts</div>
                 </div>
               </div>
 
@@ -1938,11 +1767,11 @@
             <div style="margin-top: 26px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
               <a id="chapterRemoteCta" href="/license?product=remote&plan=annual" class="apple-btn-primary"
                 style="padding: 10px 22px;">
-                License Remote Play — $14.99/yr ➔
+                License Remote Play — $39.99/yr ➔
               </a>
               <a id="chapterRemoteProPlusCta" href="/license?product=remote&plan=proplus_annual" class="apple-btn-secondary"
                 style="padding: 10px 18px; border-color: rgba(100, 210, 255, 0.4); color: #7ee2ff !important;">
-                Pro+ 5G Relay — $29.99/yr ➔
+                Pro+ 5G Relay — $49.99/yr ➔
               </a>
               <a href="/activate?product=remote" class="apple-btn-secondary" style="padding: 10px 18px;">
                 Activate Key
@@ -1951,8 +1780,8 @@
           </div>
 
           <!-- In Production Roadmap Card: RAVN Kine AI & Video Editor FX -->
-          <div class="apple-bento-card apple-bento-span-4 apple-tilt-card" id="studio-roadmap" data-parallax="-0.12"
-            style="border-style: dashed; border-color: rgba(255, 159, 10, 0.38);">
+          <div class="apple-bento-card apple-bento-span-4" id="studio-roadmap"
+            style="border-style: dashed; border-color: rgba(255, 159, 10, 0.35);">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
                 <div style="display: flex; gap: 8px;">
@@ -1989,9 +1818,9 @@
     <!-- ══════════════════════════════════════════════════════════════
          8. ACCESSIBLE PRODUCT COMPARISON MATRIX
          ══════════════════════════════════════════════════════════════ -->
-    <section class="apple-section apple-reveal apple-parallax-container" id="comparison">
+    <section class="apple-section apple-reveal" id="comparison">
       <div class="apple-container">
-        <div class="apple-section-header apple-parallax-slow">
+        <div class="apple-section-header">
           <span class="apple-eyebrow">COMPARE STANDALONE APPS</span>
           <h2 class="apple-headline-section">Which RAVN app fits your workflow?</h2>
           <p class="apple-subhead">
@@ -2010,21 +1839,21 @@
                     <img src="/assets/icons/ravn-player-icon.png" style="width: 22px; height: 22px; border-radius: 5px;" alt="">
                     <span>Player Pro</span>
                   </div>
-                  <div id="cmpPricePlayer" style="font-size: 13px; color: #64b5ff; margin-top: 4px;">From $2.99 / mo</div>
+                  <div id="cmpPricePlayer" style="font-size: 13px; color: #64b5ff; margin-top: 4px;">From $3.99 / mo</div>
                 </th>
                 <th scope="col" style="width: 22%;">
                   <div style="display: flex; align-items: center; gap: 8px;">
                     <img src="/assets/icons/ravn-dm-icon.png" style="width: 22px; height: 22px; border-radius: 5px;" alt="">
                     <span>DM Turbo</span>
                   </div>
-                  <div id="cmpPriceDm" style="font-size: 13px; color: #30d158; margin-top: 4px;">From $4.99 / mo</div>
+                  <div id="cmpPriceDm" style="font-size: 13px; color: #30d158; margin-top: 4px;">From $5.99 / mo</div>
                 </th>
                 <th scope="col" style="width: 22%;">
                   <div style="display: flex; align-items: center; gap: 8px;">
-                    <img src="/assets/icons/ravn-remote-play-icon.png" style="width: 22px; height: 22px; border-radius: 5px;" alt="">
+                    <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" style="width: 22px; height: 22px; border-radius: 5px;" alt="">
                     <span>Remote Play</span>
                   </div>
-                  <div id="cmpPriceRemote" style="font-size: 13px; color: #d896ff; margin-top: 4px;">From $2.99 / mo</div>
+                  <div id="cmpPriceRemote" style="font-size: 13px; color: #d896ff; margin-top: 4px;">From $4.99 / mo</div>
                 </th>
               </tr>
             </thead>
@@ -2072,7 +1901,7 @@
                 <td><span class="apple-check" aria-label="Included">✓</span></td>
               </tr>
               <tr>
-                <th scope="row">143 Animated Skins, 18 Pro Layouts &amp; Go Live RTMP</th>
+                <th scope="row">200 Animated Skins, 18 Pro Layouts &amp; Go Live RTMP</th>
                 <td>—</td>
                 <td>—</td>
                 <td><span class="apple-check" aria-label="Included">✓</span></td>
@@ -2081,7 +1910,7 @@
                 <th scope="row">Zero-Config 5G Global Relay (CGNAT Bypass)</th>
                 <td>—</td>
                 <td>—</td>
-                <td id="cmpProPlusRemote" style="color: #7ee2ff; font-weight: 600;">Pro+ ($4.99/mo or $29.99/yr)</td>
+                <td id="cmpProPlusRemote" style="color: #7ee2ff; font-weight: 600;">Pro+ ($5.99/mo or $49.99/yr)</td>
               </tr>
               <tr>
                 <th scope="row">Ed25519 Offline License &amp; 7-Day Free Trial</th>
@@ -2092,8 +1921,8 @@
               <tr>
                 <th scope="row">Lifetime One-Time Option</th>
                 <td style="color: var(--apple-text-tertiary);">Annual &amp; Monthly Only</td>
-                <td id="cmpLifeDm" style="color: #30d158; font-weight: 600;">$79.99 (2 Macs)</td>
-                <td id="cmpLifeRemote" style="color: #d896ff; font-weight: 600;">$34.99 (Universal)</td>
+                <td id="cmpLifeDm" style="color: #30d158; font-weight: 600;">$99.99 (2 Macs)</td>
+                <td id="cmpLifeRemote" style="color: #d896ff; font-weight: 600;">$69.99 (Web Direct)</td>
               </tr>
               <tr>
                 <th scope="row"><span class="visually-hidden">Choose product</span></th>
@@ -2113,9 +1942,9 @@
     <!-- ══════════════════════════════════════════════════════════════
          9. INTERACTIVE COMMERCIAL PRICING SECTION
          ══════════════════════════════════════════════════════════════ -->
-    <section class="apple-section apple-reveal apple-parallax-container" id="pricing">
+    <section class="apple-section apple-reveal" id="pricing">
       <div class="apple-container">
-        <div class="apple-section-header apple-parallax-slow">
+        <div class="apple-section-header">
           <span class="apple-eyebrow" style="color: #30d158;">FREE FOREVER ($0) &amp; COMMERCIAL LICENSING</span>
           <h2 class="apple-headline-section">Start free forever. Upgrade when you need Pro.</h2>
           <p class="apple-subhead">
@@ -2123,6 +1952,9 @@
             required. Paid annual plans add a 7-day instant free trial, transferable hardware seats, and Ed25519
             cryptographic offline verification.
           </p>
+          <div style="margin-top: 16px; padding: 14px 18px; border-radius: 16px; background: rgba(245, 158, 11, 0.11); border: 1px solid rgba(245, 158, 11, 0.36); color: #fde68a; font-size: 14px; line-height: 1.55;">
+            <strong>Direct Website Savings vs. Apple In-App Purchase:</strong> Purchasing <strong>RAVN Remote Play</strong> directly on <strong>ravn.purrfectpal.studio</strong> offers lower direct pricing (<strong>$4.99/mo • $39.99/yr • $69.99 Lifetime</strong>). Apple In-App Purchase carries a higher charge (<strong>$5.99/mo • $49.99/yr • $89.99 Lifetime</strong>) to cover App Store fees. Android &amp; Windows redirect directly here, and one website license key unlocks Apple, Android &amp; Windows.
+          </div>
 
           <!-- Billing Interval Switcher -->
           <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 24px; flex-wrap: wrap;">
@@ -2132,7 +1964,7 @@
               <button type="button" role="tab" aria-selected="false" id="idxPlanBtn_monthly" class="apple-segment-btn"
                 onclick="switchIndexPricingPlan('monthly')">Monthly</button>
               <button type="button" role="tab" aria-selected="true" id="idxPlanBtn_annual" class="apple-segment-btn active"
-                onclick="switchIndexPricingPlan('annual')">Annual • Save up to 58%</button>
+                onclick="switchIndexPricingPlan('annual')">Annual • Save up to 33%</button>
               <button type="button" role="tab" aria-selected="false" id="idxPlanBtn_lifetime" class="apple-segment-btn"
                 onclick="switchIndexPricingPlan('lifetime')">Lifetime One-Time</button>
             </div>
@@ -2141,7 +1973,7 @@
 
         <div class="apple-bento-grid">
           <!-- Card 1: RAVN Player Pro -->
-          <div class="apple-bento-card apple-bento-span-4 apple-tilt-card" data-parallax="0.11">
+          <div class="apple-bento-card apple-bento-span-4">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <img src="/assets/icons/ravn-player-icon.png" alt=""
@@ -2156,11 +1988,11 @@
                   PRO ANNUAL
                 </div>
                 <div style="display: flex; align-items: baseline; gap: 7px; margin-top: 6px;">
-                  <span style="font-size: 40px; font-weight: 750; color: #fff;" id="idxPlayerMainPrice">$19.99</span>
+                  <span style="font-size: 40px; font-weight: 750; color: #fff;" id="idxPlayerMainPrice">$34.99</span>
                   <span style="font-size: 15px; color: var(--apple-text-secondary);" id="idxPlayerPeriod">/ year</span>
                 </div>
                 <div style="font-size: 14px; color: #30d158; font-weight: 600; margin-top: 7px;" id="idxPlayerBreakdown">
-                  $1.67/mo • Save $15.89/yr (44% OFF)
+                  $2.92/mo • Save $12.89/yr (27% OFF)
                 </div>
                 <div style="font-size: 13px; color: var(--apple-text-tertiary); margin-top: 5px;" id="idxPlayerSubtext">
                   1 Mac Seat (Transferable) • 7-Day Free Trial
@@ -2189,7 +2021,7 @@
           </div>
 
           <!-- Card 2: RAVN Download Manager Turbo (Most Popular) -->
-          <div class="apple-bento-card apple-bento-span-4 apple-tilt-card pricing-card-featured" data-parallax="-0.09" data-parallax-scale="0.98,1.02">
+          <div class="apple-bento-card apple-bento-span-4 pricing-card-featured">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <img src="/assets/icons/ravn-dm-icon.png" alt=""
@@ -2204,11 +2036,11 @@
                   PRO ANNUAL
                 </div>
                 <div style="display: flex; align-items: baseline; gap: 7px; margin-top: 6px;">
-                  <span style="font-size: 40px; font-weight: 750; color: #fff;" id="idxDmMainPrice">$39.99</span>
+                  <span style="font-size: 40px; font-weight: 750; color: #fff;" id="idxDmMainPrice">$49.99</span>
                   <span style="font-size: 15px; color: var(--apple-text-secondary);" id="idxDmPeriod">/ year</span>
                 </div>
                 <div style="font-size: 14px; color: #30d158; font-weight: 600; margin-top: 7px;" id="idxDmBreakdown">
-                  $3.33/mo • Save $19.89/yr (33% OFF)
+                  $4.17/mo • Save $21.89/yr (30% OFF)
                 </div>
                 <div style="font-size: 13px; color: var(--apple-text-tertiary); margin-top: 5px;" id="idxDmSubtext">
                   1 Mac Seat (Transferable) • 7-Day Free Trial
@@ -2236,10 +2068,10 @@
           </div>
 
           <!-- Card 3: RAVN Remote Play -->
-          <div class="apple-bento-card apple-bento-span-4 apple-tilt-card" data-parallax="0.11">
+          <div class="apple-bento-card apple-bento-span-4">
             <div>
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-                <img src="/assets/icons/ravn-remote-play-icon.png" alt=""
+                <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" alt=""
                   style="width: 44px; height: 44px; border-radius: 12px;">
                 <span class="apple-badge-sequoia" style="color: #d896ff; border-color: rgba(191, 90, 242, 0.42); background: rgba(191, 90, 242, 0.14);">4K GAMING</span>
               </div>
@@ -2248,23 +2080,23 @@
 
               <div style="padding: 20px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; margin-bottom: 22px;">
                 <div style="font-size: 12.5px; font-weight: 700; color: #d896ff; letter-spacing: 0.05em;" id="idxRemoteTierLabel">
-                  PRO ANNUAL • BEST VALUE
+                  PRO ANNUAL • DIRECT WEB BEST VALUE
                 </div>
                 <div style="display: flex; align-items: baseline; gap: 7px; margin-top: 6px;">
-                  <span style="font-size: 40px; font-weight: 750; color: #fff;" id="idxRemoteMainPrice">$14.99</span>
+                  <span style="font-size: 40px; font-weight: 750; color: #fff;" id="idxRemoteMainPrice">$39.99</span>
                   <span style="font-size: 15px; color: var(--apple-text-secondary);" id="idxRemotePeriod">/ year</span>
                 </div>
                 <div style="font-size: 14px; color: #30d158; font-weight: 600; margin-top: 7px;" id="idxRemoteBreakdown">
-                  $1.25/mo • Save $20.89/yr (58% OFF)
+                  $3.33/mo • Save $19.89/yr (33% OFF)
                 </div>
                 <div style="font-size: 13px; color: var(--apple-text-tertiary); margin-top: 5px;" id="idxRemoteSubtext">
-                  Universal Apple Devices • 7-Day Free Trial
+                  Apple, Android &amp; Windows • Lower than App Store IAP ($49.99/yr)
                 </div>
               </div>
 
               <ul class="pricing-feature-list" id="idxRemoteFeatures">
                 <li><span class="tick" aria-hidden="true">✓</span> <span>1440p / 4K UHD HDR10 &amp; MetalFX</span></li>
-                <li><span class="tick" aria-hidden="true">✓</span> <span>All 143 Animated Controller Skins</span></li>
+                <li><span class="tick" aria-hidden="true">✓</span> <span>All 200 Animated Controller Skins</span></li>
                 <li><span class="tick" aria-hidden="true">✓</span> <span>All 18 Pro Layouts, Drag Editor &amp; Macros</span></li>
                 <li><span class="tick" aria-hidden="true">✓</span> <span>Go Live RTMP, 60s Replay &amp; iCloud Sync</span></li>
               </ul>
@@ -2285,7 +2117,7 @@
         </div>
 
         <!-- Deep Source-Verified Free Forever ($0) vs Pro Feature Analysis -->
-        <div class="free-breakdown-shell" id="free-plans" data-parallax="-0.06">
+        <div class="free-breakdown-shell" id="free-plans">
           <div class="free-breakdown-header">
             <div style="max-width: 640px;">
               <span class="apple-eyebrow" style="color: #4ae874; margin-bottom: 8px;">DEEP FEATURE ANALYSIS • FREE FOREVER ($0) VS PRO</span>
@@ -2363,17 +2195,17 @@
             </h3>
             <p style="font-size: 15.5px; color: var(--apple-text-secondary); margin: 0; line-height: 1.55;">
               Everything in Ravn Pro PLUS Zero-Config 5G Global Relay bypassing CGNAT across US East, US West, Frankfurt,
-              Sydney &amp; Tokyo edge nodes — starting at <strong id="idxProPlusPriceLine" style="color: #ffffff;">$4.99/mo or $29.99/yr (Save 50%)</strong> with a 7-day free trial.
+              Sydney &amp; Tokyo edge nodes — starting at <strong id="idxProPlusPriceLine" style="color: #ffffff;">$5.99/mo or $49.99/yr (Direct Web — Save vs. Apple IAP $7.99/mo &amp; $64.99/yr)</strong> with a 7-day free trial.
             </p>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <a id="idxProPlusAnnualBtn" href="/license?product=remote&plan=proplus_annual&currency=usd" class="apple-btn-primary"
               style="padding: 12px 22px;">
-              Pro+ Yearly ($29.99/yr) ➔
+              Pro+ Yearly ($49.99/yr) ➔
             </a>
             <a id="idxProPlusMonthlyBtn" href="/license?product=remote&plan=proplus_monthly&currency=usd" class="apple-btn-secondary"
               style="padding: 12px 20px;">
-              Pro+ Monthly ($4.99/mo)
+              Pro+ Monthly ($5.99/mo)
             </a>
           </div>
         </div>
@@ -2593,7 +2425,7 @@
     const heroModes = {
       all: {
         tabId: 'heroTabAll',
-        src: '/assets/video/ravn-promo.mp4?v=20261214-3',
+        src: '/assets/video/ravn-promo.mp4?v=20261230-1',
         stageRgb: '10, 132, 255',
         crestIcon: '/assets/logo.png',
         eyebrow: 'PURRFECT PAL STUDIO • APPLE SILICON NATIVE',
@@ -2617,7 +2449,7 @@
       },
       promo: {
         tabId: 'heroTabPromo',
-        src: '/assets/video/ads/ravn-player-pro-ad-16x9.mp4?v=20261214-3',
+        src: '/assets/video/ads/ravn-player-pro-ad-16x9.mp4?v=20261230-1',
         stageRgb: '56, 160, 255',
         crestIcon: '/assets/icons/ravn-player-icon.png',
         eyebrow: 'RAVN PLAYER PRO • ZERO-COPY METAL 3',
@@ -2642,7 +2474,7 @@
       },
       demo: {
         tabId: 'heroTabDemo',
-        src: '/assets/video/ads/ravn-dm-turbo-ad-16x9.mp4?v=20261214-3',
+        src: '/assets/video/ads/ravn-dm-turbo-ad-16x9.mp4?v=20261230-1',
         stageRgb: '48, 209, 88',
         crestIcon: '/assets/icons/ravn-dm-icon.png',
         eyebrow: 'RAVN DM TURBO • MACOS & IOS ONLY',
@@ -2665,12 +2497,12 @@
       },
       remote: {
         tabId: 'heroTabRemote',
-        src: '/assets/video/ads/ravn-remote-play-ad-16x9.mp4?v=20261214-3',
+        src: '/assets/video/ads/ravn-remote-play-ad-16x9.mp4?v=20261230-1',
         stageRgb: '191, 90, 242',
-        crestIcon: '/assets/icons/ravn-remote-play-icon.png',
+        crestIcon: '/assets/icons/ravn-remote-play-icon.png?v=20261229',
         eyebrow: 'RAVN REMOTE PLAY • 4K HDR & 5G RELAY',
         stageTitle: 'RAVN Remote Play',
-        stageSubtitle: 'Stream PS5 Pro, Xbox Series X, Moonlight PC & Cloud at 4K HDR10 with 143 animated skins & DualSense haptics.',
+        stageSubtitle: 'Stream PS5 Pro, Xbox Series X, Moonlight PC & Cloud at 4K HDR10 with 200 animated skins & DualSense haptics.',
         reelLabel: 'Watch Remote Play 4K Reel',
         demoHref: '#remote-play',
         demoLabel: 'Open Console & DualSense Studio ↓',
@@ -2678,7 +2510,7 @@
         badgeColor: '#d896ff',
         primary: 'RAVN Remote Play Universal Engine',
         secondary: 'PS5 Pro, Xbox Series X, Moonlight PC & Cloud Gaming',
-        spec: '143 Animated Skins • 18 Pro Layouts • Pro+ 5G Relay',
+        spec: '200 Animated Skins • 18 Pro Layouts • Pro+ 5G Relay',
         platforms: ['macOS', 'iOS App Store', 'visionOS', 'Apple TV'],
         platformChipClass: 'platform-chip platform-chip-accent',
         dlLinks: [
@@ -2701,6 +2533,73 @@
       if (frame && cfg && cfg.stageRgb) frame.style.setProperty('--stage-rgb', cfg.stageRgb);
     }
 
+    let heroUserPaused = false;
+    let isHeroViewportVisible = false;
+    const reducedMotionVideoQuery = typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : { matches: false, addEventListener: () => {} };
+
+    function syncHeroVideoAutoplay() {
+      const video = document.getElementById('heroMainVideo');
+      const btn = document.getElementById('heroVideoPlayPauseBtn');
+      const eq = document.getElementById('heroEqBars');
+      if (!video) return;
+
+      const shouldPlay = isHeroViewportVisible && !document.hidden && !heroUserPaused && !reducedMotionVideoQuery.matches;
+      if (shouldPlay) {
+        video.play().then(() => {
+          if (btn) btn.textContent = 'Pause';
+          if (eq) eq.classList.remove('eq-paused');
+        }).catch(() => {
+          if (!video.muted) {
+            video.muted = true;
+            const mBtn = document.getElementById('heroVideoMuteBtn');
+            if (mBtn) mBtn.textContent = 'Unmute';
+            video.play().then(() => {
+              if (btn) btn.textContent = 'Pause';
+              if (eq) eq.classList.remove('eq-paused');
+            }).catch(() => {});
+          }
+        });
+      } else {
+        if (!video.paused && typeof video.pause === 'function') video.pause();
+        if (btn) btn.textContent = 'Play';
+        if (eq) eq.classList.add('eq-paused');
+      }
+    }
+
+    function initHeroReelAutoplayObserver() {
+      const video = document.getElementById('heroMainVideo');
+      const viewport = document.getElementById('heroShowcaseViewport');
+      if (!video || !viewport || typeof IntersectionObserver === 'undefined') return;
+
+      const rect = video.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < (window.innerHeight || document.documentElement.clientHeight)) {
+        isHeroViewportVisible = true;
+        syncHeroVideoAutoplay();
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.target !== video) continue;
+          isHeroViewportVisible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+          syncHeroVideoAutoplay();
+        }
+      }, { threshold: [0, 0.2, 0.5] });
+      io.observe(video);
+
+      document.addEventListener('visibilitychange', () => {
+        syncHeroVideoAutoplay();
+      });
+
+      if (typeof reducedMotionVideoQuery.addEventListener === 'function') {
+        reducedMotionVideoQuery.addEventListener('change', (e) => {
+          if (e.matches) video.removeAttribute('autoplay');
+          syncHeroVideoAutoplay();
+        });
+      }
+    }
+
     function toggleHeroReelMode(forceReel) {
       const viewport = document.getElementById('heroShowcaseViewport');
       const modeBtn = document.getElementById('heroStageModeBtn');
@@ -2717,14 +2616,14 @@
       }
       if (video) {
         if (isHeroReelActive) {
+          heroUserPaused = false;
+          isHeroViewportVisible = true;
           video.play().catch(() => {});
-        } else if (typeof video.pause === 'function') {
-          video.pause();
+          if (playBtn) playBtn.textContent = 'Pause';
+          if (eq) eq.classList.remove('eq-paused');
+        } else {
+          syncHeroVideoAutoplay();
         }
-      }
-      if (isHeroReelActive && video) {
-        if (playBtn) playBtn.textContent = 'Pause';
-        if (eq) eq.classList.remove('eq-paused');
       }
     }
 
@@ -2804,7 +2703,7 @@
       if (dlLinks && cfg.dlLinks) {
         dlLinks.innerHTML = cfg.dlLinks
           .map(l => {
-            const iconSrc = l.href.includes('/macos') ? '/assets/icons/platforms/macos.png' : l.href.includes('/ios') ? '/assets/icons/platforms/ios.png' : l.href.includes('/visionos') ? '/assets/icons/platforms/visionos.png' : l.href.includes('/tvos') ? '/assets/icons/platforms/tvos.png' : l.href.includes('dlBarPlayer') ? '/assets/icons/ravn-player-icon.png' : l.href.includes('dlBarDm') ? '/assets/icons/ravn-dm-icon.png' : l.href.includes('dlBarRemote') ? '/assets/icons/ravn-remote-play-icon.png' : '';
+            const iconSrc = l.href.includes('/macos') ? '/assets/icons/platforms/macos.png' : l.href.includes('/ios') ? '/assets/icons/platforms/ios.png' : l.href.includes('/visionos') ? '/assets/icons/platforms/visionos.png' : l.href.includes('/tvos') ? '/assets/icons/platforms/tvos.png' : l.href.includes('dlBarPlayer') ? '/assets/icons/ravn-player-icon.png' : l.href.includes('dlBarDm') ? '/assets/icons/ravn-dm-icon.png' : l.href.includes('dlBarRemote') ? '/assets/icons/ravn-remote-play-icon.png?v=20261229' : '';
             const ico = iconSrc ? `<img src="${iconSrc}" alt="" class="platform-icon-sm">` : '';
             return `<a href="${l.href}"${l.external ? ' target="_blank" rel="noopener"' : ''} class="platform-dl-mini">${ico}${l.label}</a>`;
           })
@@ -2813,7 +2712,7 @@
 
       if (video && cfg.src) {
         try {
-          const wasPaused = video.paused;
+          heroUserPaused = false;
           const currentAttr = video.getAttribute('src') || '';
           if (!currentAttr.includes(cfg.src.split('?')[0])) {
             video.src = cfg.src;
@@ -2821,7 +2720,14 @@
           } else {
             video.currentTime = 0;
           }
-          if (!wasPaused || isHeroReelActive) video.play().catch(() => {});
+          if (isHeroViewportVisible || isHeroReelActive) {
+            video.play().then(() => {
+              const btn = document.getElementById('heroVideoPlayPauseBtn');
+              const eq = document.getElementById('heroEqBars');
+              if (btn) btn.textContent = 'Pause';
+              if (eq) eq.classList.remove('eq-paused');
+            }).catch(() => {});
+          }
         } catch (_) {}
       }
     }
@@ -2832,10 +2738,12 @@
       const eq = document.getElementById('heroEqBars');
       if (!video) return;
       if (video.paused) {
+        heroUserPaused = false;
         video.play().catch(() => {});
         if (btn) btn.textContent = 'Pause';
         if (eq) eq.classList.remove('eq-paused');
       } else {
+        heroUserPaused = true;
         video.pause();
         if (btn) btn.textContent = 'Play';
         if (eq) eq.classList.add('eq-paused');
@@ -2856,34 +2764,34 @@
 
     const PRICING_CATALOG = {
       player: {
-        usd: { monthly: '$2.99', annual: '$19.99', annualMo: '$1.67/mo', lifetime: null, annualSavings: 'Save $15.89/yr (44% OFF)' },
-        eur: { monthly: '€2.69', annual: '€17.99', annualMo: '€1.50/mo', lifetime: null, annualSavings: 'Save €14.29/yr (44% OFF)' },
-        gbp: { monthly: '£2.39', annual: '£15.99', annualMo: '£1.33/mo', lifetime: null, annualSavings: 'Save £12.69/yr (44% OFF)' },
-        aud: { monthly: 'A$4.49', annual: 'A$29.99', annualMo: 'A$2.50/mo', lifetime: null, annualSavings: 'Save A$23.89/yr (44% OFF)' },
-        cad: { monthly: 'CA$3.99', annual: 'CA$27.99', annualMo: 'CA$2.33/mo', lifetime: null, annualSavings: 'Save CA$19.89/yr (42% OFF)' },
-        jpy: { monthly: '¥450', annual: '¥2,980', annualMo: '¥248/mo', lifetime: null, annualSavings: 'Save ¥2,420/yr (45% OFF)' },
-        inr: { monthly: '₹249', annual: '₹1,699', annualMo: '₹141/mo', lifetime: null, annualSavings: 'Save ₹1,289/yr (43% OFF)' },
-        npr: { monthly: 'Rs 399', annual: 'Rs 2,699', annualMo: 'Rs 224/mo', lifetime: null, annualSavings: 'Save Rs 2,089/yr (44% OFF)' }
+        usd: { monthly: '$3.99', annual: '$34.99', annualMo: '$2.92/mo', lifetime: null, annualSavings: 'Save $12.89/yr (27% OFF)' },
+        eur: { monthly: '€3.69', annual: '€31.99', annualMo: '€2.67/mo', lifetime: null, annualSavings: 'Save €12.29/yr (28% OFF)' },
+        gbp: { monthly: '£3.19', annual: '£27.99', annualMo: '£2.33/mo', lifetime: null, annualSavings: 'Save £10.29/yr (27% OFF)' },
+        aud: { monthly: 'A$5.99', annual: 'A$52.99', annualMo: 'A$4.42/mo', lifetime: null, annualSavings: 'Save A$18.89/yr (26% OFF)' },
+        cad: { monthly: 'CA$5.49', annual: 'CA$47.99', annualMo: 'CA$4.00/mo', lifetime: null, annualSavings: 'Save CA$17.89/yr (27% OFF)' },
+        jpy: { monthly: '¥600', annual: '¥5,280', annualMo: '¥440/mo', lifetime: null, annualSavings: 'Save ¥1,920/yr (27% OFF)' },
+        inr: { monthly: '₹329', annual: '₹2,899', annualMo: '₹242/mo', lifetime: null, annualSavings: 'Save ₹1,049/yr (27% OFF)' },
+        npr: { monthly: 'Rs 529', annual: 'Rs 4,699', annualMo: 'Rs 392/mo', lifetime: null, annualSavings: 'Save Rs 1,649/yr (26% OFF)' }
       },
       dm: {
-        usd: { monthly: '$4.99', annual: '$39.99', annualMo: '$3.33/mo', lifetime: '$79.99', annualSavings: 'Save $19.89/yr (33% OFF)' },
-        eur: { monthly: '€4.49', annual: '€36.99', annualMo: '€3.08/mo', lifetime: '€74.99', annualSavings: 'Save €16.89/yr (31% OFF)' },
-        gbp: { monthly: '£3.99', annual: '£31.99', annualMo: '£2.66/mo', lifetime: '£64.99', annualSavings: 'Save £15.89/yr (33% OFF)' },
-        aud: { monthly: 'A$7.99', annual: 'A$59.99', annualMo: 'A$4.99/mo', lifetime: 'A$119.99', annualSavings: 'Save A$35.89/yr (37% OFF)' },
-        cad: { monthly: 'CA$6.99', annual: 'CA$54.99', annualMo: 'CA$4.58/mo', lifetime: 'CA$109.99', annualSavings: 'Save CA$28.89/yr (34% OFF)' },
-        jpy: { monthly: '¥750', annual: '¥5,980', annualMo: '¥498/mo', lifetime: '¥11,980', annualSavings: 'Save ¥3,020/yr (34% OFF)' },
-        inr: { monthly: '₹399', annual: '₹3,299', annualMo: '₹274/mo', lifetime: '₹6,499', annualSavings: 'Save ₹1,489/yr (31% OFF)' },
-        npr: { monthly: 'Rs 699', annual: 'Rs 5,499', annualMo: 'Rs 458/mo', lifetime: 'Rs 10,999', annualSavings: 'Save Rs 2,889/yr (34% OFF)' }
+        usd: { monthly: '$5.99', annual: '$49.99', annualMo: '$4.17/mo', lifetime: '$99.99', annualSavings: 'Save $21.89/yr (30% OFF)' },
+        eur: { monthly: '€5.49', annual: '€45.99', annualMo: '€3.83/mo', lifetime: '€89.99', annualSavings: 'Save €19.89/yr (30% OFF)' },
+        gbp: { monthly: '£4.79', annual: '£39.99', annualMo: '£3.33/mo', lifetime: '£79.99', annualSavings: 'Save £17.49/yr (30% OFF)' },
+        aud: { monthly: 'A$8.99', annual: 'A$74.99', annualMo: 'A$6.25/mo', lifetime: 'A$149.99', annualSavings: 'Save A$32.89/yr (30% OFF)' },
+        cad: { monthly: 'CA$8.29', annual: 'CA$67.99', annualMo: 'CA$5.67/mo', lifetime: 'CA$134.99', annualSavings: 'Save CA$31.49/yr (32% OFF)' },
+        jpy: { monthly: '¥900', annual: '¥7,480', annualMo: '¥623/mo', lifetime: '¥14,980', annualSavings: 'Save ¥3,320/yr (31% OFF)' },
+        inr: { monthly: '₹499', annual: '₹4,199', annualMo: '₹350/mo', lifetime: '₹8,299', annualSavings: 'Save ₹1,789/yr (30% OFF)' },
+        npr: { monthly: 'Rs 799', annual: 'Rs 6,699', annualMo: 'Rs 558/mo', lifetime: 'Rs 13,299', annualSavings: 'Save Rs 2,889/yr (30% OFF)' }
       },
       remote: {
-        usd: { monthly: '$2.99', annual: '$14.99', annualMo: '$1.25/mo', lifetime: '$34.99', proplusMonthly: '$4.99', proplusAnnual: '$29.99', annualSavings: 'Save $20.89/yr (58% OFF)' },
-        eur: { monthly: '€2.69', annual: '€13.99', annualMo: '€1.17/mo', lifetime: '€32.99', proplusMonthly: '€4.59', proplusAnnual: '€27.99', annualSavings: 'Save €18.29/yr (57% OFF)' },
-        gbp: { monthly: '£2.39', annual: '£11.99', annualMo: '£1.00/mo', lifetime: '£27.99', proplusMonthly: '£3.99', proplusAnnual: '£23.99', annualSavings: 'Save £16.69/yr (58% OFF)' },
-        aud: { monthly: 'A$4.49', annual: 'A$22.99', annualMo: 'A$1.92/mo', lifetime: 'A$52.99', proplusMonthly: 'A$7.49', proplusAnnual: 'A$44.99', annualSavings: 'Save A$30.89/yr (57% OFF)' },
-        cad: { monthly: 'CA$3.99', annual: 'CA$19.99', annualMo: 'CA$1.67/mo', lifetime: 'CA$47.99', proplusMonthly: 'CA$6.79', proplusAnnual: 'CA$40.99', annualSavings: 'Save CA$27.89/yr (58% OFF)' },
-        jpy: { monthly: '¥450', annual: '¥2,200', annualMo: '¥183/mo', lifetime: '¥5,200', proplusMonthly: '¥750', proplusAnnual: '¥4,490', annualSavings: 'Save ¥3,200/yr (59% OFF)' },
-        inr: { monthly: '₹249', annual: '₹1,299', annualMo: '₹108/mo', lifetime: '₹2,999', proplusMonthly: '₹419', proplusAnnual: '₹2,479', annualSavings: 'Save ₹1,689/yr (57% OFF)' },
-        npr: { monthly: 'Rs 399', annual: 'Rs 1,999', annualMo: 'Rs 167/mo', lifetime: 'Rs 4,799', proplusMonthly: 'Rs 699', proplusAnnual: 'Rs 4,125', annualSavings: 'Save Rs 2,789/yr (58% OFF)' }
+        usd: { monthly: '$4.99', annual: '$39.99', annualMo: '$3.33/mo', lifetime: '$69.99', proplusMonthly: '$5.99', proplusAnnual: '$49.99', annualSavings: 'Save $19.89/yr (33% OFF)' },
+        eur: { monthly: '€4.59', annual: '€36.99', annualMo: '€3.08/mo', lifetime: '€64.99', proplusMonthly: '€5.49', proplusAnnual: '€45.99', annualSavings: 'Save €18.09/yr (33% OFF)' },
+        gbp: { monthly: '£3.99', annual: '£31.99', annualMo: '£2.67/mo', lifetime: '£54.99', proplusMonthly: '£4.79', proplusAnnual: '£39.99', annualSavings: 'Save £15.89/yr (33% OFF)' },
+        aud: { monthly: 'A$7.49', annual: 'A$59.99', annualMo: 'A$5.00/mo', lifetime: 'A$104.99', proplusMonthly: 'A$8.99', proplusAnnual: 'A$74.99', annualSavings: 'Save A$29.89/yr (33% OFF)' },
+        cad: { monthly: 'CA$6.79', annual: 'CA$54.99', annualMo: 'CA$4.58/mo', lifetime: 'CA$94.99', proplusMonthly: 'CA$8.29', proplusAnnual: 'CA$67.99', annualSavings: 'Save CA$26.49/yr (33% OFF)' },
+        jpy: { monthly: '¥750', annual: '¥5,980', annualMo: '¥498/mo', lifetime: '¥10,480', proplusMonthly: '¥900', proplusAnnual: '¥7,480', annualSavings: 'Save ¥3,020/yr (34% OFF)' },
+        inr: { monthly: '₹419', annual: '₹3,299', annualMo: '₹275/mo', lifetime: '₹5,799', proplusMonthly: '₹499', proplusAnnual: '₹4,199', annualSavings: 'Save ₹1,729/yr (34% OFF)' },
+        npr: { monthly: 'Rs 669', annual: 'Rs 5,299', annualMo: 'Rs 442/mo', lifetime: 'Rs 9,299', proplusMonthly: 'Rs 799', proplusAnnual: 'Rs 6,699', annualSavings: 'Save Rs 2,729/yr (34% OFF)' }
       }
     };
 
@@ -2929,7 +2837,7 @@
         ],
         pro: [
           '1440p / 4K UHD HDR10, MetalFX & Pro Video Shaders',
-          'All 143 animated controller skins & all 18 Pro layouts',
+          'All 200 animated controller skins & all 18 Pro layouts',
           'Players 1–4 Couch Co-Op, Pro Audio EQ & Mic Noise Gate',
           'Go Live RTMP, 60s Instant Replay, External Display & iCloud'
         ]
@@ -2994,7 +2902,7 @@
         caption: 'Free Forever ($0) versus Ravn Pro and Pro+ 5G Relay feature comparison',
         freeNote: 'Zero ads • Zero time limits • Universal across all 5 Apple platforms',
         proBadge: 'RAVN PRO & PRO+ 5G RELAY',
-        proNote: 'Pro ($2.99/mo, $14.99/yr, $34.99 Life) • Pro+ Relay ($4.99/mo, $29.99/yr)',
+        proNote: 'Web Direct: Pro ($4.99/mo, $39.99/yr, $69.99 Life) • Pro+ ($5.99/mo, $49.99/yr) — Lower than Apple IAP',
         ctaLabel: 'Try Remote Play Pro Free (7 Days) ➔',
         kpis: [
           { label: 'FREE STREAMING ENGINE', value: '1080p SDR @ 60fps', sub: 'Zero-copy local Wi-Fi/LAN streaming for PS5, PS4, Xbox, Moonlight PC, Steam & Cloud Hub.' },
@@ -3003,14 +2911,14 @@
         ],
         rows: [
           { cap: 'Console & PC Streaming (PS5, PS4, Xbox, Moonlight, Cloud)', freeBadge: '720P / 1080P SDR', freeKind: 'free', freeDetail: 'Full local Wi-Fi/LAN 720p & 1080p @ 60fps streaming, Wake-on-LAN & zero ads forever', proBadge: '1440P / 4K HDR10', proKind: 'pro', proDetail: '1440p & 4K UHD HDR10 streaming + MetalFX Super-Resolution & OLED/CRT/Night-Vision shaders' },
-          { cap: 'Universal Apple Platforms (iPhone, iPad, Mac, TV, Vision)', freeBadge: 'ALL 5 PLATFORMS', freeKind: 'free', freeDetail: 'Native Free tier on iOS, iPadOS, macOS, tvOS & visionOS', proBadge: 'UNIVERSAL UNLOCK', proKind: 'pro', proDetail: 'One Universal Purchase or Ed25519 license unlocks Pro across your Apple ecosystem' },
-          { cap: 'Animated Controller Skins Library (143 Total)', freeBadge: '20 SKINS FREE', freeKind: 'free', freeDetail: 'All 14 Hardware editions + 6 featured animated FX skins (individual Skin Packs also available)', proBadge: 'ALL 143 SKINS', proKind: 'pro', proDetail: 'Every Anime Ocular, Cinema, Gaming, Heroes, Real-Life & Seasonal Drop skin + press FX' },
+          { cap: 'Universal Apple, Android & Windows Support', freeBadge: 'ALL PLATFORMS', freeKind: 'free', freeDetail: 'Native Free tier on iOS, iPadOS, macOS, tvOS, visionOS, Android & Windows', proBadge: 'CROSS-PLATFORM KEY', proKind: 'pro', proDetail: 'One Direct Website Ed25519 key unlocks Apple, Android & Windows (lower than Apple IAP)' },
+          { cap: 'Animated Controller Skins Library (200 Total)', freeBadge: '20 SKINS FREE', freeKind: 'free', freeDetail: 'All 14 Hardware editions + 6 featured animated FX skins (individual Skin Packs also available)', proBadge: 'ALL 200 SKINS', proKind: 'pro', proDetail: 'Every Anime Ocular, Cinema, Gaming, Heroes, Real-Life & Seasonal Drop skin + press FX' },
           { cap: 'Virtual On-Screen Touch Layouts & Macros (18 Total)', freeBadge: 'DUALSENSE CLASSIC', freeKind: 'cap', freeDetail: '1 clean DualSense Classic layout + full physical DualSense/Xbox/MFi/KBM controller support', proBadge: 'ALL 18 + MACROS', proKind: 'pro', proDetail: 'All 18 Pro layouts (4-Finger Claw, Edge, Sniper FPS, Racing), live drag editor, 20 custom buttons & macros' },
           { cap: 'Wireless Couch Co-Op Gamepad Hub', freeBadge: 'PLAYER 1 FREE', freeKind: 'cap', freeDetail: 'Use your iPhone/iPad as a wireless Player 1 controller on Apple TV, Mac or PC', proBadge: 'PLAYERS 1–4 CO-OP', proKind: 'pro', proDetail: 'Host up to 4 simultaneous wireless iPhone/iPad controllers for living-room Couch Co-Op' },
           { cap: 'Audio EQ & Voice Chat Microphone Processing', freeBadge: 'FLAT AUDIO', freeKind: 'cap', freeDetail: 'Low-latency stereo game audio with Flat reference EQ', proBadge: 'PRO EQ + MIC GATE', proKind: 'pro', proDetail: 'FPS Footsteps, Cinema Bass, Late-Night & Spatial EQ + RMS Voice Mic Noise Gate & Push-to-Talk' },
           { cap: 'Go Live RTMP Broadcast & Instant Replay Buffer', freeBadge: 'PRO ONLY', freeKind: 'locked', freeDetail: 'Local real-time gameplay streaming without broadcast capture', proBadge: 'RTMP + 60S REPLAY', proKind: 'pro', proDetail: 'Direct Twitch/YouTube/Custom RTMP Go Live streaming & rolling 60-second Instant Replay clips' },
           { cap: 'External Display, Duo Split & iCloud Sync', freeBadge: 'LOCAL ONLY', freeKind: 'cap', freeDetail: 'Consoles & settings saved locally per device', proBadge: 'ICLOUD + EXT DISPLAY', proKind: 'pro', proDetail: 'Automatic iCloud console/profile sync, External Display HDMI/AirPlay output & Duo Split mode' },
-          { cap: 'Play Over 5G & Hotel Wi-Fi (Zero-Config Global Relay)', freeBadge: 'MANUAL / LAN', freeKind: 'cap', freeDetail: 'Local LAN or manual router port-forwarding over internet', proBadge: 'PRO+ 5G RELAY', proKind: 'proplus', proDetail: 'Ravn Pro+ ($4.99/mo or $29.99/yr): 1-tap CGNAT & hotel Wi-Fi bypass via IAD, PDX, FRA, SYD & NRT edge nodes' }
+          { cap: 'Play Over 5G & Hotel Wi-Fi (Zero-Config Global Relay)', freeBadge: 'MANUAL / LAN', freeKind: 'cap', freeDetail: 'Local LAN or manual router port-forwarding over internet', proBadge: 'PRO+ 5G RELAY', proKind: 'proplus', proDetail: 'Ravn Pro+ (Web Direct $5.99/mo or $49.99/yr vs. Apple IAP $7.99/mo or $64.99/yr): 1-tap CGNAT bypass via IAD, PDX, FRA, SYD & NRT' }
         ]
       }
     };
@@ -3121,14 +3029,7 @@
       const r = PRICING_CATALOG.remote[currentCurrency] || PRICING_CATALOG.remote.usd;
       const zeroStr = FREE_CURRENCY_ZERO[currentCurrency] || '$0';
 
-      // Update hero launch dock, comparison table & chapter CTAs dynamically with currency
-      const dockP = document.getElementById('dockPricePlayer');
-      const dockD = document.getElementById('dockPriceDm');
-      const dockR = document.getElementById('dockPriceRemote');
-      if (dockP) dockP.textContent = `Free ${zeroStr} • Pro ${p.monthly}/mo`;
-      if (dockD) dockD.textContent = `Free ${zeroStr} • Pro ${d.monthly}/mo`;
-      if (dockR) dockR.textContent = `Free ${zeroStr} • Pro ${r.annual}/yr`;
-
+      // Update comparison table & chapter CTAs dynamically with currency
       const cmpP = document.getElementById('cmpPricePlayer');
       const cmpD = document.getElementById('cmpPriceDm');
       const cmpR = document.getElementById('cmpPriceRemote');
@@ -3167,7 +3068,7 @@
       const ppLine = document.getElementById('idxProPlusPriceLine');
       const ppAnn = document.getElementById('idxProPlusAnnualBtn');
       const ppMon = document.getElementById('idxProPlusMonthlyBtn');
-      if (ppLine) ppLine.textContent = `${r.proplusMonthly}/mo or ${r.proplusAnnual}/yr (Save 50%)`;
+      if (ppLine) ppLine.textContent = `${r.proplusMonthly}/mo or ${r.proplusAnnual}/yr (Save 30%)`;
       if (ppAnn) {
         ppAnn.textContent = `Pro+ Yearly (${r.proplusAnnual}/yr) ➔`;
         ppAnn.href = `/license?product=remote&plan=proplus_annual&currency=${currentCurrency}`;
@@ -3296,7 +3197,7 @@
         rTier.textContent = 'PRO LIFETIME • UNIVERSAL';
         rMain.textContent = r.lifetime;
         rPer.textContent = 'one-time';
-        rBrk.textContent = 'Pay once • All Apple devices forever • All 143 skins';
+        rBrk.textContent = 'Pay once • Apple, Android & Windows • All 200 skins (Web Direct saves vs. Apple IAP)';
         rBrk.style.color = '#d896ff';
         rSub.textContent = 'iPhone, iPad, Mac, Apple TV & Vision Pro • Offline Keyfile';
         rBtn.href = `/license?product=remote&plan=lifetime&currency=${currentCurrency}`;
@@ -3307,7 +3208,7 @@
         rPer.textContent = '/ month';
         rBrk.textContent = 'Flexible monthly access • Cancel anytime';
         rBrk.style.color = '#a1a1a6';
-        rSub.textContent = 'Universal Apple Devices • 4K HDR MetalFX + 143 Skins';
+        rSub.textContent = 'Apple, Android & Windows • 4K HDR MetalFX + 200 Skins';
         rBtn.href = `/license?product=remote&plan=monthly&currency=${currentCurrency}`;
         rBtn.textContent = `Get Remote Play (${r.monthly}/mo) ➔`;
       } else {
@@ -3961,7 +3862,7 @@
       if (lbL) lbL.setAttribute('stroke', s.acc2);
       if (lbR) lbR.setAttribute('stroke', s.acc1);
       if (box) box.style.setProperty('--ctrl-glow', s.glow);
-      if (readout) readout.textContent = `Skin Active: ${s.name} (1 of 143 Animated Controller Themes)`;
+      if (readout) readout.textContent = `Skin Active: ${s.name} (1 of 200 Animated Controller Themes)`;
     }
 
     function triggerControllerInput(label, l2Pct, r2Pct, motorPct) {
@@ -4118,6 +4019,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initSubnavScrollSpy();
       init3DTiltCards();
+      initHeroReelAutoplayObserver();
       initDialogLightDismissFallback();
       renderIndexPricing();
       switchFreeBreakdownProduct('player');
@@ -4128,7 +4030,7 @@
       hydrateLiveBackendDemos();
     });
   </script>
-  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
+  <script src="/assets/ravn-motion.js?v=20261230-1" defer></script>
 </body>
 
 </html>

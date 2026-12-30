@@ -11,6 +11,40 @@ export declare class StripeService {
     static readonly PLAN_PRICES: Record<string, Record<'monthly' | 'annual' | 'lifetime' | 'family' | 'seat_addon', number>>;
     private static readonly STOREFRONT_EXACT_PRICING;
     /**
+     * Authoritative comparison & purchase channel policy for RAVN Remote Play:
+     * Apple platforms use StoreKit 2 In-App Purchase (higher charge to cover App Store fees);
+     * Android, Windows & Web redirect directly to ravn.purrfectpal.studio at lower direct pricing.
+     */
+    static getRemotePlayChannelPolicy(): {
+        platformRouting: {
+            ios: string;
+            ipados: string;
+            macos: string;
+            tvos: string;
+            visionos: string;
+            android: string;
+            windows: string;
+            web: string;
+        };
+        websiteCheckoutUrl: string;
+        websiteDirectUSD: {
+            monthly: number;
+            annual: number;
+            lifetime: number;
+            family: number;
+            proplus_monthly: number;
+            proplus_annual: number;
+        };
+        appleInAppPurchaseUSD: {
+            monthly: number;
+            annual: number;
+            lifetime: number;
+            proplus_monthly: number;
+            proplus_annual: number;
+        };
+        appleIAPSurchargeNotice: string;
+    };
+    /**
      * Returns calculated plan pricing tailored per product and currency
      */
     static getProductPricing(productType?: RavnProductType, currency?: string): Record<CheckoutPlanTier, number>;

@@ -111,6 +111,7 @@ export class StripeController {
         dm: StripeService.getProductPricing('dm', curr.code),
         remote: StripeService.getProductPricing('remote', curr.code),
       },
+      remotePlayChannelPolicy: StripeService.getRemotePlayChannelPolicy(),
     });
   }
 

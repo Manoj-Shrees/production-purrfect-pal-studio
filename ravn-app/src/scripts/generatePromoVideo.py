@@ -511,7 +511,7 @@ def scene_player_pro(W: int, H: int, t: float, show_price: bool = False):
 
         # Bottom right badge / price card
         if show_price:
-            draw_pill(ov, (ex0 + ex1) // 2, ey1 - 92, 'FROM $2.99/MO  •  $19.99/YR (7-DAY TRIAL)', f_mono, (48, 209, 88), pad_x=22, pad_y=12)
+            draw_pill(ov, (ex0 + ex1) // 2, ey1 - 92, 'FROM $3.99/MO  •  $34.99/YR (7-DAY TRIAL)', f_mono, (48, 209, 88), pad_x=22, pad_y=12)
         else:
             draw_pill(ov, (ex0 + ex1) // 2, ey1 - 92, 'VISIONOS 3D SBS  •  AIRPLAY 2 DIRECT', f_mono, (191, 90, 242), pad_x=22, pad_y=12)
 
@@ -571,7 +571,7 @@ def scene_player_pro(W: int, H: int, t: float, show_price: bool = False):
             d.text((bx + 12, eq_bot + 16), fq, font=load_font(18, 700, mono=True), fill=(165, 172, 188, 255))
 
         # CTA Bottom Strip
-        draw_pill(ov, cx, 1656, 'FROM $2.99/MO  •  $19.99/YR  •  7-DAY FREE TRIAL', load_font(24, 720, mono=True), (48, 209, 88), pad_x=28, pad_y=16)
+        draw_pill(ov, cx, 1656, 'FROM $3.99/MO  •  $34.99/YR  •  7-DAY FREE TRIAL', load_font(24, 720, mono=True), (48, 209, 88), pad_x=28, pad_y=16)
         draw_centered_text(d, cx, 1748, 'ravn.purrfectpal.studio', load_font(28, 600, mono=True), (168, 174, 188, 255))
 
     return Image.alpha_composite(bg, ov).convert('RGB')
@@ -662,7 +662,7 @@ def scene_dm_turbo(W: int, H: int, t: float, show_price: bool = False):
             d.text((nx + 20, wy0 + 522), sub, font=load_font(16, 650, mono=True), fill=(*col, 255))
 
         # Bottom Callout
-        footer_txt = 'FROM $4.99/MO  •  $39.99/YR  •  $79.99 LIFETIME (2 MACS)' if show_price else 'CHROME • FIREFOX • EDGE • BRAVE • SAFARI  •  AIRLINK ZERO-LOSS LAN'
+        footer_txt = 'FROM $5.99/MO  •  $49.99/YR  •  $99.99 LIFETIME (2 MACS)' if show_price else 'CHROME • FIREFOX • EDGE • BRAVE • SAFARI  •  AIRLINK ZERO-LOSS LAN'
         draw_pill(ov, W // 2, 932, footer_txt, load_font(22, 720, mono=True), accent, pad_x=30, pad_y=14)
     else:
         cx = W // 2
@@ -707,7 +707,7 @@ def scene_dm_turbo(W: int, H: int, t: float, show_price: bool = False):
             d.text((98, ny + 60), sub, font=load_font(21, 680, mono=True), fill=(*col, 255))
             draw_pill(ov, W - 246, ny + 28, 'BONDED', load_font(19, 750, mono=True), col, pad_x=22, pad_y=10, align='left')
 
-        draw_pill(ov, cx, 1630, 'FROM $4.99/MO  •  $39.99/YR  •  $79.99 LIFETIME', load_font(23, 720, mono=True), accent, pad_x=26, pad_y=15)
+        draw_pill(ov, cx, 1630, 'FROM $5.99/MO  •  $49.99/YR  •  $99.99 LIFETIME', load_font(23, 720, mono=True), accent, pad_x=26, pad_y=15)
         draw_centered_text(d, cx, 1730, 'ravn.purrfectpal.studio', load_font(28, 600, mono=True), (168, 174, 188, 255))
 
     return Image.alpha_composite(bg, ov).convert('RGB')
@@ -786,7 +786,7 @@ def scene_remote_play(W: int, H: int, t: float, console_idx: int = -1, show_pric
 
         # Left specs
         d.text((dx0 + 34, dy0 + 26), 'PRO+ ZERO-CONFIG 5G GLOBAL RELAY  •  NO PORT FORWARDING', font=load_font(17, 720, mono=True), fill=(126, 226, 255, 255))
-        d.text((dx0 + 34, dy0 + 58), '143 Animated Skins  •  18 Pro Layouts  •  Go Live RTMP  •  60s Replay', font=load_font(26, 680), fill=(248, 249, 252, 255))
+        d.text((dx0 + 34, dy0 + 58), '200 Animated Skins  •  18 Pro Layouts  •  Go Live RTMP  •  60s Replay', font=load_font(26, 680), fill=(248, 249, 252, 255))
 
         # 5 Edge Relay Node Pills
         nodes = ['IAD  US East', 'PDX  US West', 'FRA  Europe', 'SYD  Sydney', 'NRT  Tokyo']
@@ -798,7 +798,7 @@ def scene_remote_play(W: int, H: int, t: float, console_idx: int = -1, show_pric
             nx += pw + 12
 
         # Right Pricing / CTA pill (flush right inside dock)
-        right_label = '$14.99/YR • $34.99 LIFE • PRO+ 5G $29.99/YR' if show_price else '4K HDR10 METALFX  •  1.8 MS DECODE'
+        right_label = '$39.99/YR • $69.99 LIFE • PRO+ 5G $49.99/YR' if show_price else '4K HDR10 METALFX  •  1.8 MS DECODE'
         draw_pill(ov, dx1 - 34, dy0 + 104, right_label, load_font(17, 750, mono=True), (48, 209, 88) if show_price else accent, pad_x=18, pad_y=10, align='right')
     else:
         cx = W // 2
@@ -812,11 +812,11 @@ def scene_remote_play(W: int, H: int, t: float, console_idx: int = -1, show_pric
         # Bottom Liquid-Glass Command Card
         dx0, dy0, dx1, dy1 = 56, H - 510, W - 56, H - 150
         draw_glass_panel(ov, (dx0, dy0, dx1, dy1), radius=30, accent_rgb=accent, fill_alpha=215, border_alpha=145)
-        draw_centered_text(d, cx, dy0 + 30, '143 ANIMATED SKINS  •  18 PRO LAYOUTS', load_font(22, 740, mono=True), (216, 150, 255, 255))
+        draw_centered_text(d, cx, dy0 + 30, '200 ANIMATED SKINS  •  18 PRO LAYOUTS', load_font(22, 740, mono=True), (216, 150, 255, 255))
         draw_centered_text(d, cx, dy0 + 74, 'iPhone • iPad • Mac • Apple TV • Vision Pro', load_font(28, 650), (248, 249, 252, 255))
         draw_centered_text(d, cx, dy0 + 128, 'Pro+ Zero-Config 5G Global Relay (IAD • PDX • FRA • SYD • NRT)', load_font(20, 650, mono=True), (126, 226, 255, 255))
-        draw_pill(ov, cx, dy0 + 184, 'FROM $2.99/MO  •  $14.99/YR  •  $34.99 LIFETIME', load_font(22, 740, mono=True), (48, 209, 88), pad_x=24, pad_y=14)
-        draw_pill(ov, cx, dy0 + 266, 'PRO+ 5G RELAY: $4.99/MO OR $29.99/YR', load_font(21, 720, mono=True), (100, 210, 255), pad_x=24, pad_y=12)
+        draw_pill(ov, cx, dy0 + 184, 'FROM $4.99/MO  •  $39.99/YR  •  $69.99 LIFETIME', load_font(22, 740, mono=True), (48, 209, 88), pad_x=24, pad_y=14)
+        draw_pill(ov, cx, dy0 + 266, 'PRO+ 5G RELAY: $5.99/MO OR $49.99/YR', load_font(21, 720, mono=True), (100, 210, 255), pad_x=24, pad_y=12)
         draw_centered_text(d, cx, H - 96, 'ravn.purrfectpal.studio', load_font(28, 600, mono=True), (175, 182, 198, 255))
 
     return Image.alpha_composite(bg, ov).convert('RGB')
@@ -971,7 +971,7 @@ def build_all_ads():
         (3.5, lambda W, H, t: scene_cta_outro(
             W, H, t,
             product_name='Choose Your RAVN App',
-            price_line='PLAYER PRO $19.99/YR  •  DM TURBO $39.99/YR  •  REMOTE PLAY $14.99/YR',
+            price_line='PLAYER PRO $34.99/YR  •  DM TURBO $49.99/YR  •  REMOTE PLAY $39.99/YR',
             sub_line='Standalone Commercial Licensing  •  Instant 7-Day Free Trial',
             accent=(56, 160, 255),
             icon_path='logo.png',
@@ -992,7 +992,7 @@ def build_all_ads():
         (3.5, lambda W, H, t: scene_cta_outro(
             W, H, t,
             product_name='RAVN Player Pro',
-            price_line='$2.99/MO  •  $19.99/YR (SAVE 44%)  •  7-DAY FREE TRIAL',
+            price_line='$3.99/MO  •  $34.99/YR (SAVE 27%)  •  7-DAY FREE TRIAL',
             sub_line='8K HDR10+  •  10-Band Mastering EQ  •  VisionOS 3D SBS',
             accent=(56, 160, 255),
             icon_path='icons/ravn-player-icon.png',
@@ -1013,7 +1013,7 @@ def build_all_ads():
         (3.5, lambda W, H, t: scene_cta_outro(
             W, H, t,
             product_name='RAVN DM Turbo',
-            price_line='$4.99/MO  •  $39.99/YR  •  $79.99 LIFETIME (2 MACS)',
+            price_line='$5.99/MO  •  $49.99/YR  •  $99.99 LIFETIME (2 MACS)',
             sub_line='48 Parallel Streams  •  Fiber + Wi-Fi 7 + 5G Bonding',
             accent=(48, 209, 88),
             icon_path='icons/ravn-dm-icon.png',
@@ -1037,8 +1037,8 @@ def build_all_ads():
         (3.5, lambda W, H, t: scene_cta_outro(
             W, H, t,
             product_name='RAVN Remote Play',
-            price_line='$14.99/YR (SAVE 58%)  •  $34.99 LIFETIME  •  PRO+ 5G $29.99/YR',
-            sub_line='143 Animated Skins  •  Zero-Config 5G Relay (IAD • PDX • FRA • SYD • NRT)',
+            price_line='$39.99/YR (SAVE 33%)  •  $69.99 LIFETIME  •  PRO+ 5G $49.99/YR',
+            sub_line='200 Animated Skins  •  Zero-Config 5G Relay (IAD • PDX • FRA • SYD • NRT)',
             accent=(191, 90, 242),
             icon_path='icons/ravn-remote-play-icon.png',
         )),

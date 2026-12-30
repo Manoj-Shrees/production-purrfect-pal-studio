@@ -101,40 +101,40 @@ export async function initDatabaseTables(): Promise<void> {
       INSERT INTO \`plans\` (\`id\`,\`name\`,\`product_type\`,\`tier\`,\`price_cents\`,\`currency\`,\`billing_interval\`,\`stripe_price_id\`,\`max_devices\`)
       VALUES 
         -- 🌟 RAVN Suite (All Together Pass)
-        ('suite_monthly', 'RAVN Suite All-in-One Monthly', 'suite', 'monthly', 699, 'usd', 'month', 'price_suite_monthly', 1),
+        ('suite_monthly', 'RAVN Suite All-in-One Monthly', 'suite', 'monthly', 599, 'usd', 'month', 'price_suite_monthly', 1),
         ('suite_annual', 'RAVN Suite All-in-One Annual', 'suite', 'annual', 4999, 'usd', 'year', 'price_suite_annual', 1),
         ('suite_lifetime', 'RAVN Suite Ultra Lifetime VIP', 'suite', 'lifetime', 9999, 'usd', 'one_time', 'price_suite_lifetime', 3),
-        ('suite_family', 'RAVN Suite Studio Team Fleet (10 Seats)', 'suite', 'family', 19999, 'usd', 'year', 'price_suite_team', 10),
+        ('suite_family', 'RAVN Suite Studio Team Fleet (10 Seats)', 'suite', 'family', 14999, 'usd', 'year', 'price_suite_team', 10),
         ('suite_trial', 'RAVN Suite 7-Day Free Trial', 'suite', 'trial', 0, 'usd', 'trial', NULL, 1),
 
         -- 🎬 RAVN Player Pro (8K & Spatial VR Cinema — Exact from RavnProManager.swift)
-        ('player_monthly', 'RAVN Player Pro Monthly', 'player', 'monthly', 299, 'usd', 'month', 'price_player_monthly', 1),
-        ('player_annual', 'RAVN Player Pro Annual', 'player', 'annual', 1999, 'usd', 'year', 'price_player_annual', 1),
-        ('player_lifetime', 'RAVN Player Ultra Lifetime', 'player', 'lifetime', 4999, 'usd', 'one_time', 'price_player_lifetime', 2),
-        ('player_family', 'RAVN Player Studio Cinema Pass', 'player', 'family', 7999, 'usd', 'one_time', 'price_player_family', 5),
+        ('player_monthly', 'RAVN Player Pro Monthly', 'player', 'monthly', 399, 'usd', 'month', 'price_player_monthly', 1),
+        ('player_annual', 'RAVN Player Pro Annual', 'player', 'annual', 3499, 'usd', 'year', 'price_player_annual', 1),
+        ('player_lifetime', 'RAVN Player Ultra Lifetime', 'player', 'lifetime', 6999, 'usd', 'one_time', 'price_player_lifetime', 2),
+        ('player_family', 'RAVN Player Studio Cinema Pass', 'player', 'family', 8999, 'usd', 'one_time', 'price_player_family', 5),
         ('player_trial', 'RAVN Player 7-Day Free Trial', 'player', 'trial', 0, 'usd', 'trial', NULL, 1),
 
         -- ⚡ RAVN Download Manager Turbo (48 Streams — Exact from SubscriptionManager.swift)
-        ('dm_monthly', 'RAVN Download Manager Monthly', 'dm', 'monthly', 499, 'usd', 'month', 'price_dm_monthly', 1),
-        ('dm_annual', 'RAVN Download Manager Annual', 'dm', 'annual', 3999, 'usd', 'year', 'price_dm_annual', 1),
-        ('dm_lifetime', 'RAVN Download Manager Lifetime', 'dm', 'lifetime', 7999, 'usd', 'one_time', 'price_dm_lifetime', 2),
-        ('dm_family', 'RAVN Download Manager Team Pass', 'dm', 'family', 12999, 'usd', 'one_time', 'price_dm_family', 5),
+        ('dm_monthly', 'RAVN Download Manager Monthly', 'dm', 'monthly', 599, 'usd', 'month', 'price_dm_monthly', 1),
+        ('dm_annual', 'RAVN Download Manager Annual', 'dm', 'annual', 4999, 'usd', 'year', 'price_dm_annual', 1),
+        ('dm_lifetime', 'RAVN Download Manager Lifetime', 'dm', 'lifetime', 9999, 'usd', 'one_time', 'price_dm_lifetime', 2),
+        ('dm_family', 'RAVN Download Manager Team Pass', 'dm', 'family', 14999, 'usd', 'one_time', 'price_dm_family', 5),
         ('dm_trial', 'RAVN Download Manager 7-Day Trial', 'dm', 'trial', 0, 'usd', 'trial', NULL, 1),
 
         -- 🎮 RAVN Remote Play (4K HDR PS5/Xbox/PC & Cloud — Exact from RavnStoreManager.swift & RavnStore.storekit)
-        ('remote_monthly', 'RAVN Remote Play Pro Monthly', 'remote', 'monthly', 299, 'usd', 'month', 'price_remote_monthly', 1),
-        ('remote_annual', 'RAVN Remote Play Pro Annual', 'remote', 'annual', 1499, 'usd', 'year', 'price_remote_annual', 1),
-        ('remote_lifetime', 'RAVN Remote Play Pro Lifetime', 'remote', 'lifetime', 3499, 'usd', 'one_time', 'price_remote_lifetime', 2),
-        ('remote_proplus_monthly', 'RAVN Remote Play Pro+ 5G Relay Monthly', 'remote', 'proplus_monthly', 499, 'usd', 'month', 'price_remote_proplus_monthly', 1),
-        ('remote_proplus_annual', 'RAVN Remote Play Pro+ 5G Relay Yearly', 'remote', 'proplus_annual', 2999, 'usd', 'year', 'price_remote_proplus_annual', 2),
-        ('remote_family', 'RAVN Remote Play Studio Fleet (5 Devices)', 'remote', 'family', 5999, 'usd', 'year', 'price_remote_family', 5),
+        ('remote_monthly', 'RAVN Remote Play Pro Monthly', 'remote', 'monthly', 499, 'usd', 'month', 'price_remote_monthly', 1),
+        ('remote_annual', 'RAVN Remote Play Pro Annual', 'remote', 'annual', 3999, 'usd', 'year', 'price_remote_annual', 1),
+        ('remote_lifetime', 'RAVN Remote Play Pro Lifetime', 'remote', 'lifetime', 6999, 'usd', 'one_time', 'price_remote_lifetime', 2),
+        ('remote_proplus_monthly', 'RAVN Remote Play Pro+ 5G Relay Monthly', 'remote', 'proplus_monthly', 599, 'usd', 'month', 'price_remote_proplus_monthly', 1),
+        ('remote_proplus_annual', 'RAVN Remote Play Pro+ 5G Relay Yearly', 'remote', 'proplus_annual', 4999, 'usd', 'year', 'price_remote_proplus_annual', 2),
+        ('remote_family', 'RAVN Remote Play Studio Fleet (5 Devices)', 'remote', 'family', 11999, 'usd', 'year', 'price_remote_family', 5),
         ('remote_trial', 'RAVN Remote Play 7-Day Trial', 'remote', 'trial', 0, 'usd', 'trial', NULL, 1),
 
         -- 🎥 RAVN Kine AI Studio (In Production)
-        ('kine_monthly', 'RAVN Kine AI Studio Monthly', 'kine', 'monthly', 999, 'usd', 'month', 'price_kine_monthly', 1),
-        ('kine_annual', 'RAVN Kine AI Studio Annual', 'kine', 'annual', 8999, 'usd', 'year', 'price_kine_annual', 2),
-        ('kine_lifetime', 'RAVN Kine AI Studio Lifetime', 'kine', 'lifetime', 19999, 'usd', 'one_time', 'price_kine_lifetime', 3),
-        ('kine_family', 'RAVN Kine AI Studio Fleet (5 Macs)', 'kine', 'family', 29999, 'usd', 'one_time', 'price_kine_family', 5),
+        ('kine_monthly', 'RAVN Kine AI Studio Monthly', 'kine', 'monthly', 599, 'usd', 'month', 'price_kine_monthly', 1),
+        ('kine_annual', 'RAVN Kine AI Studio Annual', 'kine', 'annual', 4999, 'usd', 'year', 'price_kine_annual', 2),
+        ('kine_lifetime', 'RAVN Kine AI Studio Lifetime', 'kine', 'lifetime', 9999, 'usd', 'one_time', 'price_kine_lifetime', 3),
+        ('kine_family', 'RAVN Kine AI Studio Fleet (5 Macs)', 'kine', 'family', 14999, 'usd', 'one_time', 'price_kine_family', 5),
         ('kine_trial', 'RAVN Kine AI 7-Day Trial', 'kine', 'trial', 0, 'usd', 'trial', NULL, 1)
       ON DUPLICATE KEY UPDATE \`name\` = VALUES(\`name\`), \`price_cents\` = VALUES(\`price_cents\`), \`max_devices\` = VALUES(\`max_devices\`);
     `);

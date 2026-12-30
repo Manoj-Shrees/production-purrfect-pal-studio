@@ -19,13 +19,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261215-32">
+  <link rel="stylesheet" href="/assets/apple-theme.css?v=20261230-1">
 
   <style>
     :root {
-      --bg-card: linear-gradient(155deg, rgba(226, 240, 255, 0.145) 0%, rgba(110, 172, 255, 0.085) 34%, rgba(14, 22, 44, 0.5) 72%, rgba(7, 11, 22, 0.64) 100%);
-      --bg-elevated: rgba(20, 32, 60, 0.52);
-      --border-card: rgba(186, 222, 255, 0.24);
+      --bg-card: #0b0d12;
+      --bg-elevated: #141720;
+      --border-card: rgba(255, 255, 255, 0.1);
       --text-main: #f5f5f7;
       --text-secondary: #a1a1aa;
       --text-muted: #84848e;
@@ -462,9 +462,8 @@
 <body class="apple-theme">
 
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
-  <div class="ravn-bird-stage" id="ravnBirdStage" aria-hidden="true"></div>
 
-  <!-- Unified Apple Global Navigation (44px) -->
+  <!-- Unified Apple Global Navigation -->
   <header class="apple-global-nav">
     <div class="apple-global-nav-inner">
       <a href="/" class="apple-nav-logo">
@@ -574,10 +573,10 @@
             onclick="selectActivationTarget('remote')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectActivationTarget('remote');}">
             <span class="target-active-pill">SELECTED</span>
-            <img src="/assets/icons/ravn-remote-play-icon.png" class="target-chip-img" alt="">
+            <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229" class="target-chip-img" alt="">
             <div>
               <div class="target-chip-title">RAVN Remote Play</div>
-              <div class="target-chip-desc">4K HDR MetalFX (PS5, Xbox, PC &amp; Cloud), 143 Skins &amp; Pro+ 5G Relay.
+              <div class="target-chip-desc">4K HDR MetalFX (PS5, Xbox, PC &amp; Cloud), 200 Skins &amp; Pro+ 5G Relay.
               </div>
             </div>
           </div>
@@ -739,7 +738,7 @@
                 <div>
                   <div class="card-header-row">
                     <div style="display: flex; align-items: center; gap: 10px;">
-                      <img src="/assets/icons/ravn-remote-play-icon.png"
+                      <img src="/assets/icons/ravn-remote-play-icon.png?v=20261229"
                         style="width: 28px; height: 28px; border-radius: 7px;" alt="">
                       <span style="font-size: 15px; font-weight: 700; color: #ffffff;">RAVN Remote Play</span>
                     </div>
@@ -747,7 +746,7 @@
                   </div>
                   <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.45; margin: 0 0 14px 0;"
                     id="desc_remote">
-                    4K HDR MetalFX for PS5, Xbox, Moonlight PC &amp; Cloud • 143 Animated Skins, 18 Pro Layouts &amp; 5G
+                    4K HDR MetalFX for PS5, Xbox, Moonlight PC &amp; Cloud • 200 Animated Skins, 18 Pro Layouts &amp; 5G
                     Relay.
                   </p>
                 </div>
@@ -1375,7 +1374,7 @@
       }
     }
   </script>
-  <script src="/assets/ravn-motion.js?v=20261215-32" defer></script>
+  <script src="/assets/ravn-motion.js?v=20261230-1" defer></script>
 </body>
 
 </html>

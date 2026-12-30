@@ -74,78 +74,116 @@ export class StripeService {
     };
     static PLAN_PRICES = {
         // North America
-        usd: { monthly: 499, annual: 3999, lifetime: 7999, family: 12999, seat_addon: 1999 },
-        cad: { monthly: 679, annual: 5499, lifetime: 10999, family: 16999, seat_addon: 2699 },
-        mxn: { monthly: 9900, annual: 79900, lifetime: 159900, family: 259900, seat_addon: 39900 },
+        usd: { monthly: 599, annual: 4999, lifetime: 9999, family: 14999, seat_addon: 2499 },
+        cad: { monthly: 829, annual: 6799, lifetime: 13499, family: 19999, seat_addon: 3399 },
+        mxn: { monthly: 11900, annual: 99900, lifetime: 199900, family: 299900, seat_addon: 49900 },
         // Europe
-        eur: { monthly: 459, annual: 3699, lifetime: 7499, family: 12999, seat_addon: 1899 },
-        gbp: { monthly: 399, annual: 3199, lifetime: 6499, family: 10999, seat_addon: 1599 },
-        chf: { monthly: 449, annual: 3599, lifetime: 6999, family: 11999, seat_addon: 1799 },
-        sek: { monthly: 5299, annual: 42999, lifetime: 85999, family: 139999, seat_addon: 21499 },
-        nok: { monthly: 5499, annual: 43999, lifetime: 87999, family: 142999, seat_addon: 21999 },
-        dkk: { monthly: 3499, annual: 27999, lifetime: 55999, family: 91999, seat_addon: 13999 },
-        pln: { monthly: 1999, annual: 15999, lifetime: 31999, family: 52999, seat_addon: 7999 },
-        czk: { monthly: 11500, annual: 92900, lifetime: 185900, family: 309900, seat_addon: 46500 },
-        try: { monthly: 16900, annual: 134900, lifetime: 269900, family: 449900, seat_addon: 67900 },
+        eur: { monthly: 549, annual: 4599, lifetime: 8999, family: 13999, seat_addon: 2299 },
+        gbp: { monthly: 479, annual: 3999, lifetime: 7999, family: 11999, seat_addon: 1999 },
+        chf: { monthly: 539, annual: 4499, lifetime: 8999, family: 13499, seat_addon: 2249 },
+        sek: { monthly: 6399, annual: 53499, lifetime: 106999, family: 159999, seat_addon: 26999 },
+        nok: { monthly: 6599, annual: 54999, lifetime: 109999, family: 164999, seat_addon: 27499 },
+        dkk: { monthly: 4199, annual: 34999, lifetime: 69999, family: 104999, seat_addon: 17499 },
+        pln: { monthly: 2399, annual: 19999, lifetime: 39999, family: 59999, seat_addon: 9999 },
+        czk: { monthly: 13900, annual: 115900, lifetime: 231900, family: 349900, seat_addon: 57900 },
+        try: { monthly: 19900, annual: 168900, lifetime: 337900, family: 509900, seat_addon: 84900 },
         // Asia-Pacific & Oceania
-        aud: { monthly: 749, annual: 5999, lifetime: 11999, family: 19999, seat_addon: 2999 },
-        nzd: { monthly: 799, annual: 6499, lifetime: 12999, family: 21999, seat_addon: 3299 },
-        jpy: { monthly: 750, annual: 5990, lifetime: 11990, family: 19980, seat_addon: 2990 },
-        inr: { monthly: 41900, annual: 329900, lifetime: 669900, family: 1099900, seat_addon: 169900 },
-        npr: { monthly: 69900, annual: 549900, lifetime: 1099900, family: 1799900, seat_addon: 279900 },
-        sgd: { monthly: 669, annual: 5399, lifetime: 10799, family: 17999, seat_addon: 2699 },
-        hkd: { monthly: 3899, annual: 31299, lifetime: 62499, family: 101999, seat_addon: 15699 },
-        twd: { monthly: 15900, annual: 128000, lifetime: 256000, family: 419000, seat_addon: 64000 },
-        krw: { monthly: 6800, annual: 54900, lifetime: 109000, family: 179000, seat_addon: 27900 },
-        myr: { monthly: 2199, annual: 17999, lifetime: 35999, family: 58999, seat_addon: 8999 },
-        thb: { monthly: 17900, annual: 144900, lifetime: 289900, family: 469900, seat_addon: 72900 },
-        php: { monthly: 27900, annual: 224900, lifetime: 449900, family: 729900, seat_addon: 112900 },
-        idr: { monthly: 7900000, annual: 63900000, lifetime: 127900000, family: 209000000, seat_addon: 31900000 },
-        vnd: { monthly: 125000, annual: 999000, lifetime: 1999000, family: 3299000, seat_addon: 499000 },
+        aud: { monthly: 899, annual: 7499, lifetime: 14999, family: 22499, seat_addon: 3749 },
+        nzd: { monthly: 959, annual: 7999, lifetime: 15999, family: 23999, seat_addon: 3999 },
+        jpy: { monthly: 900, annual: 7480, lifetime: 14980, family: 22480, seat_addon: 3740 },
+        inr: { monthly: 49900, annual: 419900, lifetime: 829900, family: 1249900, seat_addon: 209900 },
+        npr: { monthly: 79900, annual: 669900, lifetime: 1329900, family: 1999900, seat_addon: 334900 },
+        sgd: { monthly: 799, annual: 6749, lifetime: 13499, family: 20299, seat_addon: 3399 },
+        hkd: { monthly: 4699, annual: 38999, lifetime: 77999, family: 116999, seat_addon: 19499 },
+        twd: { monthly: 19000, annual: 159000, lifetime: 319000, family: 479000, seat_addon: 79000 },
+        krw: { monthly: 8200, annual: 68900, lifetime: 136900, family: 205900, seat_addon: 34500 },
+        myr: { monthly: 2699, annual: 22499, lifetime: 44999, family: 67999, seat_addon: 11299 },
+        thb: { monthly: 21500, annual: 179900, lifetime: 359900, family: 539900, seat_addon: 89900 },
+        php: { monthly: 33900, annual: 279900, lifetime: 559900, family: 839900, seat_addon: 139900 },
+        idr: { monthly: 9500000, annual: 79900000, lifetime: 159900000, family: 239900000, seat_addon: 39900000 },
+        vnd: { monthly: 149000, annual: 1249000, lifetime: 2499000, family: 3749000, seat_addon: 625000 },
         // Middle East & Africa
-        aed: { monthly: 1849, annual: 14699, lifetime: 29399, family: 47999, seat_addon: 7399 },
-        sar: { monthly: 1899, annual: 14999, lifetime: 29999, family: 48999, seat_addon: 7499 },
-        ils: { monthly: 1899, annual: 14999, lifetime: 29999, family: 48999, seat_addon: 7499 },
-        zar: { monthly: 8999, annual: 72999, lifetime: 145999, family: 239999, seat_addon: 36999 },
+        aed: { monthly: 2199, annual: 18399, lifetime: 36799, family: 54999, seat_addon: 9199 },
+        sar: { monthly: 2249, annual: 18799, lifetime: 37499, family: 56299, seat_addon: 9399 },
+        ils: { monthly: 2249, annual: 18799, lifetime: 37499, family: 56299, seat_addon: 9399 },
+        zar: { monthly: 10999, annual: 90999, lifetime: 181999, family: 272999, seat_addon: 45499 },
         // Latin America
-        brl: { monthly: 2799, annual: 21999, lifetime: 43999, family: 71999, seat_addon: 9999 },
-        ars: { monthly: 499900, annual: 3999900, lifetime: 7999900, family: 12999900, seat_addon: 1999900 },
-        clp: { monthly: 4800, annual: 38900, lifetime: 77900, family: 127900, seat_addon: 19500 },
-        cop: { monthly: 1990000, annual: 15990000, lifetime: 31990000, family: 51990000, seat_addon: 7990000 },
+        brl: { monthly: 3399, annual: 27499, lifetime: 54999, family: 82999, seat_addon: 13799 },
+        ars: { monthly: 599900, annual: 4999900, lifetime: 9999900, family: 14999900, seat_addon: 2499900 },
+        clp: { monthly: 5800, annual: 48500, lifetime: 97000, family: 145900, seat_addon: 24500 },
+        cop: { monthly: 2390000, annual: 19900000, lifetime: 39900000, family: 59900000, seat_addon: 9990000 },
     };
     // Exact calibrated unit amounts for the 8 storefront currencies so Stripe Checkout matches UI to the exact penny
     static STOREFRONT_EXACT_PRICING = {
         player: {
-            usd: { monthly: 299, annual: 1999, lifetime: 0, family: 7999, seat_addon: 1199 },
-            eur: { monthly: 269, annual: 1799, lifetime: 0, family: 7499, seat_addon: 1149 },
-            gbp: { monthly: 239, annual: 1599, lifetime: 0, family: 6499, seat_addon: 959 },
-            aud: { monthly: 449, annual: 2999, lifetime: 0, family: 11999, seat_addon: 1799 },
-            cad: { monthly: 399, annual: 2799, lifetime: 0, family: 10999, seat_addon: 1619 },
-            jpy: { monthly: 450, annual: 2980, lifetime: 0, family: 11980, seat_addon: 1790 },
-            inr: { monthly: 24900, annual: 169900, lifetime: 0, family: 649900, seat_addon: 101900 },
-            npr: { monthly: 39900, annual: 269900, lifetime: 0, family: 1049900, seat_addon: 167900 },
+            usd: { monthly: 399, annual: 3499, lifetime: 0, family: 8999, seat_addon: 1499 },
+            eur: { monthly: 369, annual: 3199, lifetime: 0, family: 8299, seat_addon: 1399 },
+            gbp: { monthly: 319, annual: 2799, lifetime: 0, family: 7199, seat_addon: 1199 },
+            aud: { monthly: 599, annual: 5299, lifetime: 0, family: 13499, seat_addon: 2249 },
+            cad: { monthly: 549, annual: 4799, lifetime: 0, family: 12499, seat_addon: 2049 },
+            jpy: { monthly: 600, annual: 5280, lifetime: 0, family: 13480, seat_addon: 2250 },
+            inr: { monthly: 32900, annual: 289900, lifetime: 0, family: 749900, seat_addon: 124900 },
+            npr: { monthly: 52900, annual: 469900, lifetime: 0, family: 1199900, seat_addon: 199900 },
         },
         dm: {
-            usd: { monthly: 499, annual: 3999, lifetime: 7999, family: 12999, seat_addon: 1999 },
-            eur: { monthly: 449, annual: 3699, lifetime: 7499, family: 12999, seat_addon: 1899 },
-            gbp: { monthly: 399, annual: 3199, lifetime: 6499, family: 10999, seat_addon: 1599 },
-            aud: { monthly: 799, annual: 5999, lifetime: 11999, family: 19999, seat_addon: 2999 },
-            cad: { monthly: 699, annual: 5499, lifetime: 10999, family: 16999, seat_addon: 2699 },
-            jpy: { monthly: 750, annual: 5980, lifetime: 11980, family: 19980, seat_addon: 2990 },
-            inr: { monthly: 39900, annual: 329900, lifetime: 649900, family: 1099900, seat_addon: 169900 },
-            npr: { monthly: 69900, annual: 549900, lifetime: 1099900, family: 1799900, seat_addon: 279900 },
+            usd: { monthly: 599, annual: 4999, lifetime: 9999, family: 14999, seat_addon: 2499 },
+            eur: { monthly: 549, annual: 4599, lifetime: 8999, family: 13999, seat_addon: 2299 },
+            gbp: { monthly: 479, annual: 3999, lifetime: 7999, family: 11999, seat_addon: 1999 },
+            aud: { monthly: 899, annual: 7499, lifetime: 14999, family: 22499, seat_addon: 3749 },
+            cad: { monthly: 829, annual: 6799, lifetime: 13499, family: 19999, seat_addon: 3399 },
+            jpy: { monthly: 900, annual: 7480, lifetime: 14980, family: 22480, seat_addon: 3740 },
+            inr: { monthly: 49900, annual: 419900, lifetime: 829900, family: 1249900, seat_addon: 209900 },
+            npr: { monthly: 79900, annual: 669900, lifetime: 1329900, family: 1999900, seat_addon: 334900 },
         },
         remote: {
-            usd: { monthly: 299, annual: 1499, lifetime: 3499, family: 5999, seat_addon: 999, proplus_monthly: 499, proplus_annual: 2999 },
-            eur: { monthly: 269, annual: 1399, lifetime: 3299, family: 5499, seat_addon: 949, proplus_monthly: 459, proplus_annual: 2799 },
-            gbp: { monthly: 239, annual: 1199, lifetime: 2799, family: 4799, seat_addon: 799, proplus_monthly: 399, proplus_annual: 2399 },
-            aud: { monthly: 449, annual: 2299, lifetime: 5299, family: 8999, seat_addon: 1499, proplus_monthly: 749, proplus_annual: 4499 },
-            cad: { monthly: 399, annual: 1999, lifetime: 4799, family: 7999, seat_addon: 1349, proplus_monthly: 679, proplus_annual: 4099 },
-            jpy: { monthly: 450, annual: 2200, lifetime: 5200, family: 8980, seat_addon: 1490, proplus_monthly: 750, proplus_annual: 4490 },
-            inr: { monthly: 24900, annual: 129900, lifetime: 299900, family: 499900, seat_addon: 84900, proplus_monthly: 41900, proplus_annual: 247900 },
-            npr: { monthly: 39900, annual: 199900, lifetime: 479900, family: 799900, seat_addon: 139900, proplus_monthly: 69900, proplus_annual: 412500 },
+            // Lower Direct Website pricing (avoids Apple App Store fees; used by Android, Windows & Web direct checkout)
+            // Apple In-App Purchase carries higher charges: $5.99/mo, $49.99/yr, $89.99 Lifetime, $7.99/mo Pro+, $64.99/yr Pro+
+            usd: { monthly: 499, annual: 3999, lifetime: 6999, family: 11999, seat_addon: 1799, proplus_monthly: 599, proplus_annual: 4999 },
+            eur: { monthly: 459, annual: 3699, lifetime: 6499, family: 10999, seat_addon: 1649, proplus_monthly: 549, proplus_annual: 4599 },
+            gbp: { monthly: 399, annual: 3199, lifetime: 5499, family: 9499, seat_addon: 1449, proplus_monthly: 479, proplus_annual: 3999 },
+            aud: { monthly: 749, annual: 5999, lifetime: 10499, family: 17999, seat_addon: 2699, proplus_monthly: 899, proplus_annual: 7499 },
+            cad: { monthly: 679, annual: 5499, lifetime: 9499, family: 16499, seat_addon: 2449, proplus_monthly: 829, proplus_annual: 6799 },
+            jpy: { monthly: 750, annual: 5980, lifetime: 10480, family: 17980, seat_addon: 2680, proplus_monthly: 900, proplus_annual: 7480 },
+            inr: { monthly: 41900, annual: 329900, lifetime: 579900, family: 999900, seat_addon: 149900, proplus_monthly: 49900, proplus_annual: 419900 },
+            npr: { monthly: 66900, annual: 529900, lifetime: 929900, family: 1599900, seat_addon: 239900, proplus_monthly: 79900, proplus_annual: 669900 },
         },
     };
+    /**
+     * Authoritative comparison & purchase channel policy for RAVN Remote Play:
+     * Apple platforms use StoreKit 2 In-App Purchase (higher charge to cover App Store fees);
+     * Android, Windows & Web redirect directly to ravn.purrfectpal.studio at lower direct pricing.
+     */
+    static getRemotePlayChannelPolicy() {
+        return {
+            platformRouting: {
+                ios: 'apple_iap',
+                ipados: 'apple_iap',
+                macos: 'apple_iap',
+                tvos: 'apple_iap',
+                visionos: 'apple_iap',
+                android: 'website_redirect',
+                windows: 'website_redirect',
+                web: 'website_redirect',
+            },
+            websiteCheckoutUrl: `${config.appBaseUrl}/#pricing`,
+            websiteDirectUSD: {
+                monthly: 499,
+                annual: 3999,
+                lifetime: 6999,
+                family: 11999,
+                proplus_monthly: 599,
+                proplus_annual: 4999,
+            },
+            appleInAppPurchaseUSD: {
+                monthly: 599,
+                annual: 4999,
+                lifetime: 8999,
+                proplus_monthly: 799,
+                proplus_annual: 6499,
+            },
+            appleIAPSurchargeNotice: 'Apple In-App Purchase carries a higher charge than purchasing directly on ravn.purrfectpal.studio due to App Store platform fees. Android & Windows redirect directly to our website at lower direct pricing, and one website license key unlocks Apple, Android & Windows.',
+        };
+    }
     /**
      * Returns calculated plan pricing tailored per product and currency
      */
@@ -156,42 +194,42 @@ export class StripeService {
         if (productType === 'player') {
             const exact = this.STOREFRONT_EXACT_PRICING.player[curr];
             return {
-                monthly: exact?.monthly ?? Math.round(base.monthly * 0.6),
-                annual: exact?.annual ?? Math.round(base.annual * 0.5),
+                monthly: exact?.monthly ?? Math.round(base.monthly * 0.666),
+                annual: exact?.annual ?? Math.round(base.annual * 0.7),
                 lifetime: 0, // Standalone Player Pro has no Lifetime tier
-                family: exact?.family ?? Math.round(base.family * 0.615),
+                family: exact?.family ?? Math.round(base.family * 0.6),
                 seat_addon: exact?.seat_addon ?? Math.round(base.seat_addon * 0.6),
                 proplus_monthly: 0,
                 proplus_annual: 0,
             };
         }
         else if (productType === 'remote') {
-            // Ravn Remote Play (exact from RavnStoreManager.swift & RavnStore.storekit)
+            // Ravn Remote Play Direct Website Pricing (lower than Apple In-App Purchase in RavnStore.storekit)
             const exact = this.STOREFRONT_EXACT_PRICING.remote[curr];
             return {
-                monthly: exact?.monthly ?? Math.round(base.monthly * 0.6),
-                annual: exact?.annual ?? Math.round(base.annual * 0.375),
-                lifetime: exact?.lifetime ?? Math.round(base.lifetime * 0.4375),
-                family: exact?.family ?? Math.round(base.family * 0.4615),
-                seat_addon: exact?.seat_addon ?? Math.round(base.seat_addon * 0.5),
+                monthly: exact?.monthly ?? Math.round(base.monthly * 0.833),
+                annual: exact?.annual ?? Math.round(base.annual * 0.8),
+                lifetime: exact?.lifetime ?? Math.round(base.lifetime * 0.7),
+                family: exact?.family ?? Math.round(base.family * 0.8),
+                seat_addon: exact?.seat_addon ?? Math.round(base.seat_addon * 0.72),
                 proplus_monthly: exact?.proplus_monthly ?? base.monthly,
-                proplus_annual: exact?.proplus_annual ?? Math.round(base.annual * 0.75),
+                proplus_annual: exact?.proplus_annual ?? base.annual,
             };
         }
         else if (productType === 'kine') {
-            // Ravn Kine AI Studio: $9.99/mo, $79.99/yr, $149.99 lifetime, $249.99 studio team
+            // Ravn Kine AI Studio (In Production — annual capped at $49.99/yr)
             return {
-                monthly: curr === 'usd' ? 999 : Math.round(base.monthly * 2.0),
-                annual: curr === 'usd' ? 7999 : Math.round(base.annual * 2.0),
-                lifetime: curr === 'usd' ? 14999 : Math.round(base.lifetime * 1.875),
-                family: curr === 'usd' ? 24999 : Math.round(base.family * 1.92),
-                seat_addon: Math.round(base.seat_addon * 1.5),
+                monthly: curr === 'usd' ? 599 : base.monthly,
+                annual: curr === 'usd' ? 4999 : base.annual,
+                lifetime: curr === 'usd' ? 9999 : base.lifetime,
+                family: curr === 'usd' ? 14999 : base.family,
+                seat_addon: curr === 'usd' ? 2499 : base.seat_addon,
                 proplus_monthly: 0,
                 proplus_annual: 0,
             };
         }
         else if (productType === 'dm') {
-            // Ravn Download Manager Turbo: $4.99/mo, $39.99/yr, $79.99 lifetime, $129.99 family
+            // Ravn Download Manager Turbo: $5.99/mo, $49.99/yr, $99.99 lifetime, $149.99 family
             const exact = this.STOREFRONT_EXACT_PRICING.dm[curr];
             return {
                 monthly: exact?.monthly ?? base.monthly,
@@ -204,13 +242,13 @@ export class StripeService {
             };
         }
         else {
-            // Fallback / legacy suite pricing
+            // Fallback / legacy suite pricing (annual capped at $49.99/yr)
             return {
-                monthly: curr === 'usd' ? 699 : Math.round(base.monthly * 1.4),
-                annual: curr === 'usd' ? 4999 : Math.round(base.annual * 1.25),
-                lifetime: curr === 'usd' ? 9999 : Math.round(base.lifetime * 1.25),
-                family: curr === 'usd' ? 19999 : Math.round(base.family * 1.54),
-                seat_addon: Math.round(base.seat_addon * 1.25),
+                monthly: curr === 'usd' ? 599 : base.monthly,
+                annual: curr === 'usd' ? 4999 : base.annual,
+                lifetime: curr === 'usd' ? 9999 : base.lifetime,
+                family: curr === 'usd' ? 14999 : base.family,
+                seat_addon: curr === 'usd' ? 2499 : base.seat_addon,
                 proplus_monthly: 0,
                 proplus_annual: 0,
             };
@@ -225,7 +263,7 @@ export class StripeService {
             throw new Error(`Invalid plan tier: ${options.planTier}`);
         }
         if (options.productType === 'player' && options.planTier === 'lifetime') {
-            throw new Error('RAVN Player Pro does not offer a Lifetime plan. Please choose Pro Annual (Save 44% with 7-Day Free Trial), Pro Monthly, or Studio Team.');
+            throw new Error('RAVN Player Pro does not offer a Lifetime plan. Please choose Pro Annual (Save 27% with 7-Day Free Trial), Pro Monthly, or Studio Team.');
         }
         if ((options.planTier === 'proplus_monthly' || options.planTier === 'proplus_annual') && options.productType !== 'remote') {
             throw new Error('Pro+ 5G Relay plans are exclusive to RAVN Remote Play.');
@@ -251,7 +289,7 @@ export class StripeService {
         const productIconPaths = {
             player: '/assets/icons/ravn-player-icon.png',
             dm: '/assets/icons/ravn-dm-icon.png',
-            remote: '/assets/icons/ravn-remote-play-icon.png',
+            remote: '/assets/icons/ravn-remote-play-icon.png?v=20261229',
         };
         let logoUrl = config.stripe.logoUrl;
         if (!logoUrl) {
